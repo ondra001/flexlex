@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All FlexLex features — nine study modes, SM-2 spaced repetition, OCR, offline everything</title>
+  <meta name="description" content="The complete FlexLex feature list: 9 study modes, SM-2 spaced repetition, dual-engine OCR for print and handwriting, Excel/CSV/JSON import, offline translation and Hunspell spell check, AI Story mode, streaks and levels. Every feature free, no account, fully offline.">
+  <link rel="canonical" href="https://flexlex.app/features/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="keywords" content="free flashcard app, vocabulary app, spaced repetition, SM-2, SRS, offline flashcards, OCR flashcards, handwriting OCR, Anki alternative, Android vocabulary app, no account language app">
+
+  <!-- Applied before first paint so a dark-mode visitor never sees a white flash. -->
+  <script src="/theme.js"></script>
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="FlexLex">
+  <meta property="og:title" content="All FlexLex features — every one of them free">
+  <meta property="og:description" content="Nine study modes, SM-2 spaced repetition, OCR for print and handwriting, spreadsheet import, offline translation and spell check, AI Story mode. No account, fully offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flexlex.app/features/">
+  <meta property="og:image" content="https://flexlex.app/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All FlexLex features — every one of them free">
+  <meta name="twitter:description" content="Nine study modes, SM-2 spaced repetition, OCR for print and handwriting, offline translation and spell check, AI Story mode.">
+  <meta name="twitter:image" content="https://flexlex.app/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/FL-logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/FL-logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/FL-logo.png">
+
+  <meta name="theme-color" content="#FBF7EC">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* Page-specific only. Everything else is the shared landing-page sheet. */
+
+    /* A compact page head instead of the home page's full hero. */
+    .phead { padding: 62px 0 54px; }
+    .phead h1 { font-size: clamp(2.1rem, 4.4vw, 3.1rem); line-height: 1.06; margin-bottom: 14px; }
+    .phead .lede { font-size: 1.1rem; max-width: 62ch; margin-bottom: 26px; }
+    .phead__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Jump bar — a table of contents that doubles as internal linking. */
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 22px 0 0; margin-top: 26px;
+      border-top: 1px solid var(--card-border);
+    }
+    .toc a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--r-pill);
+      background: var(--card); border: 1px solid var(--card-border);
+      font-size: .84rem; font-weight: 700; color: var(--label);
+      transition: background var(--t-fast), transform var(--t-fast);
+    }
+    .toc a:hover { background: var(--card-2); transform: translateY(-1px); }
+    .toc a .sym { font-size: 17px; color: var(--accent); }
+
+    /* Fast-facts strip. */
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+    .fact {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: var(--r-lg); padding: 18px 18px 16px;
+      box-shadow: var(--card-shadow);
+    }
+    .fact__n {
+      font-family: 'Nunito', system-ui, sans-serif; font-weight: 900;
+      font-size: 1.7rem; letter-spacing: -.02em; color: var(--ink); line-height: 1.1;
+    }
+    .fact__l { font-size: .82rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
+    @media (max-width: 860px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Nine modes: the home page's four-column tile grid (so the eight regular
+       modes fill two exact rows) with Story spanning the full width below,
+       which is what .tile--story already does. */
+    .modes .tile--story { padding: 16px 18px; }
+    .modes .tile--story .tile-d { font-size: .82rem; }
+
+    /* A long, scannable feature list — the thing a crawler actually reads. */
+    .flist { display: grid; gap: 14px; }
+    .fitem {
+      display: grid; grid-template-columns: 44px 1fr; gap: 16px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: var(--r-lg); padding: 20px 22px;
+      box-shadow: var(--card-shadow);
+    }
+    .fitem__ico {
+      width: 44px; height: 44px; border-radius: 13px;
+      display: grid; place-items: center; color: #fff;
+    }
+    .fitem__ico .sym { font-size: 23px; }
+    .fitem h3 { font-size: 1.06rem; margin-bottom: 5px; }
+    .fitem p { color: var(--muted); font-size: .93rem; line-height: 1.62; }
+    .fitem p + p { margin-top: 8px; }
+    .fitem b { color: var(--label); font-weight: 700; }
+    @media (max-width: 560px) { .fitem { grid-template-columns: 1fr; } }
+
+    /* Spec table. */
+    .spec-wrap { overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--card-border); }
+    table.spec { width: 100%; border-collapse: collapse; background: var(--card); font-size: .92rem; min-width: 560px; }
+    table.spec th, table.spec td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    table.spec th { width: 34%; font-weight: 700; color: var(--label); background: var(--card-2); }
+    table.spec td { color: var(--muted); }
+    table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
+
+    /* Little inline pills for language coverage. */
+    .langs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .langs span {
+      font-size: .8rem; font-weight: 600; color: var(--label);
+      background: var(--card-2); border: 1px solid var(--card-border);
+      border-radius: var(--r-pill); padding: 5px 12px;
+    }
+
+    /* Free/Pro comparison strip. */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
+  </style>
+
+  <!-- ── Structured data ────────────────────────────────────────────────
+       Two graphs: the app itself (so a rich result can show the price and
+       platform) and this page's place in the site. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FlexLex",
+    "alternateName": "FlexLex — vocabulary and flashcards",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Language learning, flashcards, spaced repetition",
+    "operatingSystem": "Android 8.0 and up",
+    "url": "https://flexlex.app/",
+    "sameAs": ["https://play.google.com/store/apps/details?id=com.flexlex.app"],
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.flexlex.app",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.flexlex.app",
+    "image": "https://flexlex.app/og-image.png",
+    "description": "A free, offline-first vocabulary and flashcard app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, spreadsheet import, offline on-device translation and spell check, AI story generation and full gamification. Every feature is free, no account is required, and all data stays on the device.",
+    "isAccessibleForFree": true,
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Every feature, forever, with no account."
+      },
+      {
+        "@type": "Offer",
+        "name": "FlexLex Pro",
+        "price": "15",
+        "priceCurrency": "USD",
+        "description": "Removes ads and gives unlimited hearts. Unlocks no features."
+      }
+    ],
+    "featureList": [
+      "Nine study modes: Flashcards, Write, Multiple Choice, Test, Match, Rush, Spell, Learn and Story",
+      "SM-2 (SuperMemo 2) spaced repetition with per-word ease factor, interval and repetition count",
+      "Review queue showing only the words due today across every set",
+      "On-device OCR of printed pages with two-column table reconstruction",
+      "Handwriting OCR running PaddleOCR and Google ML Kit in parallel and merging the results",
+      "Multi-page scan merging and an editable import review screen",
+      "Import from Excel (.xlsx), CSV, TSV and JSON with no row limit",
+      "Build a set in the browser and send it to the phone as one link or QR code",
+      "AI Story mode: a short story written from your own words at your chosen CEFR level, using your own Google AI Studio key",
+      "Tap-to-translate inside stories, produced on the device",
+      "Offline on-device translation models for 50+ languages",
+      "Offline Hunspell spell check with affix expansion for around 23 languages",
+      "Text to speech in around 27 languages, with voice-availability checking",
+      "Article colour-coding for gendered languages such as German der/die/das",
+      "Synonym-aware answer checking",
+      "Images on cards",
+      "Streaks, XP, levels, 11 achievements, gems, hearts, a spin wheel and reward chests",
+      "Local daily reminder notification with no push service",
+      "Colour-coded folders, bulk editing and cross-set word search",
+      "Eight accent colours plus light, dark and system themes",
+      "Full backup and one-tap restore to a single file",
+      "Automatic post-update backup written to the public Downloads folder",
+      "Share a set as a link whose entire payload lives in the URL fragment, so no server ever sees it",
+      "Works fully offline with no account and no cloud sync"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "FlexLex", "item": "https://flexlex.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://flexlex.app/features/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a href="/" class="nav__logo"><img src="/FL-logo.png" alt="">FlexLex</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span class="sym">menu</span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/#modes">Study modes</a></li>
+        <li><a href="/#story">Story</a></li>
+        <li><a href="/features/" class="active" aria-current="page">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/create/">Create a set</a></li>
+        <li>
+          <button class="theme-btn">
+            <span class="sym sym-light">dark_mode</span>
+            <span class="sym sym-dark">light_mode</span>
+          </button>
+        </li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--sm">Get the app</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HEAD -->
+  <header class="phead">
+    <div class="wrap">
+      <div class="hero__free"><span class="sym">check_circle</span>Every feature below is free</div>
+      <h1>Everything FlexLex does.</h1>
+      <p class="lede">The complete list — nine study modes, an SM-2 spaced-repetition scheduler, OCR that reads printed pages <em>and</em> your handwriting, offline translation and spell check, AI stories built from your own words, and a data model where nothing ever leaves your phone. No feature is behind a paywall, and none of it needs an account.</p>
+      <div class="phead__actions">
+        <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go"><span class="sym">android</span>Get it on Google Play</a>
+        <a href="/create/" class="btn"><span class="sym">add_circle</span>Try it in your browser</a>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="fact__n">9</div><div class="fact__l">study modes, all free</div></div>
+        <div class="fact"><div class="fact__n">SM-2</div><div class="fact__l">spaced repetition per word</div></div>
+        <div class="fact"><div class="fact__n">2</div><div class="fact__l">OCR engines merged for handwriting</div></div>
+        <div class="fact"><div class="fact__n">$0</div><div class="fact__l">no account, no sign-up</div></div>
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <a href="#modes"><span class="sym">grid_view</span>Study modes</a>
+        <a href="#capture"><span class="sym">photo_camera</span>Capture &amp; import</a>
+        <a href="#srs"><span class="sym">event_repeat</span>Spaced repetition</a>
+        <a href="#story"><span class="sym">auto_stories</span>Story mode</a>
+        <a href="#offline"><span class="sym">translate</span>Offline language tools</a>
+        <a href="#game"><span class="sym">local_fire_department</span>Gamification</a>
+        <a href="#organise"><span class="sym">folder</span>Organise &amp; personalise</a>
+        <a href="#data"><span class="sym">lock</span>Data &amp; privacy</a>
+        <a href="#spec"><span class="sym">list_alt</span>Full spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- STUDY MODES -->
+  <section class="section" id="modes">
+    <div class="wrap">
+      <div class="eyebrow">01 · Study modes</div>
+      <h2>Nine ways to drill the same set.</h2>
+      <p class="lede">Every mode runs on the same words, has its own setup and results screen, and feeds the same spaced-repetition scheduler. The mode that finally makes a word stick isn’t the same for everyone, so you get all of them.</p>
+
+      <div class="modes">
+        <div class="tile c-green"><div class="tile-ico"><span class="sym">style</span></div><div><div class="tile-l">Flashcards</div><div class="tile-d">Flip, swipe, shuffle. Swipe one way for “knew it”, the other for “didn’t”.</div></div></div>
+        <div class="tile c-blue"><div class="tile-ico"><span class="sym">stylus_note</span></div><div><div class="tile-l">Write</div><div class="tile-d">Type it from memory. Every synonym on the card is accepted.</div></div></div>
+        <div class="tile c-purple"><div class="tile-ico"><span class="sym">checklist</span></div><div><div class="tile-l">Multi Choice</div><div class="tile-d">Four options — the wrong three come from your own set, so they’re plausible.</div></div></div>
+        <div class="tile c-teal"><div class="tile-ico"><span class="sym">assignment</span></div><div><div class="tile-l">Test</div><div class="tile-d">A graded, mixed-format exam over the whole set.</div></div></div>
+        <div class="tile c-orange"><div class="tile-ico"><span class="sym">extension</span></div><div><div class="tile-l">Match</div><div class="tile-d">A full-screen mixed grid against the clock. Pick 2, 3 or 4 columns.</div></div></div>
+        <div class="tile c-pink"><div class="tile-ico"><span class="sym">bolt</span></div><div><div class="tile-l">Rush</div><div class="tile-d">Fast timed drill with lives. Wrong answers cost one.</div></div></div>
+        <div class="tile c-indigo"><div class="tile-ico"><span class="sym">graphic_eq</span></div><div><div class="tile-l">Spell</div><div class="tile-d">Letter for letter, with audio.</div></div></div>
+        <div class="tile c-lime"><div class="tile-ico"><span class="sym">school</span></div><div><div class="tile-l">Learn</div><div class="tile-d">Adaptive: recognition → recall → production, and back again when you slip.</div></div></div>
+        <div class="tile tile--story">
+          <div class="tile-ico"><span class="sym">auto_stories</span></div>
+          <div><div class="tile-l">Story</div><div class="tile-d">Your words, written into a short story tonight.</div></div>
+          <span class="tile__pill">AI</span>
+        </div>
+      </div>
+
+      <p class="note"><span class="sym">event_repeat</span>Plus a <strong>Review</strong> queue — the spaced-repetition inbox that shows only what’s due today, across every set.</p>
+
+      <div class="flist" style="margin-top:30px">
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-indigo)"><span class="sym">tune</span></div>
+          <div>
+            <h3>Shared across every mode</h3>
+            <p>A <b>word picker</b> so a session can be aimed at exactly the words you want. <b>Status filters</b> for new, hard, don’t know, know and starred. <b>Direction control</b> — term to translation or the reverse. <b>Star</b> any word to build a manual focus list. <b>Images on cards</b>. And <b>text-to-speech</b> in the set’s own language on every card.</p>
+            <p><b>Synonym-aware checking:</b> a card reading <em>big; large; huge</em> accepts any of the three, so you’re not marked wrong for knowing a different correct answer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPTURE & IMPORT -->
+  <section class="section" id="capture">
+    <div class="wrap">
+      <div class="eyebrow">02 · Capture &amp; import</div>
+      <h2>Get words in without typing them.</h2>
+      <p class="lede">Typing vocabulary by hand is the reason most people quit flashcards. So most of FlexLex is about skipping that part entirely.</p>
+
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-blue)"><span class="sym">photo_camera</span></div>
+          <div>
+            <h3>Scan a printed page</h3>
+            <p>Photograph a textbook page, a printed word list or a worksheet and FlexLex pulls the vocabulary out. Recognition runs <b>on the device</b> with Google ML Kit — no upload, and it works with no signal.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-teal)"><span class="sym">table_chart</span></div>
+          <div>
+            <h3>Table reconstruction, not text soup</h3>
+            <p>Raw OCR hands back a jumble of lines. FlexLex reads the <b>bounding boxes</b>: it looks for two distinct horizontal clusters — a term column and a translation column — splits on the largest gap, and pairs entries by nearest vertical position. A two-column vocabulary table comes back as real term/translation <b>pairs</b>. If there’s no column layout to find, it falls back to row grouping instead of guessing.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-purple)"><span class="sym">draw</span></div>
+          <div>
+            <h3>Handwriting OCR — two engines, merged</h3>
+            <p>Your own handwritten notes work too. On Android, FlexLex preprocesses the image on a background thread and then runs <b>PaddleOCR and Google ML Kit in parallel</b>, merging the two results — because handwriting is exactly the case where any single engine is unreliable. On iOS it bridges to Apple’s Vision recogniser. Models are loaded once and kept warm.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-amber)"><span class="sym">burst_mode</span></div>
+          <div>
+            <h3>Multi-page merging &amp; an editable review</h3>
+            <p>Shoot several pages in a row and they merge into one import. Nothing is added blind: every extracted pair lands in an <b>editable review list</b> first, where you fix, split, swap sides or delete rows before they become a set.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-green)"><span class="sym">table_view</span></div>
+          <div>
+            <h3>Import a spreadsheet</h3>
+            <p>Drop in <b>.xlsx</b> (Excel), <b>.csv</b>, <b>.tsv</b> or <b>.json</b> and it becomes a set, with column mapping handled for you and <b>no row limit</b> in the app.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-orange)"><span class="sym">language</span></div>
+          <div>
+            <h3>Build a set in your browser</h3>
+            <p><a href="/create/">flexlex.app/create</a> builds or imports a set on the web, lets you <b>study it right there</b> in the browser, and sends it to your phone as a single link or a QR code. No account, and nothing is uploaded.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-pink)"><span class="sym">bookmark_add</span></div>
+          <div>
+            <h3>Save words as you browse</h3>
+            <p>Words picked up elsewhere on the phone land in a <b>Saved from web</b> shelf, with the language <b>detected on-device</b>, ready to be filed into the right set later. And when you do type a card by hand, FlexLex offers an on-device <b>translation suggestion</b> for the other side.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SRS -->
+  <section class="section" id="srs">
+    <div class="wrap">
+      <div class="eyebrow">03 · Spaced repetition</div>
+      <h2>A real SM-2 scheduler, on every word.</h2>
+      <p class="lede">Not a vague “smart review”. FlexLex implements <strong>SM-2 (SuperMemo 2)</strong> — the same classic algorithm behind Anki’s default scheduler — and runs it per word, from every mode, with no separate SRS mode you have to remember to open.</p>
+
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--xp)"><span class="sym">function</span></div>
+          <div>
+            <h3>What each word carries</h3>
+            <p>An <b>ease factor</b> (starts at 2.50, floored at 1.30), an <b>interval</b> in days, and a <b>repetition count</b> — plus its own lifetime accuracy. Every answer you give, in any of the nine modes, maps to an SM-2 quality score and updates that word’s state.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-green)"><span class="sym">trending_up</span></div>
+          <div>
+            <h3>How the interval grows</h3>
+            <p>First success: <b>+1 day</b>. Second: <b>+6 days</b>. After that the interval is multiplied by that word’s ease factor every time — days become weeks, weeks become months. Miss it and repetitions reset to zero and the word comes straight back.</p>
+            <p>The ease factor itself is adjusted after every answer, so a word you keep fumbling stays permanently more frequent than one you own.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-blue)"><span class="sym">inbox</span></div>
+          <div>
+            <h3>The Review queue &amp; knowledge status</h3>
+            <p>A due-today queue across every set, so you open the app and it decides what to show you. Each word also gets a derived <b>knowledge status</b> — new, don’t know, hard, know — computed from its repetitions and ease, which drives the filters and the per-set “learned” percentage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="srs__steps" style="margin-top:22px">
+        <div class="srs__step"><span class="srs__day">Today</span><p><strong>die Wolke</strong> — got it wrong, so it’s back tomorrow.</p></div>
+        <div class="srs__step"><span class="srs__day">+1 day</span><p>Right this time. Next review moves out to six days.</p></div>
+        <div class="srs__step"><span class="srs__day">+6 days</span><p>Right again. The gap is multiplied by the word’s ease factor.</p></div>
+        <div class="srs__step"><span class="srs__day">+3 weeks</span><p>Still right. It’s yours — see you in a couple of months.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="wrap">
+      <div class="eyebrow eyebrow--amber"><span class="sym">auto_stories</span>04 · Story mode</div>
+      <h2>Your words. One story. Written tonight.</h2>
+      <p class="lede">Every other app drills words in isolation. FlexLex takes the words <em>you</em> picked and writes a short story around them, at your level, then highlights them so you can tap anything you don’t recognise.</p>
+
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-amber)"><span class="sym">tune</span></div>
+          <div>
+            <h3>You set the brief</h3>
+            <p>Choose the <b>CEFR level</b> (A1 through C2), <b>which words</b> to weave in — all, hard, don’t know, know or starred — and <b>how many</b>. The story streams in as it’s written, so the first sentence appears immediately instead of after the whole thing is done.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-teal)"><span class="sym">touch_app</span></div>
+          <div>
+            <h3>Tap any word — translated on your phone</h3>
+            <p>Your words are highlighted in the finished text. Tapping one shows its translation, produced <b>on the device</b> by the offline translation models. Nothing is fetched to read the story back.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-purple)"><span class="sym">key</span></div>
+          <div>
+            <h3>It runs on your own AI key — deliberately</h3>
+            <p>Story mode generates with Google Gemini using <b>your own free Google AI Studio key</b>, which the app asks for the first time you open it and stores in the phone’s secure keystore. No key ships inside the app. That means the AI bill is yours and free, and we never sit in the middle of your data.</p>
+            <p>It is also the <b>only</b> part of FlexLex that sends any user content anywhere, and it’s opt-in: with no key set, it simply doesn’t run.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFLINE TOOLS -->
+  <section class="section" id="offline">
+    <div class="wrap">
+      <div class="eyebrow">05 · Offline language tools</div>
+      <h2>Translation, speech and spelling — with no signal.</h2>
+      <p class="lede">The language machinery most apps put on a server, FlexLex puts on the phone. Download once, then use it on a plane.</p>
+
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-blue)"><span class="sym">translate</span></div>
+          <div>
+            <h3>On-device translation, 50+ languages</h3>
+            <p>Google ML Kit translation models (Apple’s Translation framework on iOS 17.4+), downloaded per language from a manager screen in Settings and then <b>fully offline</b>. This is what powers tap-to-translate in Story mode and the suggestions when you type a card by hand.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-indigo)"><span class="sym">spellcheck</span></div>
+          <div>
+            <h3>Offline spell check with real Hunspell dictionaries</h3>
+            <p>Not the keyboard’s spell checker. FlexLex downloads genuine <b>Hunspell</b> dictionary and affix files, <b>applies the affix rules to expand every base form into all of its inflections</b>, and stores the result locally — the Czech expansion alone runs to roughly <b>4 million word forms</b>.</p>
+            <p>Lookups run in a <b>dedicated long-lived background isolate</b>, so a multi-million-word dictionary never makes the keyboard stutter, and a load guard skips any dictionary too heavy for a given device rather than starving the app. Around <b>23 languages</b> are covered.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-pink)"><span class="sym">volume_up</span></div>
+          <div>
+            <h3>Pronunciation in ~27 languages</h3>
+            <p>Tap to hear a word in the set’s own language. FlexLex <b>checks the device actually has voice data</b> for that language first, instead of silently reading a German word with an English voice and teaching you the wrong sound.</p>
+            <div class="langs">
+              <span>Arabic</span><span>Chinese</span><span>Czech</span><span>Danish</span><span>Dutch</span><span>English (US/UK)</span><span>Finnish</span><span>French</span><span>German</span><span>Greek</span><span>Hindi</span><span>Hungarian</span><span>Italian</span><span>Japanese</span><span>Korean</span><span>Norwegian</span><span>Polish</span><span>Portuguese (BR/PT)</span><span>Romanian</span><span>Russian</span><span>Slovak</span><span>Spanish</span><span>Swedish</span><span>Turkish</span><span>Ukrainian</span>
+            </div>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-orange)"><span class="sym">palette</span></div>
+          <div>
+            <h3>Article colour-coding for gendered languages</h3>
+            <p>German <em>der / die / das</em> and its equivalents get <b>colour-coded</b>, and the article can be stripped for sorting so your set alphabetises on the noun. Gender becomes something you see rather than a second thing to memorise. The rules are yours to edit.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-lime)"><span class="sym">public</span></div>
+          <div>
+            <h3>Any language pair, including the ones nobody covers</h3>
+            <p>You write both sides of every card, so FlexLex works for English–Japanese, Spanish–French, Latin, medical terminology or your chemistry vocabulary. There is no course catalogue to be missing from.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMIFICATION -->
+  <section class="section" id="game">
+    <div class="wrap">
+      <div class="eyebrow">06 · Gamification</div>
+      <h2>The part that gets you back tomorrow.</h2>
+      <p class="lede">All of it free, none of it gating a feature.</p>
+
+      <div class="features__grid">
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--streak)"><span class="sym">local_fire_department</span></div>
+          <h3>Streaks &amp; daily goal</h3>
+          <p>A streak worth protecting and a daily goal in words that you set yourself, with a live progress ring.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--xp)"><span class="sym">trending_up</span></div>
+          <h3>XP and levels</h3>
+          <p>Tuned so an early level can’t be cleared in one sitting and level 50 takes months, not a weekend.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--gold)"><span class="sym">workspace_premium</span></div>
+          <h3>11 achievements</h3>
+          <p>Four tracks — streak length, words learned, days studied and overall accuracy — from “Getting Warm” to “Word Hoard”.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--gem)"><span class="sym">diamond</span></div>
+          <h3>Gems, chests &amp; a spin wheel</h3>
+          <p>Earn gems by studying and spend them in the shop. The wheel’s odds are published inside the app, not hidden.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--heart)"><span class="sym">favorite</span></div>
+          <h3>Hearts — only in two modes</h3>
+          <p>5 a day, and only Test and Rush spend them. Everything else is unlimited. Run out and the test resumes exactly where it stopped.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-purple)"><span class="sym">vibration</span></div>
+          <h3>Haptics &amp; sound</h3>
+          <p>Vibration shaped to the event with a strength selector, and sound effects synthesised off the UI thread. Both fully switchable.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-teal)"><span class="sym">notifications_active</span></div>
+          <h3>A reminder that isn’t a push</h3>
+          <p>The daily nudge is scheduled locally on the phone — no push service, no server. Already hit today’s goal? It re-anchors to tomorrow instead of nagging you.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-indigo)"><span class="sym">insights</span></div>
+          <h3>Statistics</h3>
+          <p>Charts of your study history, accuracy and per-set progress, built from data that never left the device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANISE -->
+  <section class="section" id="organise">
+    <div class="wrap">
+      <div class="eyebrow">07 · Organise &amp; personalise</div>
+      <h2>Make it yours, and keep it tidy.</h2>
+      <p class="lede">A vocabulary library gets messy fast. These are the tools for when it does.</p>
+
+      <div class="features__grid">
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-orange)"><span class="sym">folder</span></div>
+          <h3>Colour-coded folders</h3>
+          <p>Colour tiles, per-folder settings, and a move dialog that lets you create the destination folder on the spot.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-green)"><span class="sym">checklist_rtl</span></div>
+          <h3>Bulk editing</h3>
+          <p>Multi-select, move and delete across a set, for the day an import lands 300 rows you need to reshape.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-blue)"><span class="sym">search</span></div>
+          <h3>Search everything</h3>
+          <p>Find a word across every set you own, plus a per-language dictionary view of your whole vocabulary.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-purple)"><span class="sym">format_paint</span></div>
+          <h3>Eight accents, three themes</h3>
+          <p>Green, Blue, Purple, Red, Orange, Amber, Teal or Slate recolours the entire app. Light, dark and system, applied before the first pixel is drawn.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-pink)"><span class="sym">image</span></div>
+          <h3>Images on cards</h3>
+          <p>Attach a picture to any word — for the ones a translation never quite fixes.</p>
+        </div>
+        <div class="fcard">
+          <div class="fcard__ico" style="background:var(--cat-teal)"><span class="sym">help</span></div>
+          <h3>Onboarding &amp; Tips</h3>
+          <p>A walkthrough on first run and a Tips &amp; Help screen for the features that aren’t obvious.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA & PRIVACY -->
+  <section class="section" id="data">
+    <div class="wrap">
+      <div class="eyebrow">08 · Data, backup &amp; privacy</div>
+      <h2>Your words never leave your phone.</h2>
+      <p class="lede">This is the part FlexLex takes furthest, and the one that’s hardest to retrofit. There is no account system to leak, because there is no account system.</p>
+
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-teal)"><span class="sym">cloud_off</span></div>
+          <div>
+            <h3>No account. No cloud. No copy of your words anywhere.</h3>
+            <p>Sets, folders, words, progress and settings live in a single local SQLite database on the device. There is <b>no sign-up, no sync and no server-side copy</b> — not as a setting you can turn off, but as an architecture with nowhere to send it.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-green)"><span class="sym">backup</span></div>
+          <div>
+            <h3>Backup and one-tap restore</h3>
+            <p>Export every set, folder, image and scrap of progress into a single <b>.flexlex.backup</b> file, and restore it in one tap. Tap that file in a chat app or file manager and it opens straight into the restore flow.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-blue)"><span class="sym">shield</span></div>
+          <div>
+            <h3>Backups you didn’t have to remember</h3>
+            <p>The first time you open FlexLex after an update that changes the database, it <b>silently writes a full backup to your public Downloads folder</b>. That file survives uninstalling the app entirely. Underneath, the app also snapshots the database before any migration runs and keeps the last two — and migrations are additive-only by policy, with every schema version regression-tested, so an update can’t quietly eat your data.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--cat-purple)"><span class="sym">ios_share</span></div>
+          <div>
+            <h3>Share a set — with no server involved</h3>
+            <p>A shared set is a link like <code>flexlex.app/s#…</code> where <b>the entire set travels inside the URL fragment</b> — the part of a URL a browser never sends to a server. There’s no upload, no set ID, no database row and nothing that could be logged or leaked. It opens in the app if you have it, and in a browser if you don’t. QR codes too, for the person sitting next to you.</p>
+          </div>
+        </div>
+        <div class="fitem">
+          <div class="fitem__ico" style="background:var(--danger)"><span class="sym">delete_forever</span></div>
+          <div>
+            <h3>Deleting means deleting</h3>
+            <p>“Delete all data” is an explicit type-to-confirm action in Settings and the only wipe path in the app. Device-transfer restore is deliberately disabled so a fresh install can’t have stale data pushed over it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SPLIT -->
+  <section class="section pricing" id="pricing">
+    <div class="wrap">
+      <div class="eyebrow">09 · Pricing</div>
+      <h2>All of the above costs nothing.</h2>
+      <p class="lede">Pro exists, and it sells exactly two things — neither of which is a feature.</p>
+      <div class="split">
+        <div class="plan">
+          <div class="plan__head"><h3>Free</h3></div>
+          <div class="plan__amount">$0</div>
+          <div class="plan__per">forever · no account</div>
+          <ul class="plan__feat">
+            <li><span class="sym">check_circle</span>All nine study modes</li>
+            <li><span class="sym">check_circle</span>SM-2 spaced repetition &amp; Review queue</li>
+            <li><span class="sym">check_circle</span>Unlimited sets and words</li>
+            <li><span class="sym">check_circle</span>Scan print and handwriting</li>
+            <li><span class="sym">check_circle</span>Import Excel, CSV, TSV and JSON</li>
+            <li><span class="sym">check_circle</span>Offline translation and spell check</li>
+            <li><span class="sym">check_circle</span>Story mode with your own AI key</li>
+            <li><span class="sym">check_circle</span>Backup, export and share links</li>
+            <li><span class="sym">check_circle</span>Streaks, XP, levels, achievements</li>
+            <li><span class="sym">check_circle</span>5 hearts a day for Test and Rush</li>
+          </ul>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--full">Download free</a>
+        </div>
+        <div class="plan plan--pro">
+          <div class="plan__head"><h3>Pro</h3><span class="plan__badge">NO ADS</span></div>
+          <div class="plan__amount">$15</div>
+          <div class="plan__per">per year</div>
+          <ul class="plan__feat">
+            <li><span class="sym">check_circle</span>No ads, anywhere</li>
+            <li><span class="sym">check_circle</span>Unlimited hearts — never interrupted</li>
+            <li><span class="sym">check_circle</span>Everything in Free, obviously</li>
+            <li><span class="sym">check_circle</span>Supports one developer, not a company</li>
+          </ul>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--full">Go Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC TABLE -->
+  <section class="section" id="spec">
+    <div class="wrap">
+      <div class="eyebrow">10 · The short version</div>
+      <h2>Full spec, on one screen.</h2>
+      <p class="lede">Everything above, compressed — for skimming, and for anyone quoting it.</p>
+
+      <div class="spec-wrap">
+        <table class="spec">
+          <tbody>
+            <tr><th>Platform</th><td>Android 8.0 and up, on Google Play. iOS planned, not yet released.</td></tr>
+            <tr><th>Price</th><td>Free — every feature, no account. Pro is $15/year for no ads and unlimited hearts, and unlocks no features.</td></tr>
+            <tr><th>Study modes</th><td>Flashcards · Write · Multiple Choice · Test · Match · Rush · Spell · Learn · Story, plus a due-today Review queue.</td></tr>
+            <tr><th>Spaced repetition</th><td>SM-2 (SuperMemo 2) per word — ease factor, interval and repetition count, updated by every answer in every mode.</td></tr>
+            <tr><th>Printed OCR</th><td>Google ML Kit text recognition, on-device, with two-column table reconstruction from bounding boxes.</td></tr>
+            <tr><th>Handwriting OCR</th><td>PaddleOCR and ML Kit run in parallel and merged (Android); Apple Vision (iOS). Image preprocessing off the UI thread.</td></tr>
+            <tr><th>Import formats</th><td>.xlsx, .csv, .tsv, .json, photos, handwriting, web set builder links. No row limit in the app.</td></tr>
+            <tr><th>Export formats</th><td>.flexlex.backup full archive, share links, QR codes.</td></tr>
+            <tr><th>Translation</th><td>Google ML Kit on-device models, 50+ languages, downloaded per language. Apple Translation on iOS 17.4+.</td></tr>
+            <tr><th>Spell check</th><td>Hunspell dictionaries with full affix expansion, ~23 languages, served from a dedicated background isolate.</td></tr>
+            <tr><th>Pronunciation</th><td>Platform text-to-speech in ~27 languages, with voice-availability checking before it speaks.</td></tr>
+            <tr><th>AI</th><td>Google Gemini for Story mode only, via the user’s own free Google AI Studio key. Opt-in, and the only outbound path for user content.</td></tr>
+            <tr><th>Gamification</th><td>Streaks, daily goal, XP and levels, 11 achievements, gems, hearts, spin wheel, reward chests, haptics, sound, local reminders, statistics.</td></tr>
+            <tr><th>Personalisation</th><td>8 accent colours; light, dark and system themes; per-mode defaults; colour-coded folders.</td></tr>
+            <tr><th>Data model</th><td>Local SQLite (Drift). No account, no sync, no server-side copy. Additive-only migrations with pre-migration snapshots and an automatic post-update backup to Downloads.</td></tr>
+            <tr><th>Works offline</th><td>Everything except Story-mode generation — including translation, spell check, pronunciation and OCR.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note"><span class="sym">smart_toy</span>Machine-readable versions of this page: <a href="/llms.txt">/llms.txt</a> and <a href="/llms-full.txt">/llms-full.txt</a>.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta" id="download">
+    <div class="wrap">
+      <div class="eyebrow">Download</div>
+      <h2>Start learning today.</h2>
+      <p>Free, no account, no internet required. Download it and start.</p>
+      <div class="cta__buttons">
+        <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="store-badge">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play">
+        </a>
+      </div>
+      <p class="cta__note">Android 8 and up · iOS coming later</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="nav__logo"><img src="/FL-logo.png" alt="">FlexLex</a>
+        <p>Learn words. Remember them.</p>
+      </div>
+      <div class="footer__columns">
+        <div class="footer__col">
+          <h4>Product</h4>
+          <a href="/#modes">Study modes</a>
+          <a href="/#story">Story mode</a>
+          <a href="/features/">All features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/create/">Create a set</a>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <a href="/#faq">FAQ</a>
+          <a href="/#feedback">Send feedback</a>
+          <a href="mailto:support@flexlex.app">support@flexlex.app</a>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <a href="https://ondra001.github.io/legal-docs/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+          <a href="https://ondra001.github.io/legal-docs/terms-of-service" target="_blank" rel="noopener">Terms of service</a>
+        </div>
+      </div>
+      <div class="footer__copy">© 2026 FlexLex</div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><span class="sym">arrow_upward</span></button>
+  <div id="tip" role="status" aria-live="polite"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

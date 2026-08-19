@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FlexLex — Learn words. Remember them.</title>
-  <meta name="description" content="A vocabulary app for Android with nine study modes, spaced repetition, page scanning and spreadsheet import. Every feature is free, no account needed, and your words never leave your phone.">
+  <meta name="description" content="A free vocabulary app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, and spreadsheet import. Every feature is free, no account needed, and your words never leave your phone.">
+  <link rel="canonical" href="https://flexlex.app/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="keywords" content="free flashcard app, vocabulary app, spaced repetition, SM-2, SRS, offline flashcards, OCR flashcards, handwriting OCR, Anki alternative, Android vocabulary app, no account language app">
+  <!-- Plain-text summaries for AI crawlers and answer engines. -->
+  <link rel="alternate" type="text/plain" href="https://flexlex.app/llms.txt" title="FlexLex — summary for AI">
 
   <!-- Applied before first paint so a dark-mode visitor never sees a white flash. -->
   <script src="/theme.js"></script>
@@ -38,6 +43,104 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0" rel="stylesheet">
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="style.css">
+
+  <!-- ── Structured data ────────────────────────────────────────────────
+       The app itself, the site, and the FAQ below — so search engines and
+       answer engines can quote the price, the platform and the answers
+       without having to infer them from prose. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FlexLex",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Language learning, flashcards, spaced repetition",
+    "operatingSystem": "Android 8.0 and up",
+    "url": "https://flexlex.app/",
+    "sameAs": ["https://play.google.com/store/apps/details?id=com.flexlex.app"],
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.flexlex.app",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.flexlex.app",
+    "image": "https://flexlex.app/og-image.png",
+    "description": "A free, offline-first vocabulary and flashcard app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, spreadsheet import, offline on-device translation and spell check, AI story generation and full gamification. Every feature is free, no account is required, and all data stays on the device.",
+    "isAccessibleForFree": true,
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Every feature, forever, with no account." },
+      { "@type": "Offer", "name": "FlexLex Pro", "price": "15", "priceCurrency": "USD", "description": "Removes ads and gives unlimited hearts. Unlocks no features." }
+    ],
+    "featureList": [
+      "Nine study modes: Flashcards, Write, Multiple Choice, Test, Match, Rush, Spell, Learn and Story",
+      "SM-2 (SuperMemo 2) spaced repetition with a due-today Review queue",
+      "On-device OCR of printed pages with two-column table reconstruction",
+      "Handwriting OCR running PaddleOCR and Google ML Kit in parallel and merging the results",
+      "Import from Excel (.xlsx), CSV, TSV and JSON with no row limit",
+      "AI Story mode using the learner's own Google AI Studio key",
+      "Offline on-device translation for 50+ languages",
+      "Offline Hunspell spell check for around 23 languages",
+      "Text to speech in around 27 languages",
+      "Streaks, XP, levels, achievements, gems and hearts",
+      "Full backup and one-tap restore, plus automatic post-update backup to Downloads",
+      "Share a set as a link whose payload lives in the URL fragment, so no server sees it",
+      "Works fully offline with no account and no cloud sync"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FlexLex",
+    "url": "https://flexlex.app/",
+    "description": "FlexLex — a free, offline-first vocabulary and flashcard app for Android."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is FlexLex really free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — every feature. All nine study modes, unlimited sets and words, scanning, import, backup and share links, with no account and no sign-up. Pro costs $15 a year and sells exactly two things: no ads, and unlimited hearts. It doesn't unlock features, because there's nothing left to unlock." }
+      },
+      {
+        "@type": "Question",
+        "name": "What are hearts, and will they block me?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Hearts apply to just two modes — Test and Rush. You get 5 a day, and they refill daily. Every other mode is unlimited and always has been. If you run out mid-test, you can watch an ad, spend gems, or wait for tomorrow, and the test resumes where it stopped. Pro users have unlimited hearts." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work without internet?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlexLex stores everything locally on your device — no cloud sync, no server, no account. Your words are available on a plane or a mountain. The one exception is Story mode, which needs a connection to write the story; everything else, including tapping a word for a translation, runs on the phone." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Story mode, and why does it need a key?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Story mode writes a short story using words from your own set, at the CEFR level you pick, and highlights them in the text so you can tap any word for a translation. Because it generates real text, it runs on your own free Google AI key — the app asks for one the first time. That means the AI bill is yours, not ours, and we never sit in the middle of your data." }
+      },
+      {
+        "@type": "Question",
+        "name": "What languages does it support?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Any of them. You write both sides of each word pair yourself, so FlexLex works for English–Japanese, Spanish–French, or your chemistry vocabulary. Spoken pronunciation covers around 27 languages; everything else is language-agnostic." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does spaced repetition work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "FlexLex runs the SM-2 (SuperMemo 2) algorithm on every word. Every review records whether you knew a word, found it hard, or missed it, and that answer sets when you'll see it next. Struggle with a word and it comes back quickly; know it cold and the gap stretches out to weeks and then months. The Review queue only ever shows what's due today." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I import my existing word lists?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — Excel (.xlsx), CSV, and JSON, with no row limit in the app. You can also photograph a printed list, a textbook page, or your own handwriting and let the scanner do it. You can even build a set right here in your browser and send it to your phone as a link." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe if I switch phones?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Back up to a file whenever you like and restore it in one tap — the backup holds every set, folder and bit of progress. FlexLex also writes an automatic backup to your Downloads folder after an update, which survives even uninstalling the app. Because there's no account, that file is the whole story: keep it and you keep everything." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -51,7 +154,7 @@
       <ul class="nav__links" id="navLinks">
         <li><a href="#modes">Study modes</a></li>
         <li><a href="#story">Story</a></li>
-        <li><a href="#features">Features</a></li>
+        <li><a href="/features/">Features</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="/create/">Create a set</a></li>
         <li>
@@ -235,6 +338,7 @@
           <p>No account, no sync, no cloud. Back up to a file whenever you like — and it restores in one tap.</p>
         </div>
       </div>
+      <p class="note"><span class="sym">list_alt</span>That’s the short version — <a href="/features/">see every feature FlexLex has</a>, from the SM-2 scheduler to handwriting OCR.</p>
     </div>
   </section>
 
@@ -327,13 +431,13 @@
         <details class="faq__item">
           <summary class="faq__q"><span>What languages does it support?</span><span class="sym">expand_more</span></summary>
           <div class="faq__a">
-            <p>Any of them. You write both sides of each word pair yourself, so FlexLex works for English–Japanese, Spanish–French, or your chemistry vocabulary. Spoken pronunciation covers around 26 languages; everything else is language-agnostic.</p>
+            <p>Any of them. You write both sides of each word pair yourself, so FlexLex works for English–Japanese, Spanish–French, or your chemistry vocabulary. Spoken pronunciation covers around 27 languages; everything else is language-agnostic.</p>
           </div>
         </details>
         <details class="faq__item">
           <summary class="faq__q"><span>How does spaced repetition work?</span><span class="sym">expand_more</span></summary>
           <div class="faq__a">
-            <p>Every review records whether you knew a word, found it hard, or missed it, and that answer sets when you’ll see it next. Struggle with a word and it comes back quickly; know it cold and the gap stretches out to weeks and then months. The Review queue only ever shows what’s due today.</p>
+            <p>FlexLex runs the <strong>SM-2 (SuperMemo 2)</strong> algorithm on every word. Every review records whether you knew a word, found it hard, or missed it, and that answer sets when you’ll see it next. Struggle with a word and it comes back quickly; know it cold and the gap stretches out to weeks and then months. The Review queue only ever shows what’s due today. <a href="/features/#srs">The full details are here</a>.</p>
           </div>
         </details>
         <details class="faq__item">
@@ -411,7 +515,7 @@
           <h4>Product</h4>
           <a href="#modes">Study modes</a>
           <a href="#story">Story mode</a>
-          <a href="#features">Features</a>
+          <a href="/features/">All features</a>
           <a href="#pricing">Pricing</a>
           <a href="/create/">Create a set</a>
         </div>
