@@ -20,6 +20,14 @@
   justify-content: center;
   padding: 24px;
 }
+/* `display: flex` above is an AUTHOR rule, so it beats the UA's
+   `[hidden] { display: none }` no matter the specificity — without this the
+   closed overlay stays laid over the whole page and, being invisible but
+   full-viewport at z-index 100, silently swallows every click on the site. */
+.mx[hidden] { display: none; }
+/* Belt and braces: an overlay that is not open must never take a pointer
+   event, whatever its display ends up being. */
+.mx:not(.is-open) { pointer-events: none; }
 body.mx-open { overflow: hidden; }
 
 .mx__scrim {
