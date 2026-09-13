@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="FL-logo.png" alt="FlexLex" width="88">
+  <img src="flx-logo.png" alt="FlexLex" width="88">
 </p>
 
 <h1 align="center">FlexLex</h1>
@@ -255,6 +255,9 @@ Pushing to `main` publishes immediately.
 
 ## Links
 
+- Instagram — [@flexlex.app](https://www.instagram.com/flexlex.app/)
+- TikTok — [@flexlex437](https://www.tiktok.com/@flexlex437)
+- YouTube — [@FlexLex.application](https://www.youtube.com/@FlexLex.application)
 - Website — <https://flexlex.app>
 - Full feature list — <https://flexlex.app/features/>
 - Machine-readable summary — <https://flexlex.app/llms.txt> and <https://flexlex.app/llms-full.txt>
