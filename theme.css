@@ -273,6 +273,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: 12px;
   display: grid; place-items: center;
   color: #fff;
+  /* A flex item shrinks by default: without this the icon chip is squeezed
+     into an oval whenever the tile's text (or the hover play chip) competes
+     for width. It is a fixed 40x40 square in the app. */
+  flex: none;
 }
 .tile-ico .sym { font-size: 21px; }
 .tile-l {

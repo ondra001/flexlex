@@ -12,7 +12,7 @@
   <link rel="alternate" type="text/plain" href="https://flexlex.app/llms.txt" title="FlexLex — summary for AI">
 
   <!-- Applied before first paint so a dark-mode visitor never sees a white flash. -->
-  <script src="/theme.js?v=20260914"></script>
+  <script src="/theme.js?v=2026091402"></script>
 
   <!-- Open Graph -->
   <meta property="og:title" content="FlexLex — Learn words. Remember them.">
@@ -45,10 +45,11 @@
        cache TTL for static assets, so a fix to a stylesheet would not reach
        anyone who had already loaded the old one. The HTML itself is only
        cached for 10 minutes, so bumping this token is what actually ships a
-       change. Bump it (all four pages) whenever css or js changes. -->
-  <link rel="stylesheet" href="/theme.css?v=20260914">
-  <link rel="stylesheet" href="style.css?v=20260914">
-  <link rel="stylesheet" href="modes.css?v=20260914">
+       change. Bump it (all four pages) whenever css or js changes; the
+       format is <date><serial>. -->
+  <link rel="stylesheet" href="/theme.css?v=2026091402">
+  <link rel="stylesheet" href="style.css?v=2026091402">
+  <link rel="stylesheet" href="modes.css?v=2026091402">
 
   <!-- ── Structured data ────────────────────────────────────────────────
        The app itself, the site, and the FAQ below — so search engines and
@@ -203,38 +204,59 @@
         </div>
       </div>
 
-      <!-- The app's set-detail screen, rebuilt with the app's own tokens -->
+      <!-- ══ The app's set-detail screen, 1:1 ══
+           Laid out at a real phone's 390 CSS px and scaled to fit, so every
+           size is the app's own number rather than a guess: page padding 16,
+           hero card pad 24 / radius 26, mode tile pad 14 with a 40px icon
+           chip and a 10px gap, grid tiles (390 - 44) / 2 wide, 12 apart.
+           Structure follows set_detail_screen.dart: header, hero, Review CTA,
+           the Story CTA on its own, then the eight drill tiles. -->
       <div class="phone" aria-hidden="true">
-        <div class="phone__top">
-          <span class="sym">arrow_back</span>
-          <div class="phone__stats">
-            <span class="phone__stat s-streak"><span class="sym">local_fire_department</span>12</span>
-            <span class="phone__stat s-gem"><span class="sym">diamond</span>340</span>
-            <span class="phone__stat s-heart"><span class="sym">favorite</span>5</span>
-          </div>
-        </div>
-        <div class="phone__body">
-          <div class="phone__set">
-            <div class="phone__set-name">German — B1</div>
-            <div class="phone__set-meta">Deutsch → English · 128 words</div>
-            <div class="bar"><i></i></div>
-            <div class="bar-label">62% learned · 8 due today</div>
-          </div>
-          <div class="phone__label">Study modes</div>
-          <div class="phone__tiles">
-            <div class="tile c-green" data-mode="flashcards"><div class="tile-ico"><span class="sym">style</span></div><div class="tile-l">Flashcards</div></div>
-            <div class="tile c-blue" data-mode="write"><div class="tile-ico"><span class="sym">stylus_note</span></div><div class="tile-l">Write</div></div>
-            <div class="tile c-purple" data-mode="choice"><div class="tile-ico"><span class="sym">checklist</span></div><div class="tile-l">Multi Choice</div></div>
-            <div class="tile c-teal" data-mode="test"><div class="tile-ico"><span class="sym">assignment</span></div><div class="tile-l">Test</div></div>
-            <div class="tile c-orange" data-mode="match"><div class="tile-ico"><span class="sym">extension</span></div><div class="tile-l">Match</div></div>
-            <div class="tile c-pink" data-mode="rush"><div class="tile-ico"><span class="sym">bolt</span></div><div class="tile-l">Rush</div></div>
-            <div class="tile c-indigo" data-mode="spell"><div class="tile-ico"><span class="sym">graphic_eq</span></div><div class="tile-l">Spell</div></div>
-            <div class="tile c-lime" data-mode="learn"><div class="tile-ico"><span class="sym">school</span></div><div class="tile-l">Learn</div></div>
-            <div class="tile tile--story" data-mode="story">
-              <div class="tile-ico"><span class="sym">auto_stories</span></div>
-              <div><div class="tile-l">Story</div><div class="tile__sub">See your words in a story</div></div>
-              <span class="tile__pill">AI</span>
+        <div class="phone__screen">
+          <div class="pa">
+
+            <div class="pa__bar">
+              <span class="pa__ib pa__ib--lead"><span class="sym">chevron_left</span></span>
+              <span class="pa__crumb"><span class="sym">folder</span>German</span>
+              <span class="pa__ib"><span class="sym">ios_share</span></span>
+              <span class="pa__ib"><span class="sym">edit</span></span>
+              <span class="pa__ib"><span class="sym">search</span></span>
+              <span class="pa__ib"><span class="sym">more_vert</span></span>
             </div>
+
+            <div class="pa__page">
+              <div class="pa__hero">
+                <div class="pa__hero-name">German — B1</div>
+                <div class="pa__hero-meta">128 terms · 79 learned</div>
+                <div class="pa__prog"><i></i></div>
+                <div class="pa__hero-pct">62% learned</div>
+              </div>
+
+              <button class="pa__review"><span>Review due cards</span><b>8</b></button>
+
+              <div class="tile pa__tile pa__tile--story" data-mode="story">
+                <div class="tile-ico"><span class="sym">auto_stories</span></div>
+                <div class="pa__tile-text">
+                  <div class="tile-l">Story</div>
+                  <div class="pa__tile-sub">See your words in a story</div>
+                </div>
+                <span class="pa__pill">AI</span>
+              </div>
+
+              <div class="pa__section">Study modes</div>
+
+              <div class="pa__grid">
+                <div class="tile pa__tile c-green" data-mode="flashcards"><div class="tile-ico"><span class="sym">style</span></div><div class="tile-l">Flashcards</div></div>
+                <div class="tile pa__tile c-blue" data-mode="write"><div class="tile-ico"><span class="sym">stylus_note</span></div><div class="tile-l">Write</div></div>
+                <div class="tile pa__tile c-purple" data-mode="choice"><div class="tile-ico"><span class="sym">checklist</span></div><div class="tile-l">Multi Choice</div></div>
+                <div class="tile pa__tile c-teal" data-mode="test"><div class="tile-ico"><span class="sym">assignment</span></div><div class="tile-l">Test</div></div>
+                <div class="tile pa__tile c-orange" data-mode="match"><div class="tile-ico"><span class="sym">extension</span></div><div class="tile-l">Match</div></div>
+                <div class="tile pa__tile c-pink" data-mode="rush"><div class="tile-ico"><span class="sym">bolt</span></div><div class="tile-l">Rush</div></div>
+                <div class="tile pa__tile c-indigo" data-mode="spell"><div class="tile-ico"><span class="sym">graphic_eq</span></div><div class="tile-l">Spell</div></div>
+                <div class="tile pa__tile c-lime" data-mode="learn"><div class="tile-ico"><span class="sym">school</span></div><div class="tile-l">Learn</div></div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -568,7 +590,7 @@
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><span class="sym">arrow_upward</span></button>
   <div id="tip" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20260914"></script>
-  <script src="modes.js?v=20260914"></script>
+  <script src="script.js?v=2026091402"></script>
+  <script src="modes.js?v=2026091402"></script>
 </body>
 </html>

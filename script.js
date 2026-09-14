@@ -211,7 +211,7 @@
     var phone = document.querySelector('.phone');
     if (!phone) return;
 
-    phone.querySelectorAll('.phone__tiles .tile').forEach(function (t, i) {
+    phone.querySelectorAll('.pa__grid .pa__tile').forEach(function (t, i) {
       t.style.setProperty('--i', i);
     });
     if (reduced) return;
