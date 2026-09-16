@@ -1262,6 +1262,14 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   font-weight: 600;
   color: var(--muted);
 }
+/* The star lives in the LABEL, not in .stat__n — the count-up writes to
+   textContent, which would wipe any child element out on the first frame. */
+.stat__star {
+  font-size: 17px;
+  color: var(--gold);
+  vertical-align: -3px;
+  margin-right: 5px;
+}
 /* Two up on a phone; the divider has to move to the second column only,
    or the left-hand stat of each row gets an edge against nothing. */
 @media (max-width: 720px) {

@@ -253,9 +253,13 @@
   if (reduced || !('IntersectionObserver' in window)) return;
 
   function run(el) {
-    var end = parseInt(el.dataset.count, 10);
+    var raw = el.dataset.count;
+    var end = parseFloat(raw);
     var suffix = el.dataset.suffix || '';
-    if (!(end > 0)) return;            // "0 accounts" has nothing to count
+    if (!(end > 0)) return;
+    // Count a rating the way it is written: "4.8" ticks through one decimal
+    // and lands on 4.8, where parseInt/Math.round would have landed on 4.
+    var dp = (raw.split('.')[1] || '').length;
     var dur = 1100;
     var t0 = null;
 
@@ -264,10 +268,10 @@
       var p = Math.min((t - t0) / dur, 1);
       // easeOutCubic — fast off the mark, settles onto the final value.
       var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(end * e) + (p === 1 ? suffix : '');
+      el.textContent = (end * e).toFixed(dp) + (p === 1 ? suffix : '');
       if (p < 1) requestAnimationFrame(frame);
     }
-    el.textContent = '0';
+    el.textContent = (0).toFixed(dp);
     requestAnimationFrame(frame);
   }
 
