@@ -12,7 +12,7 @@
   <link rel="alternate" type="text/plain" href="https://flexlex.app/llms.txt" title="FlexLex — summary for AI">
 
   <!-- Applied before first paint so a dark-mode visitor never sees a white flash. -->
-  <script src="/theme.js?v=2026091402"></script>
+  <script src="/theme.js?v=2026091601"></script>
 
   <!-- Open Graph -->
   <meta property="og:title" content="FlexLex — Learn words. Remember them.">
@@ -47,9 +47,9 @@
        cached for 10 minutes, so bumping this token is what actually ships a
        change. Bump it (all four pages) whenever css or js changes; the
        format is <date><serial>. -->
-  <link rel="stylesheet" href="/theme.css?v=2026091402">
-  <link rel="stylesheet" href="style.css?v=2026091402">
-  <link rel="stylesheet" href="modes.css?v=2026091402">
+  <link rel="stylesheet" href="/theme.css?v=2026091601">
+  <link rel="stylesheet" href="style.css?v=2026091601">
+  <link rel="stylesheet" href="modes.css?v=2026091601">
 
   <!-- ── Structured data ────────────────────────────────────────────────
        The app itself, the site, and the FAQ below — so search engines and
@@ -191,7 +191,9 @@
     <div class="wrap hero__inner">
       <div>
         <div class="hero__free"><span class="sym">check_circle</span>Fully free. Forever.</div>
-        <h1>Learn words.<br>Remember them.</h1>
+        <!-- The swash is a drawn stroke, not a border: it sits under the
+             second line only, and draws itself in once on load. -->
+        <h1>Learn words.<br>Remember <span class="swash">them.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></h1>
         <p class="hero__sub">Nine study modes and spaced repetition that brings each word back on the day you’re about to forget it. Everything stays on your phone.</p>
         <div class="hero__actions">
           <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go"><span class="sym">android</span>Get it on Google Play</a>
@@ -211,7 +213,26 @@
            chip and a 10px gap, grid tiles (390 - 44) / 2 wide, 12 apart.
            Structure follows set_detail_screen.dart: header, hero, Review CTA,
            the Story CTA on its own, then the eight drill tiles. -->
-      <div class="phone" aria-hidden="true">
+      <!-- The stage: a lit pad, the phone, and three word cards floating
+           around it. Everything except the phone is decoration, so the whole
+           stage is aria-hidden and pointer-transparent. -->
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__glow"></div>
+
+        <div class="fw fw--1">
+          <div class="fw__ico c-green" style="background: var(--cat-green)"><span class="sym">style</span></div>
+          <div><div class="fw__t">die Wolke</div><div class="fw__s">the cloud</div></div>
+        </div>
+        <div class="fw fw--2">
+          <div class="fw__ico" style="background: var(--streak)"><span class="sym">local_fire_department</span></div>
+          <div><div class="fw__t">42-day streak</div><div class="fw__s">+120 XP today</div></div>
+        </div>
+        <div class="fw fw--3">
+          <div class="fw__ico" style="background: var(--cat-blue)"><span class="sym">event_repeat</span></div>
+          <div><div class="fw__t">8 due today</div><div class="fw__s">back right on time</div></div>
+        </div>
+
+      <div class="phone">
         <div class="phone__screen">
           <div class="pa">
 
@@ -260,8 +281,57 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
   </header>
+
+  <!-- PROOF STRIP + LANGUAGE TICKER
+       The page went hero → section → section → section, all in the same
+       shape. These two bands break that up, and the numbers are the app's
+       real ones (llms-full.txt): nine modes, 27 TTS languages, 50+ offline
+       translation languages, 11 achievements. script.js counts them up. -->
+  <section class="proof" id="proof" aria-label="FlexLex in numbers">
+    <div class="wrap">
+      <div class="proof__grid">
+        <div class="stat"><div class="stat__n" data-count="9">9</div><div class="stat__l">study modes</div></div>
+        <div class="stat"><div class="stat__n" data-count="27">27</div><div class="stat__l">languages spoken aloud</div></div>
+        <div class="stat"><div class="stat__n" data-count="50" data-suffix="+">50+</div><div class="stat__l">translated on-device</div></div>
+        <!-- Not "0 accounts": a zero next to 9 / 27 / 50+ reads as a null
+             value rather than a boast, it is the one figure that cannot
+             count up, and the hero's trust chips already say "No account"
+             200px above. 11 badges across four tracks — llms-full.txt:247. -->
+        <div class="stat"><div class="stat__n" data-count="11">11</div><div class="stat__l">achievements to unlock</div></div>
+      </div>
+    </div>
+
+    <!-- Two identical halves; the track travels exactly -50%, so the loop
+         has no seam. Duplicated in markup rather than cloned in JS so it
+         still scrolls with scripting off. -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__row">
+          <span class="lang c-green">Deutsch</span><span class="lang c-blue">Español</span>
+          <span class="lang c-purple">Français</span><span class="lang c-teal">Italiano</span>
+          <span class="lang c-orange">日本語</span><span class="lang c-pink">Português</span>
+          <span class="lang c-indigo">Nederlands</span><span class="lang c-lime">Čeština</span>
+          <span class="lang c-amber">Polski</span><span class="lang c-green">Svenska</span>
+          <span class="lang c-blue">한국어</span><span class="lang c-purple">Türkçe</span>
+          <span class="lang c-teal">Русский</span><span class="lang c-orange">中文</span>
+          <span class="lang c-pink">Norsk</span><span class="lang c-indigo">Suomi</span>
+        </div>
+        <div class="ticker__row">
+          <span class="lang c-green">Deutsch</span><span class="lang c-blue">Español</span>
+          <span class="lang c-purple">Français</span><span class="lang c-teal">Italiano</span>
+          <span class="lang c-orange">日本語</span><span class="lang c-pink">Português</span>
+          <span class="lang c-indigo">Nederlands</span><span class="lang c-lime">Čeština</span>
+          <span class="lang c-amber">Polski</span><span class="lang c-green">Svenska</span>
+          <span class="lang c-blue">한국어</span><span class="lang c-purple">Türkçe</span>
+          <span class="lang c-teal">Русский</span><span class="lang c-orange">中文</span>
+          <span class="lang c-pink">Norsk</span><span class="lang c-indigo">Suomi</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- STUDY MODES -->
   <section class="section" id="modes">
@@ -590,7 +660,7 @@
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><span class="sym">arrow_upward</span></button>
   <div id="tip" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2026091402"></script>
-  <script src="modes.js?v=2026091402"></script>
+  <script src="script.js?v=2026091601"></script>
+  <script src="modes.js?v=2026091601"></script>
 </body>
 </html>

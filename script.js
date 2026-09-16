@@ -237,3 +237,47 @@
     });
   })();
 })();
+
+/* ── Proof strip: count the numbers up as they arrive ──
+ *
+ * The finished value is in the HTML, so a visitor with no JS, no
+ * IntersectionObserver or reduced motion simply reads 9 / 27 / 50+ / 0.
+ * This only ever animates from 0 to what is already written.
+ */
+(function () {
+  var nums = document.querySelectorAll('.stat__n[data-count]');
+  if (!nums.length) return;
+
+  var reduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) return;
+
+  function run(el) {
+    var end = parseInt(el.dataset.count, 10);
+    var suffix = el.dataset.suffix || '';
+    if (!(end > 0)) return;            // "0 accounts" has nothing to count
+    var dur = 1100;
+    var t0 = null;
+
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      // easeOutCubic — fast off the mark, settles onto the final value.
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * e) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(frame);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      run(e.target);
+    });
+  }, { threshold: 0.6 });
+
+  nums.forEach(function (n) { io.observe(n); });
+})();

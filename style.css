@@ -1035,3 +1035,442 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   }
   .tile-go { opacity: 1; transform: none; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   JUICE LAYER — 2026-09-16
+   ----------------------------------------------------------------------
+   A second pass over the motion layer above. Same rule as before: this is
+   all presentation, none of it carries meaning, and the page reads the
+   same with every line of it switched off.
+
+   The brief was "juicier, more modern, smoother" — so the moves here are
+   the app's own, turned up, rather than a new visual language:
+
+     · the chunky solid-offset shadow that every button and tile in the
+       app already has, extended to the flat card surfaces (feature cards,
+       plans, FAQ rows, SRS steps), so the whole page reads as tactile
+     · a hero stage — glow pad, floating word cards, a drawn underline
+     · a proof strip and a language ticker, because the page had one
+       rhythm (eyebrow · h2 · lede · grid) repeated seven times
+     · the ambient wash pulled WAY back. At .20 the green blob sat over
+       the entire cream scaffold and turned it grey-green; the hero copy
+       was reading on a tint. It is a hint of colour, not a backdrop.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Ambient wash, dialled down ──
+   Light especially: #FBF7EC is the app's paper and it should look like
+   paper. Dark can carry more, since the colour reads as light in a dark
+   room rather than as dirt on a light one. */
+.aura i { opacity: .11; filter: blur(130px); }
+:root[data-theme="dark"] .aura i { opacity: .20; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .aura i { opacity: .20; }
+}
+
+/* ── Paper texture ──
+   A dot lattice, scrolling with the page (fixed reads as dead), fading
+   out down the hero so it never runs under body copy. currentColor so
+   one rule covers both themes. */
+.hero { position: relative; }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--ink) 13%, transparent);
+  background-image: radial-gradient(currentColor .9px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+}
+.hero__inner { position: relative; z-index: 1; }
+
+/* ── HERO STAGE ──────────────────────────────────────────────────────
+   The phone used to sit on empty scaffold. It now stands on a glow pad
+   with three word cards floating around it — the product's actual
+   content, orbiting the product. */
+.hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* Room for the cards to overhang the phone without clipping. */
+  padding: 26px 0;
+}
+
+/* The pad. Two stacked radials: a wide accent bloom and a tighter warm
+   core, so the phone looks lit rather than pasted on. */
+.hero__glow {
+  position: absolute;
+  z-index: 0;
+  width: 132%;
+  aspect-ratio: 1;
+  max-width: 560px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%,
+      color-mix(in srgb, var(--cat-green) 26%, transparent) 0%,
+      transparent 62%),
+    radial-gradient(circle at 50% 62%,
+      color-mix(in srgb, var(--cat-blue) 20%, transparent) 0%,
+      transparent 55%);
+  filter: blur(34px);
+  animation: glow-pulse 9s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1);    opacity: .9; }
+  50%      { transform: scale(1.09); opacity: 1; }
+}
+.hero__stage .phone { position: relative; z-index: 2; }
+
+/* Floating word cards. Absolutely placed against the stage, each on its
+   own float loop at its own speed so they never move as a block. */
+.fw {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  box-shadow: 0 4px 0 var(--btn-depth), 0 18px 30px -18px rgba(20, 18, 26, .5);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: float-card 7s ease-in-out infinite;
+}
+.fw__ico {
+  width: 28px; height: 28px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  color: #fff;
+  flex: none;
+}
+.fw__ico .sym { font-size: 17px; }
+.fw__t {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: .82rem;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+.fw__s { font-size: .68rem; color: var(--muted); font-weight: 600; line-height: 1.25; }
+
+/* Placement: one high-left, one low-left, one mid-right, all overhanging
+   the phone's edge so the composition has depth instead of a halo. */
+.fw--1 { top: 6%;  left: -8%;  animation-delay: -.6s; }
+.fw--2 { bottom: 14%; left: -4%; animation-delay: -3.4s; animation-duration: 8.4s; }
+.fw--3 { top: 42%; right: -9%;  animation-delay: -1.9s; animation-duration: 6.4s; }
+@keyframes float-card {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.4deg); }
+  50%      { transform: translate3d(0, -14px, 0) rotate(1.2deg); }
+}
+
+/* Under 1080 the cards start colliding with the copy column; under 880
+   the hero is one column and there is no side room at all. */
+@media (max-width: 1080px) { .fw--1, .fw--3 { display: none; } }
+@media (max-width: 880px)  { .fw { display: none; } }
+
+/* ── Drawn underline under the headline's second line ──
+   A stroke, not a border: it has the wobble of something drawn, and it
+   draws itself in on load. */
+.swash { position: relative; display: inline-block; }
+.swash svg {
+  position: absolute;
+  left: -2%;
+  bottom: -.22em;
+  width: 104%;
+  height: .34em;
+  overflow: visible;
+  pointer-events: none;
+}
+.swash path {
+  fill: none;
+  stroke: var(--cat-green);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: .9;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: draw 1100ms cubic-bezier(.3, .9, .3, 1) 620ms forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ── Trust row as chips ──
+   Three bare grey labels read as fine print. As chips they read as three
+   claims, which is what they are. */
+.hero__trust { gap: 10px; }
+.hero__trust span {
+  padding: 7px 14px 7px 11px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  border: 1px solid var(--card-border);
+  font-size: .82rem;
+  transition: transform var(--t-fast) ease-out, border-color var(--t-fast);
+}
+.hero__trust span:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--card-border));
+}
+
+/* ── PROOF STRIP ─────────────────────────────────────────────────────
+   Four numbers, counted up as they arrive. The figures are the app's
+   real ones (nine modes, 27 TTS languages, 50+ translation languages,
+   11 achievements) — see llms-full.txt.
+
+   No card surface here, deliberately. The first version put each figure
+   in a 245px card holding a 37px numeral and three words, so every one
+   was mostly empty and the row read as unfinished placeholders. The
+   numerals are the graphic: big, in the accent, separated by hairlines.
+   It also keeps the band from competing with the eight-colour mode grid
+   immediately below it. */
+.proof { padding: 40px 0 0; position: relative; }
+.proof::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--card-border) 18%,
+                              var(--card-border) 82%, transparent);
+}
+/* No gap: the dividers sit on the column edges, so a gap would leave
+   them floating away from the figures they separate. */
+.proof__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { position: relative; text-align: center; padding: 6px 10px; }
+/* Divider on every stat but the first — three rules' worth of borders in
+   one, and it never draws an edge at the ends of the row. */
+.stat + .stat::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 12%; bottom: 12%;
+  width: 1px;
+  background: var(--card-border);
+}
+.stat__n {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -.05em;
+  line-height: 1;
+  color: var(--accent);
+}
+.stat__l {
+  margin-top: 8px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+/* Two up on a phone; the divider has to move to the second column only,
+   or the left-hand stat of each row gets an edge against nothing. */
+@media (max-width: 720px) {
+  .proof__grid { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+  .stat + .stat::before { display: none; }
+  .stat:nth-child(even)::before { display: block; }
+}
+
+/* ── LANGUAGE TICKER ─────────────────────────────────────────────────
+   Two identical halves scrolling as one track, so the loop is seamless:
+   the animation moves exactly -50%, which lands the second half where
+   the first started. Edges are masked so chips fade rather than clip. */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  /* It sat 20px under the figures and read as attached to them. The air
+     above is what makes the two parts one band instead of two widgets. */
+  padding: 38px 0 12px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 52s linear infinite;
+}
+.ticker:hover .ticker__track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker__row { display: flex; gap: 10px; padding-right: 10px; }
+.lang {
+  /* Bigger than the first pass: at .85rem in a thin single row the pills
+     read as a stray nav bar rather than a marquee. */
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: .9rem;
+  white-space: nowrap;
+  color: var(--tile-label);
+}
+/* The .c-* classes bring the category fill; the tile depth shadow would
+   read as a misaligned drop under a pill, so it goes. */
+.lang.c-green, .lang.c-blue, .lang.c-purple, .lang.c-teal,
+.lang.c-orange, .lang.c-pink, .lang.c-indigo, .lang.c-lime { box-shadow: none; }
+.lang.c-amber { background: var(--cat-amber-soft); }
+
+/* ── CHUNKY CARD MATERIAL ────────────────────────────────────────────
+   The single biggest reason the page felt flatter than the app: every
+   card here was a 1px hairline with a soft blur, while everything in
+   the product sits on a solid offset shadow (fx_widgets _glossy, and
+   every mode tile). Same idea, applied to the flat surfaces — and the
+   hover lifts OUT of the shadow rather than adding a second one. */
+.fcard, .srs__step, .faq__item { border-width: 1.5px; }
+.fcard, .srs__step, .faq__item, .plan {
+  box-shadow: 0 4px 0 var(--btn-depth), var(--card-shadow);
+}
+.fcard:hover, .srs__step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 0 var(--btn-depth), 0 20px 34px -20px rgba(20, 18, 26, .42);
+}
+.plan:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 0 var(--btn-depth), 0 24px 42px -24px rgba(20, 18, 26, .45);
+}
+.plan--pro { box-shadow: 0 4px 0 var(--accent-depth), var(--card-shadow); }
+.plan--pro:hover { box-shadow: 0 10px 0 var(--accent-depth), 0 24px 42px -24px rgba(20, 18, 26, .45); }
+.faq__item[open] {
+  box-shadow: 0 4px 0 var(--accent-depth);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--card-border));
+}
+
+/* Feature icons get the same solid depth their equivalents have in-app. */
+.fcard__ico { box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+
+/* ── SECTION FURNITURE ───────────────────────────────────────────────
+   The eyebrow was loose-tracked caps floating over nothing. As a chip
+   with a live dot it anchors the section and gives each band a start. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 11px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  font-size: .7rem;
+  margin-bottom: 15px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+  animation: dot-pulse 2.6s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: .45; transform: scale(.72); }
+}
+/* Story's amber eyebrow already carries an icon, so it drops the dot and
+   takes the band's own tint. */
+.eyebrow--amber {
+  background: color-mix(in srgb, var(--cat-amber) 14%, transparent);
+  border-color: color-mix(in srgb, var(--cat-amber) 34%, transparent);
+}
+.eyebrow--amber::before { display: none; }
+
+/* The hard 1px rule between sections becomes one that fades at both ends,
+   so a band edge stops being a line ruled across the page. */
+.section { border-top: 0; position: relative; }
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--card-border) 18%,
+                              var(--card-border) 82%, transparent);
+}
+.story::before {
+  background: linear-gradient(90deg, transparent, var(--story-band-line) 14%,
+                              var(--story-band-line) 86%, transparent);
+}
+
+/* ── DOWNLOAD BAND ───────────────────────────────────────────────────
+   The last thing on the page was plain centred text on the scaffold. It
+   is a panel now, so the page finishes on something. */
+.cta { padding-bottom: 86px; }
+.cta .wrap {
+  position: relative;
+  border-radius: var(--r-xl);
+  padding: 54px 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 120% at 50% -10%,
+      color-mix(in srgb, var(--cat-green) 17%, transparent), transparent 70%),
+    var(--card);
+  border: 1.5px solid var(--card-border);
+  box-shadow: 0 6px 0 var(--btn-depth), var(--card-shadow);
+}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow, .fw, .ticker__track, .eyebrow::before { animation: none; }
+  .swash path { stroke-dashoffset: 0; animation: none; }
+}
+
+/* ── Fixes found by rendering the above ───────────────────────────────── */
+
+/* Pricing centres its eyebrow with `text-align: center`, which centred the
+   TEXT inside the chip once the chip became a box of its own. The box has
+   to be centred, not its contents. (.cta works already: it sets
+   text-align on the section, and an inline-flex chip is an inline-level
+   box, so that centres the chip itself.) */
+.pricing .eyebrow { margin-left: auto; margin-right: auto; }
+
+/* preserveAspectRatio="none" lets the stroke stretch to whatever word it
+   underlines, so the width is right for "them." and stays right if the
+   copy changes. Non-uniform scaling thins the stroke vertically, so it is
+   drawn heavier to compensate. */
+.swash svg { height: .3em; }
+.swash path { stroke-width: 11; }
+
+/* Three claims, one row. At .82rem the third chip wrapped onto its own
+   line in the hero's column and the row read as 2 + 1. */
+.hero__trust span { padding: 6px 13px 6px 10px; font-size: .78rem; }
+.hero__trust .sym { font-size: 17px; }
+
+/* The cards were overhanging far enough to sit ON the screen: the streak
+   card covered the Match tile and the due card covered Story's AI pill.
+   The phone is the product shot — the cards clip its bezel now, nothing
+   more. (Stage column ≈ 490px, phone 299px, so ≈95px of gutter a side.) */
+.fw--1 { top: 4%;    left: -13%; }
+.fw--2 { bottom: 12%; left: -17%; }
+.fw--3 { top: 46%;   right: -15%; }
+
+/* The stroke sat a line's worth below the word and read as a separate
+   object. Tucked up under the baseline, and lighter now that it is
+   stretched across one short word rather than a whole line. */
+.swash svg { bottom: -.1em; height: .26em; }
+.swash path { stroke-width: 10; }
+
+/* Dark eats the glow pad: the same mix that lifts a cream scaffold
+   disappears against #16150F. It carries roughly twice the colour there. */
+:root[data-theme="dark"] .hero__glow,
+:root[data-theme="dark"] .cta .wrap { --glow-k: 34%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero__glow,
+  :root:not([data-theme="light"]) .cta .wrap { --glow-k: 34%; }
+}
+.hero__glow {
+  background:
+    radial-gradient(circle at 50% 45%,
+      color-mix(in srgb, var(--cat-green) var(--glow-k, 26%), transparent) 0%,
+      transparent 62%),
+    radial-gradient(circle at 50% 62%,
+      color-mix(in srgb, var(--cat-blue) calc(var(--glow-k, 26%) - 6%), transparent) 0%,
+      transparent 55%);
+}
+.cta .wrap {
+  background:
+    radial-gradient(ellipse 90% 120% at 50% -10%,
+      color-mix(in srgb, var(--cat-green) calc(var(--glow-k, 26%) - 9%), transparent),
+      transparent 70%),
+    var(--card);
+}
+
+/* The glow pad is deliberately wider than the phone (132%), which on a
+   390px viewport put it 45px past the right edge — measured as
+   scrollWidth 435 vs clientWidth 390. `clip` rather than `hidden` so the
+   hero never becomes a scroll container. */
+.hero { overflow-x: clip; }
