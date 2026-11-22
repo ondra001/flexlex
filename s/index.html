@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
   <title>Shared FlexLex set</title>
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/flx-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/flx-logo.png" />
   <!-- Preview card for chat apps. The set data is in the URL #fragment, which
        is never sent to the server, so the card is generic by design — but it
        gives shared links a tidy look instead of a bare URL. -->
@@ -19,31 +21,281 @@
   <meta name="twitter:title" content="Shared FlexLex set" />
   <meta name="twitter:description" content="Tap to open this vocabulary set in FlexLex." />
   <meta name="twitter:image" content="https://flexlex.app/og-image.png" />
-  <meta name="theme-color" content="#FBF7EC" />
+  <meta name="theme-color" content="#0F1218" />
   <!-- Theme first, synchronously: it stamps data-theme before any paint. -->
-  <script src="/theme.js?v=2026091603"></script>
+  <script src="/theme.js?v=2026112201"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0" />
-  <link rel="stylesheet" href="/theme.css?v=2026091603" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,menu,notifications_active,palette,person_off,photo_camera,play_arrow,public,quiz,school,search,sell,send,shield,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" />
+  <link rel="stylesheet" href="/theme.css?v=2026112201" />
+  <!-- The landing page's nav + motion layer, so the header (and the logo in
+       its top-left corner) sits in exactly the same place on every page. -->
+  <link rel="stylesheet" href="/style.css?v=2026112201" />
+  <link rel="stylesheet" href="/fx.css?v=2026112201" />
+  <link rel="stylesheet" href="/system.css?v=2026112201" />
   <style>
     /* Page-specific only — resets, primitives and tokens live in theme.css. */
-    body { min-height: 100vh; padding: 24px; display: flex; justify-content: center; }
-    /* width:100% matters — body is a flex container, so .wrap would otherwise
-       shrink to its content. */
-    .wrap { width: 100%; max-width: 640px; padding: 0; }
-    .top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 24px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-family: 'Nunito', system-ui, sans-serif; font-weight: 900;
-      letter-spacing: -0.03em; font-size: 1.4rem; color: var(--ink);
-    }
-    .brand img { width: 26px; height: 26px; border-radius: 7px; }
+    body { min-height: 100vh; }
+    /* Same 1080px frame and nav as every other page. */
+    .page { padding: 34px 0 90px; }
+    /* style.css owns .w (Story's tappable words); the word list here
+       reuses the class name for a plain term, so neutralise it. */
+    .word .w { background: none; border: 0; padding: 0; border-radius: 0; cursor: auto; }
     .card { padding: 24px; margin-bottom: 16px; }
+    .page .wrap { max-width: 760px; }
+
+    /* ── Shared-set landing: study here first, the app one tap away ── */
+    .ss-kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px 5px 9px; border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent); font-size: .74rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .ss-kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .ss-hero { padding: 28px 26px 24px; }
+    .ss-hero .set-name { font-size: clamp(1.7rem, 5vw, 2.4rem); text-wrap: balance; }
+    .ss-meta .nb { white-space: nowrap; }
+    .ss-meta { color: var(--muted); margin-top: 6px; font-size: .95rem; font-weight: 600; }
+    @media (max-width: 420px) { .ss-meta { font-size: .84rem; } }
+    .ss-study { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 12px; }
+    .ss-go {
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      padding: 16px; border-radius: 18px; cursor: pointer;
+      background: var(--card); border: 2px solid var(--card-border);
+      box-shadow: 0 4px 0 var(--btn-depth);
+      transition: transform 400ms var(--spring, ease), box-shadow 150ms;
+      font: inherit; color: inherit;
+    }
+    .ss-go:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--btn-depth); }
+    .ss-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-depth); transition-duration: 80ms; }
+    .ss-go:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .ss-go b { display: block; font-family: 'Nunito', system-ui, sans-serif; font-size: 1.12rem; font-weight: 900; }
+    .ss-go small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+    .ss-ico {
+      flex: none; width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center; color: #fff;
+    }
+    .ss-ico .sym { font-size: 26px; }
+    .ss-free { color: var(--muted); font-size: .82rem; text-align: center; }
+
+    .ss-app h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .ss-app > p { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .ss-locked { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .ss-lk {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 14px 6px 12px; border-radius: 16px; text-align: center;
+      background: var(--card-2, var(--card)); border: 1.5px solid var(--card-border);
+      font-size: .8rem; font-weight: 700; color: var(--label, inherit);
+      transition: transform 400ms var(--spring, ease);
+    }
+    .ss-lk:hover { transform: translateY(-3px) rotate(-1deg); }
+    .ss-lk .ss-ico { width: 40px; height: 40px; border-radius: 12px; }
+    .ss-lk .ss-ico .sym { font-size: 21px; }
+    .ss-lk::after {
+      content: 'App'; position: absolute; top: 7px; right: 7px;
+      padding: 1px 6px; border-radius: 99px; font-size: .6rem; font-weight: 800;
+      letter-spacing: .04em; background: var(--ink); color: var(--scaffold);
+    }
+    .ss-lk--more { justify-content: center; background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: var(--accent); }
+    .ss-lk--more::after { display: none; }
+    .ss-lk--more strong { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.5rem; font-weight: 900; line-height: 1; }
+
+    .ss-listhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .ss-listhead h2 { font-size: 1.1rem; }
+    .ss-dl { background: none; border: 0; color: var(--accent-ink); font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; padding: 0; }
+
+    /* The bar that stays: logo, one line of why, one button. */
+    .ss-bar {
+      position: fixed; z-index: 60; left: 50%; bottom: 14px;
+      transform: translate(-50%, 140%);
+      width: min(720px, calc(100% - 24px));
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 10px 10px 12px; border-radius: 22px;
+      background: linear-gradient(168deg, #86A4E2 0%, #5E76BE 45%, #3F4C93 100%);
+      color: #fff; box-shadow: 0 5px 0 #232A5E, 0 20px 40px -14px rgba(20, 30, 90, .6);
+      transition: transform 600ms var(--spring, ease), opacity 280ms ease;
+    }
+    .ss-bar.is-in { transform: translate(-50%, 0); }
+    .ss-bar img { width: 44px; height: 44px; border-radius: 12px; flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+    .ss-bar__t { flex: 1; min-width: 0; line-height: 1.25; }
+    .ss-bar__t b { display: block; font-family: 'Nunito', system-ui, sans-serif; font-weight: 900; font-size: 1rem; }
+    .ss-bar__t span { display: block; font-size: .78rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ss-bar .btn { flex: none; }
+    .ss-bar__t em { font-style: normal; }
+    .page { padding-bottom: 64px; }
+    /* Room for the pinned bar: the last row can always scroll clear of it. */
+    body { padding-bottom: 96px; }
+    /* The fixed "Get the app" bar never sits on the footer's last row
+       (body's 96px supplies the rest of the room). */
+    .footer { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    /* b2: the footer reaches the page's bottom edge (over body's 96px) so its
+       cropped wordmark (fx.css §38) is cut by the page edge, not mid-air;
+       the pinned bar floats over that strip, which holds only the mark. */
+    .footer { margin-bottom: -96px; padding-bottom: calc(116px + env(safe-area-inset-bottom)); }
+
+    /* ── Juice ───────────────────────────────────────────────────── */
+    @property --ss-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    #root .card { opacity: 0; }
+    #root.is-in .card { animation: ss-in 700ms cubic-bezier(.2, 1.25, .4, 1) calc(var(--i, 0) * 110ms) both; }
+    @keyframes ss-in { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+    #root.is-in .ss-lk { animation: ss-pop 620ms cubic-bezier(.2, 1.5, .4, 1) calc(320ms + var(--j, 0) * 70ms) both; }
+    @keyframes ss-pop { from { opacity: 0; transform: scale(.6) rotate(-6deg); } to { opacity: 1; transform: none; } }
+
+    .ss-top { display: flex; align-items: flex-start; gap: 18px; }
+    .ss-top__t { flex: 1; min-width: 0; }
+    .ss-fan { position: relative; flex: none; width: 170px; height: 118px; margin: 0 4px 0 0; perspective: 800px; }
+    /* The fan is a shortcut into Flashcards: it lifts and tilts under the
+       pointer and presses in on tap. */
+    button.ss-fan { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer;
+      border-radius: 16px; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: transform 420ms cubic-bezier(.2, 1.5, .4, 1); }
+    button.ss-fan:active { transform: scale(.95) rotate(-2deg); transition-duration: 90ms; }
+    button.ss-fan:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 4px; }
+    @media (hover: hover) and (pointer: fine) {
+      button.ss-fan:hover { transform: translateY(-5px) rotate(-4deg); }
+    }
+    .ss-fc {
+      position: absolute; left: 22px; top: 12px; width: 130px; height: 88px;
+      animation: ss-bob 4.2s ease-in-out infinite;
+    }
+    .ss-fc--back { transform: rotate(calc(-13deg + var(--k) * 22deg)) translateX(calc(-10px + var(--k) * 20px));
+      animation-delay: calc(-1.4s - var(--k) * 1.4s); }
+    .ss-fc--back::before { content: ''; position: absolute; inset: 0; border-radius: 14px; background: var(--card);
+      border: 1.5px solid var(--card-border); box-shadow: 0 4px 0 var(--btn-depth); }
+    .ss-fc--back:nth-child(1)::before { border-top: 4px solid var(--cat-blue); }
+    .ss-fc--back:nth-child(2)::before { border-top: 4px solid var(--cat-purple); }
+    /* Two faint text bars: a back card always reads as a flashcard. */
+    .ss-fc--back::after {
+      content: ''; position: absolute; left: 24%; right: 24%; top: calc(50% - 10px); height: 20px;
+      background:
+        linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 0 0) top / 100% 7px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 0 0) 50% 100% / 62% 6px no-repeat;
+    }
+    .ss-fc--ghost { z-index: 2; pointer-events: none; }
+    .ss-fc--ghost.is-out { transition: transform 440ms cubic-bezier(.5, 0, .8, .4), opacity 240ms ease-in 200ms; }
+    .ss-fc--live.is-wait { opacity: 0; }
+    .ss-fc--live { z-index: 1; transition: transform 340ms cubic-bezier(.5, 0, .8, .4), opacity 340ms; }
+    .ss-fc--live.is-out { transform: translate(70px, -26px) rotate(24deg) scale(.9); opacity: 0; }
+    .ss-fc--live.is-snap, .ss-fc--live.is-snap .ss-fc__in { transition: none !important; }
+    .ss-fc--live.is-deal { animation: ss-deal 620ms cubic-bezier(.2, 1.4, .4, 1) both, ss-bob 4.2s ease-in-out infinite; }
+    @keyframes ss-deal { from { transform: translate(-40px, 30px) rotate(-22deg) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes ss-bob {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+    .ss-fc__in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+      transition: transform 700ms cubic-bezier(.2, 1.3, .4, 1); }
+    .ss-fc.is-flip .ss-fc__in { transform: rotateY(180deg); }
+    .ss-fc__f, .ss-fc__b {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center;
+      border-radius: 14px; backface-visibility: hidden; overflow: hidden;
+      font: 900 .92rem/1.15 'Nunito', system-ui, sans-serif; word-break: break-word;
+    }
+    .ss-fc__f { background: var(--card); color: var(--ink); border: 1.5px solid var(--card-border); border-top: 4px solid var(--cat-green);
+      box-shadow: 0 4px 0 var(--btn-depth), 0 14px 24px -12px rgba(0, 0, 0, .35); font-size: 1.02rem; }
+    .ss-fc__b { transform: rotateY(180deg); color: #fff; font-size: 1.02rem;
+      background: linear-gradient(150deg, #5EE04A, #14A957); box-shadow: 0 4px 0 #0E7A3E, 0 14px 24px -12px rgba(0, 0, 0, .35); }
+
+    /* Study buttons: a sheen that passes now and then, icon hops on hover */
+    .ss-go { position: relative; overflow: hidden; }
+    .ss-go::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+      transform: translateX(-120%); animation: ss-sheen 5s ease-in-out infinite;
+    }
+    .ss-go + .ss-go::after { animation-delay: .35s; }
+    @keyframes ss-sheen { 0%, 62% { transform: translateX(-120%); } 88%, 100% { transform: translateX(120%); } }
+    .ss-go .ss-ico { transition: transform 500ms cubic-bezier(.2, 1.5, .4, 1); }
+    .ss-go:hover .ss-ico { transform: rotate(-9deg) scale(1.1); }
+
+    /* Locked tiles: a glint runs across them one after another */
+    .ss-lk { overflow: hidden; }
+    .ss-lk::before {
+      content: ''; position: absolute; inset: -20% -60%; pointer-events: none;
+      background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .7) 50%, transparent 58%);
+      transform: translateX(-100%);
+      animation: ss-glint 6s ease-in-out calc(1.4s + var(--j, 0) * 160ms) infinite;
+    }
+    @keyframes ss-glint { 0% { transform: translateX(-100%); } 14%, 100% { transform: translateX(100%); } }
+    .ss-lk::after { animation: ss-lock 6s ease-in-out calc(1.4s + var(--j, 0) * 160ms) infinite; transform-origin: 50% 0; }
+    @keyframes ss-lock { 0%, 4%, 16%, 100% { rotate: 0deg; } 7% { rotate: -14deg; } 10% { rotate: 10deg; } 13% { rotate: -5deg; } }
+    .ss-lk:hover .ss-ico { animation: ss-jump 600ms cubic-bezier(.2, 1.5, .4, 1); }
+    @keyframes ss-jump { 40% { transform: translateY(-7px) rotate(-8deg) scale(1.08); } }
+    .ss-lk--more strong { display: inline-block; animation: ss-beat 2.4s ease-in-out infinite; }
+    @keyframes ss-beat { 0%, 70%, 100% { transform: none; } 78% { transform: scale(1.3); } 86% { transform: scale(.95); } }
+
+    /* The bar: a lit edge that runs round it, a sheen, a hopping logo */
+    .ss-bar__glow {
+      position: absolute; inset: -2px; border-radius: 24px; padding: 2.5px; pointer-events: none;
+      background: conic-gradient(from var(--ss-ang), #8CF0C0, #12B6F3, #C9B8FF, transparent 40%, transparent 70%, #8CF0C0);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: ss-spin 4s linear infinite;
+    }
+    @keyframes ss-spin { to { --ss-ang: 360deg; } }
+    .ss-bar::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; overflow: hidden;
+      background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .28) 50%, transparent 60%) no-repeat;
+      background-size: 250% 100%; animation: ss-barshine 4.5s ease-in-out 1.5s infinite;
+    }
+    @keyframes ss-barshine { 0%, 60% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+    .ss-bar img { animation: ss-hop 3.2s cubic-bezier(.3, 1.4, .5, 1) 1.2s infinite; }
+    @keyframes ss-hop { 0%, 64%, 100% { transform: none; } 72% { transform: translateY(-9px) rotate(-8deg); } 80% { transform: scale(1.08, .92); } 88% { transform: translateY(-2px) rotate(3deg); } }
+    .ss-bar .btn { position: relative; }
+    .ss-bar .btn::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      animation: ss-ring 2.2s ease-out infinite;
+    }
+    @keyframes ss-ring { 0% { box-shadow: 0 0 0 0 rgba(140, 240, 192, .7); } 70%, 100% { box-shadow: 0 0 0 14px rgba(140, 240, 192, 0); } }
+
+    /* Dark: a calm slate glass instead of the periwinkle gradient. */
+    :root[data-theme="dark"] .ss-bar {
+      background: linear-gradient(168deg, #262C44, #1B2035);
+      border: 1px solid rgba(140, 160, 255, .18);
+      box-shadow: 0 5px 0 #0E1124, 0 20px 40px -14px rgba(0, 0, 0, .6);
+    }
+    :root[data-theme="dark"] .ss-bar::after {
+      background-image: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .06) 50%, transparent 60%);
+    }
+    :root[data-theme="dark"] .ss-bar img { box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
+    :root[data-theme="dark"] .ss-bar__glow { opacity: .35; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .ss-bar {
+        background: linear-gradient(168deg, #262C44, #1B2035);
+        border: 1px solid rgba(140, 160, 255, .18);
+        box-shadow: 0 5px 0 #0E1124, 0 20px 40px -14px rgba(0, 0, 0, .6);
+      }
+      :root:not([data-theme="light"]) .ss-bar::after {
+        background-image: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .06) 50%, transparent 60%);
+      }
+      :root:not([data-theme="light"]) .ss-bar img { box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
+      :root:not([data-theme="light"]) .ss-bar__glow { opacity: .35; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ss-go::after, .ss-lk::before, .ss-lk::after, .ss-lk--more strong,
+      .ss-bar__glow, .ss-bar::after, .ss-bar img, .ss-bar .btn::after { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      .ss-fan { width: 104px; height: 84px; margin: 30px -6px 0 0; }
+      .ss-fc { width: 86px; height: 58px; left: 10px; top: 10px; }
+      .ss-fc--back::before { border-radius: 11px; }
+      .ss-fc__f, .ss-fc__b { font-size: .76rem !important; padding: 5px; border-radius: 11px; }
+      .ss-hero { padding: 22px 18px 18px; }
+      .ss-study { grid-template-columns: 1fr; gap: 10px; }
+      .ss-locked { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+      .ss-lk { padding: 11px 2px 9px; font-size: .68rem; border-radius: 13px; }
+      .ss-lk .ss-ico { width: 34px; height: 34px; border-radius: 10px; }
+      .ss-lk::after { top: 4px; right: 4px; font-size: .52rem; padding: 0 4px; }
+      .ss-bar { bottom: 10px; }
+      .ss-bar { gap: 10px; padding: 8px 8px 8px 9px; border-radius: 18px; }
+      .ss-bar img { width: 38px; height: 38px; border-radius: 10px; }
+      .ss-bar__t em { display: none; }
+      .ss-app h2 { font-size: 1.08rem; }
+    }
     .set-name {
       font-family: 'Nunito', system-ui, sans-serif;
       font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.06;
@@ -51,7 +303,7 @@
     .langs { color: var(--muted); margin-top: 4px; font-size: 0.95rem; }
     .count { color: var(--muted); margin-top: 4px; font-size: 0.9rem; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 8px; }
-    .btn { flex: 1; min-width: 200px; }
+    .page .actions .btn { flex: 1; min-width: 200px; }
     .btn--primary {
       background: linear-gradient(180deg, var(--accent-lite), var(--accent));
       color: var(--on-accent); box-shadow: 0 4px 0 var(--accent-depth);
@@ -68,34 +320,120 @@
     .word .t { color: var(--muted); text-align: right; }
     .error { color: var(--danger); font-weight: 600; }
     .muted { color: var(--muted); }
-    a.plain { color: var(--accent); font-weight: 600; }
+    a.plain { color: var(--accent-ink); font-weight: 600; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="/"><img src="/flx-logo.png" alt="" />FlexLex</a>
-      <button class="theme-btn" type="button"><span class="sym sym-light">dark_mode</span><span class="sym sym-dark">light_mode</span></button>
+<body data-no-dock class="page-ambient">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav class="nav" id="nav">
+    <div class="nav__progress" aria-hidden="true"><i id="navProgress"></i></div>
+    <div class="wrap nav__inner">
+      <a href="/" class="nav__logo"><img src="/flx-logo-144.png" alt="" width="34" height="34">FlexLex</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span class="sym">menu</span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/#modes">Study modes</a></li>
+        <li><a href="/#story">Story</a></li>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/create/">Create a set</a></li>
+        <li>
+          <button class="theme-btn">
+            <span class="sym sym-light">dark_mode</span>
+            <span class="sym sym-dark">light_mode</span>
+          </button>
+        </li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--sm">Get the app</a></li>
+      </ul>
     </div>
+  </nav>
+
+  <main class="page" id="main">
+  <div class="wrap">
     <div id="root">
       <div class="card"><p class="muted">Loading shared set…</p></div>
     </div>
-    <p class="hint">
-      Don’t have FlexLex yet?
-      <a class="plain" href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener">Get it on Google Play</a>, then open this
-      link again — or download the file and import it from Settings.
-    </p>
   </div>
+  </main>
+
+  <!-- The QR symbol the footer button and the full-screen code draw from. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="qr-play" viewBox="0 0 33 33"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h7v1h-7zM9 0h2v1h-2zM18 0h4v1h-4zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM15 1h2v1h-2zM20 1h3v1h-3zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM15 2h2v1h-2zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h3v1h-3zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM16 4h2v1h-2zM19 4h5v1h-5zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h3v1h-3zM17 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM14 7h2v1h-2zM20 7h3v1h-3zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h4v1h-4zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM0 9h4v1h-4zM7 9h1v1h-1zM9 9h5v1h-5zM16 9h5v1h-5zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h4v1h-4zM1 10h6v1h-6zM9 10h1v1h-1zM13 10h3v1h-3zM18 10h1v1h-1zM21 10h2v1h-2zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM5 11h1v1h-1zM7 11h3v1h-3zM12 11h2v1h-2zM18 11h5v1h-5zM24 11h2v1h-2zM28 11h3v1h-3zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h2v1h-2zM14 12h4v1h-4zM19 12h1v1h-1zM22 12h4v1h-4zM27 12h3v1h-3zM0 13h3v1h-3zM7 13h1v1h-1zM10 13h3v1h-3zM16 13h5v1h-5zM23 13h1v1h-1zM26 13h1v1h-1zM30 13h3v1h-3zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2zM15 14h2v1h-2zM22 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h2v1h-2zM19 15h5v1h-5zM25 15h2v1h-2zM30 15h1v1h-1zM1 16h1v1h-1zM4 16h3v1h-3zM9 16h1v1h-1zM11 16h3v1h-3zM15 16h4v1h-4zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h2v1h-2zM7 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h4v1h-4zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM29 17h4v1h-4zM1 18h1v1h-1zM4 18h4v1h-4zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM20 18h1v1h-1zM26 18h3v1h-3zM30 18h2v1h-2zM2 19h1v1h-1zM7 19h4v1h-4zM12 19h2v1h-2zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h3v1h-3zM24 19h2v1h-2zM27 19h4v1h-4zM3 20h1v1h-1zM5 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM0 21h1v1h-1zM4 21h2v1h-2zM7 21h1v1h-1zM9 21h2v1h-2zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h5v1h-5zM23 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM12 23h2v1h-2zM16 23h1v1h-1zM19 23h6v1h-6zM29 23h3v1h-3zM0 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM10 26h1v1h-1zM15 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM15 27h2v1h-2zM20 27h5v1h-5zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h3v1h-3zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM24 29h2v1h-2zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h2v1h-2zM20 30h1v1h-1zM22 30h2v1h-2zM26 30h2v1h-2zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h3v1h-3zM15 31h1v1h-1zM20 31h4v1h-4zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h3v1h-3zM14 32h1v1h-1zM16 32h2v1h-2zM19 32h1v1h-1zM22 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></symbol></svg>
+
+  <!-- ═══ FOOTER (shared block, 2026-11-21) ══════════════════════════════
+       Copy this whole <footer> as-is to /create and /s (links that point at
+       sections of the home page use "/#id" there, as on /features/).
+       .footer__bar: © on the left; a theme toggle (any .theme-btn /
+       [data-theme-toggle] — theme.js + the fx.js circular wipe pick it up,
+       and the wipe starts from this button), then the scan-to-install QR
+       button (fx.js "QR full screen"; needs the #qr-play symbol on the
+       page) on ≥900px, or the small Play button on phones.
+       .footer__mark: the big cropped wordmark behind it all (fx.css §38),
+       revealed by script.js like the rest of .footer__inner. -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="nav__logo"><img src="/flx-logo-144.png" alt="" width="34" height="34">FlexLex</a>
+        <p>Learn words. Remember them.</p>
+        <p class="footer__tag"><span>Free on Android</span><span>Works offline</span><span>No account</span></p>
+        <div class="social">
+          <a class="social__link social__link--ig" href="https://www.instagram.com/flexlex.app/" target="_blank" rel="noopener me" aria-label="FlexLex on Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.13 5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+          </a>
+          <a class="social__link social__link--tt" href="https://www.tiktok.com/@flexlex437" target="_blank" rel="noopener me" aria-label="FlexLex on TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 1 1 .77-5.06V9.69a5.67 5.67 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.29 4.29 0 0 1-3.24-1.48z"/></svg>
+          </a>
+          <a class="social__link social__link--yt" href="https://www.youtube.com/@FlexLex.application" target="_blank" rel="noopener me" aria-label="FlexLex on YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81zM9.55 15.57V8.43L15.82 12z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__columns">
+        <div class="footer__col">
+          <h4>Product</h4>
+          <a href="/#modes">Study modes</a>
+          <a href="/#story">Story mode</a>
+          <a href="/features/">All features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/create/">Create a set</a>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <a href="/#faq">FAQ</a>
+          <a href="/#feedback">Send feedback</a>
+          <a href="mailto:support@flexlex.app">support@flexlex.app</a>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <a href="https://ondra001.github.io/legal-docs/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+          <a href="https://ondra001.github.io/legal-docs/terms-of-service" target="_blank" rel="noopener">Terms of service</a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <div class="footer__copy">© 2026 FlexLex</div>
+        <div class="footer__bar-actions">
+          <button class="theme-btn footer__theme" type="button" data-theme-toggle aria-label="Switch theme"><span class="sym sym-light">dark_mode</span><span class="sym sym-dark">light_mode</span><span class="footer__theme-l">Theme</span></button>
+          <span class="footer__scan" aria-hidden="true">Scan to install</span>
+          <button type="button" class="qr-btn" data-qr aria-haspopup="dialog" aria-label="Show a QR code to install FlexLex on your phone" title="Scan to install on your phone"><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><use href="#qr-play"/></svg></button>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play btn--play-sm footer__play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__mark" aria-hidden="true">FlexLex</div>
+    </div>
+  </footer>
+  <!-- ═══ /FOOTER ═══ -->
 
   <!-- Study overlay (Flashcards + Write). Shared with /create; operates on the
        already-decoded pairs, so it never touches the link format. -->
-  <script src="../study.js?v=2026091603"></script>
+  <script src="/study.js?v=2026112201"></script>
 
   <script>
     // Mirror of lib/features/share/share_link_format.dart. This page always
     // ships the newest decoder, so it is the safety net: even a link an
     // installed app can't yet parse can still be viewed and downloaded here.
     const MAX_SUPPORTED_ENVELOPE = 1;
+    const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.flexlex.app';
 
     async function decodeShareHash(hash) {
       const frag = hash.startsWith('#') ? hash.slice(1) : hash;
@@ -163,47 +501,195 @@
       URL.revokeObjectURL(url);
     }
 
+    // The seven modes that only the app has, in the app's own order.
+    const APP_MODES = [
+      ['checklist', 'Multi Choice', 'var(--cat-purple)'], ['assignment', 'Test', 'var(--cat-teal)'],
+      ['extension', 'Match', 'var(--cat-orange)'], ['bolt', 'Rush', 'var(--cat-pink)'],
+      ['graphic_eq', 'Spell', 'var(--cat-indigo)'], ['school', 'Learn', 'var(--cat-lime)'],
+      ['auto_stories', 'Story', 'var(--cat-amber)'],
+    ];
     function render(payload) {
       const pairs = normalizePairs(payload.words);
       const root = document.getElementById('root');
+      const name = payload.name || 'Shared set';
       const langs = [payload.src, payload.tgt].filter(Boolean).join(' → ');
+      const typeable = pairs.filter((p) => p.word && p.translation).length;
       const rows = pairs.map((p) =>
         `<li class="word"><span class="w">${esc(p.word)}</span>` +
         `<span class="t">${esc(p.translation)}</span></li>`).join('');
-
+      const locked = APP_MODES.map((m) =>
+        `<a class="ss-lk" href="${PLAY_URL}" target="_blank" rel="noopener" data-get>` +
+        `<span class="ss-ico" style="background:${m[2]}"><span class="sym">${m[0]}</span></span>${m[1]}</a>`).join('');
       root.innerHTML =
-        `<div class="card">
-           <div class="set-name">${esc(payload.name || 'Shared set')}</div>
-           ${langs ? `<div class="langs">${esc(langs)}</div>` : ''}
-           <div class="count">${pairs.length} word${pairs.length === 1 ? '' : 's'}</div>
-           <div class="actions">
-             <button class="btn btn--primary" id="openApp" type="button">Open in FlexLex</button>
-             <button class="btn btn--glass" id="study" type="button">Study here</button>
-             <button class="btn btn--glass" id="dl">Download file</button>
+        `<section class="card ss-hero">
+           <div class="ss-top">
+             <div class="ss-top__t">
+               <div class="ss-kicker">Shared with you</div>
+               <h1 class="set-name">${esc(name)}</h1>
+               <div class="ss-meta">${langs ? '<span class="nb">' + esc(langs) + '</span> · ' : ''}<span class="nb">${pairs.length} word${pairs.length === 1 ? '' : 's'}</span></div>
+             </div>
+             <button class="ss-fan" type="button" data-study="flashcards" aria-label="Start flashcards"></button>
            </div>
-           <p class="hint">If you have the app installed, “Open in FlexLex” imports
-             the set. Otherwise download the file and import it from
-             Settings → Import — or study it right here in your browser.</p>
-         </div>
-         <div class="card"><ul class="words">${rows}</ul></div>`;
-
+           <div class="ss-study">
+             <button class="ss-go ss-go--main" type="button" data-study="flashcards">
+               <span class="ss-ico" style="background:var(--cat-green)"><span class="sym">style</span></span>
+               <span><b>Flashcards</b><small>Flip through every word</small></span>
+             </button>
+             <button class="ss-go" type="button" data-study="write"${typeable ? '' : ' disabled'}>
+               <span class="ss-ico" style="background:var(--cat-blue)"><span class="sym">stylus_note</span></span>
+               <span><b>Write</b><small>${typeable ? 'Type it, get it checked' : 'Needs both sides filled in'}</small></span>
+             </button>
+           </div>
+           <p class="ss-free">Free, right here in your browser · no account</p>
+         </section>
+         <section class="card ss-app">
+           <h2>7 more ways to learn it — in the app</h2>
+           <p>Plus spaced repetition that brings each word back right before you’d forget it, and it remembers your progress.</p>
+           <div class="ss-locked">${locked}
+             <a class="ss-lk ss-lk--more" href="${PLAY_URL}" target="_blank" rel="noopener" data-get><strong>9</strong>modes, free</a>
+           </div>
+         </section>
+         <section class="card ss-list">
+           <div class="ss-listhead"><h2>Words in this set</h2><button class="ss-dl" id="dl" type="button">Download file</button></div>
+           <ul class="words">${rows}</ul>
+           <div class="ss-cta">
+             <a class="btn btn--go btn--full" data-get href="${PLAY_URL}" target="_blank" rel="noopener">${isAndroid()
+               ? 'Add these ' + pairs.length + ' word' + (pairs.length === 1 ? '' : 's') + ' to FlexLex'
+               : 'Get FlexLex, free on Android'}</a>
+             <p class="ss-cta__note">Free · no account · works offline</p>
+           </div>
+         </section>`;
       document.getElementById('dl').addEventListener('click', () => download(payload, pairs));
-      document.getElementById('openApp').addEventListener('click', () => openInApp(location.href));
-      document.getElementById('study').addEventListener('click', () => {
+      root.querySelectorAll('[data-study]').forEach((b) => b.addEventListener('click', () => {
         window.FlexLexStudy.open({
-          name: payload.name || 'Shared set',
-          src: payload.src || '',
-          tgt: payload.tgt || '',
-          pairs,
+          name, src: payload.src || '', tgt: payload.tgt || '', pairs, mode: b.dataset.study,
         });
-      });
+      }));
+      if (window.FlexLexIcons) window.FlexLexIcons(root);
+      fan(root.querySelector('.ss-fan'), pairs);
+      root.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--i', i));
+      root.querySelectorAll('.ss-lk').forEach((c, i) => c.style.setProperty('--j', i));
+      root.classList.add('is-in');
+      showBar();
     }
+    // Three cards from the set itself, fanned beside the title. Every few
+    // seconds one turns over to its translation. Words go in as textContent:
+    // they come from the URL, so they are untrusted.
+    function fan(host, pairs) {
+      if (!host) return;
+      const deck = pairs.filter((p) => p.word && p.translation);
+      if (!deck.length) { host.remove(); return; }
+      // Two plain cards behind, one live card on top.
+      for (let k = 0; k < 2; k++) {
+        const c = document.createElement('div');
+        c.className = 'ss-fc ss-fc--back';
+        c.style.setProperty('--k', k);
+        host.append(c);
+      }
+      const live = document.createElement('div');
+      live.className = 'ss-fc ss-fc--live';
+      const inr = document.createElement('div'); inr.className = 'ss-fc__in';
+      const f = document.createElement('div'); f.className = 'ss-fc__f';
+      const b = document.createElement('div'); b.className = 'ss-fc__b';
+      inr.append(f, b); live.append(inr); host.append(live);
+      let i = 0;
+      const put = () => { f.textContent = deck[i % deck.length].word; b.textContent = deck[i % deck.length].translation; };
+      put();
+      // word → turns over to its translation → dealt off → the next word lands
+      // The dealt-off card is a copy that flies away on top, while the live
+      // card is already being dealt in underneath ~150ms later — so there is
+      // never a beat with only the blank backs showing. The deal (620ms)
+      // lands long before the next flip (1500ms after it starts).
+      const cycle = () => {
+        setTimeout(() => live.classList.add('is-flip'), 1500);
+        setTimeout(() => {
+          const ghost = live.cloneNode(true);
+          ghost.classList.remove('is-deal');
+          ghost.classList.add('ss-fc--ghost', 'is-snap');
+          ghost.setAttribute('aria-hidden', 'true');
+          host.append(ghost);
+          void ghost.offsetWidth;
+          ghost.classList.remove('is-snap');
+          ghost.classList.add('is-out');
+          setTimeout(() => ghost.remove(), 480);
+          i++;
+          live.classList.remove('is-flip', 'is-deal');
+          live.classList.add('is-snap', 'is-wait');
+          put();
+          void live.offsetWidth;
+        }, 3100);
+        setTimeout(() => {
+          live.classList.remove('is-snap', 'is-wait');
+          live.classList.add('is-deal');
+          setTimeout(() => live.classList.remove('is-deal'), 650);
+          cycle();
+        }, 3250);
+      };
+      cycle();
+    }
+
+    // The pinned "Get the app" bar. On Android its button tries the app
+    // first (opening this very set) and falls back to Play; anywhere else
+    // it is a plain Play link in a new tab.
+    function showBar() {
+      if (document.querySelector('.ss-bar')) return;
+      const bar = document.createElement('aside');
+      bar.className = 'ss-bar';
+      bar.setAttribute('aria-label', 'Get FlexLex');
+      bar.innerHTML =
+        `<i class="ss-bar__glow" aria-hidden="true"></i>
+         <img src="/flx-logo-144.png" alt="" width="44" height="44">
+         <div class="ss-bar__t"><b>FlexLex<em> — free on Android</em></b>
+           <span>${isAndroid() ? 'Adds this set · keeps your progress' : 'All 9 study modes<em> · keeps your progress · works offline</em>'}</span></div>
+         <a class="btn btn--go btn--sm" href="${PLAY_URL}" target="_blank" rel="noopener" data-get>${isAndroid() ? 'Open in FlexLex' : 'Get the app'}</a>`;
+      document.body.appendChild(bar);
+      // Hidden on first view; slides in on the first of: a scroll past
+      // 120px, the end of a study round (its results screen), or 6s.
+      // Once in, it slides back down while the footer is on screen: the
+      // footer has its own Play button, and the bar would cover its links.
+      let shown = false, timer = 0, mo = null, atFoot = false, atCta = false;
+      const onScroll = () => { if (window.scrollY > 120) reveal(); };
+      const sync = () => bar.classList.toggle('is-in', shown && !atFoot && !atCta);
+      function reveal() {
+        if (shown) return;
+        shown = true;
+        window.removeEventListener('scroll', onScroll);
+        clearTimeout(timer);
+        if (mo) mo.disconnect();
+        sync();
+      }
+      const foot = document.querySelector('.footer, footer');
+      if (foot && 'IntersectionObserver' in window) {
+        new IntersectionObserver(es => { atFoot = es[0].isIntersecting; sync(); },
+          { rootMargin: '0px 0px -12% 0px' }).observe(foot);
+      }
+      // The word list ends with the same call to action: while that button
+      // is on screen the bar steps aside, so it never sits on top of it.
+      const cta = document.querySelector('.ss-cta');
+      if (cta && 'IntersectionObserver' in window) {
+        new IntersectionObserver(es => { atCta = es[0].isIntersecting; sync(); },
+          { rootMargin: '0px 0px 80px 0px' }).observe(cta);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      timer = setTimeout(reveal, 6000);
+      if (window.MutationObserver) {
+        mo = new MutationObserver(() => { if (document.querySelector('.flx-res')) reveal(); });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
+    }
+    // Every "get" link: on Android, open the app with this set (Play if it
+    // isn't installed); anywhere else just follow the Play link.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('[data-get]');
+      if (!a || !isAndroid()) return;
+      e.preventDefault();
+      openInApp(location.href);
+    });
 
     // Open the set in the installed app, or fall back to the Play Store so an
     // uninstalled recipient can get FlexLex. Uses an Android intent:// URL with
     // a browser_fallback_url; the payload rides as ?d= (intent:// can't carry a
     // #fragment). On non-Android there's no app to open, so go to the store.
-    const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.flexlex.app';
     function isAndroid() { return /Android/i.test(navigator.userAgent || ''); }
     function openInApp(shareLink) {
       const i = shareLink.indexOf('#');
@@ -251,5 +737,8 @@
       }
     })();
   </script>
+  <!-- Shared nav behaviour (mobile menu, island/rail, store dock). -->
+  <script src="/script.js?v=2026112201"></script>
+  <script src="/fx.js?v=2026112201"></script>
 </body>
 </html>

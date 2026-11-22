@@ -213,14 +213,13 @@ the nine modes advances the schedule.
      connection at all. This powers tap-to-translate in Story mode and the
      translation suggestions during manual entry.
 
-6.3  Offline spell check for roughly 23 languages — Czech, Danish, Dutch,
+6.3  Offline spell check for roughly 22 languages — Danish, Dutch,
      English (US/GB), French, German, Greek, Hungarian, Italian, Korean,
      Norwegian, Polish, Portuguese (BR/PT), Romanian, Russian, Slovak,
      Spanish, Swedish, Turkish and Ukrainian. This is not a spell checker
      bolted on from the OS: FlexLex downloads real Hunspell .dic/.aff
      dictionaries, applies the affix rules to expand base forms into every
-     inflected form, and stores the expansion in a local database — the Czech
-     expansion alone is around 4 million word forms. Lookups run in a
+     inflected form, and stores the expansion in a local database. Lookups run in a
      dedicated long-lived background isolate so the keyboard never stutters,
      and a load guard skips any dictionary that would take too long on a
      given device rather than starving the app.

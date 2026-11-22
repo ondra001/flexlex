@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FlexLex — Learn words. Remember them.</title>
   <meta name="description" content="A free vocabulary app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, and spreadsheet import. Every feature is free, no account needed, and your words never leave your phone.">
   <link rel="canonical" href="https://flexlex.app/">
@@ -12,7 +12,7 @@
   <link rel="alternate" type="text/plain" href="https://flexlex.app/llms.txt" title="FlexLex — summary for AI">
 
   <!-- Applied before first paint so a dark-mode visitor never sees a white flash. -->
-  <script src="/theme.js?v=2026091603"></script>
+  <script src="/theme.js?v=2026112201"></script>
 
   <!-- Open Graph -->
   <meta property="og:title" content="FlexLex — Learn words. Remember them.">
@@ -33,14 +33,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/flx-logo.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/flx-logo.png">
 
-  <meta name="theme-color" content="#FBF7EC">
+  <meta name="theme-color" content="#0F1218">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Nunito + Inter: the exact pairing the app bundles (app_typography.dart) -->
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
   <!-- The app's own icon set, at its FILL/weight -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,mail,menu,notifications_active,palette,person_off,phone_iphone,photo_camera,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,timer,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
   <!-- ?v= on every local css/js: Cloudflare hands visitors a 4-hour browser
        cache TTL for static assets, so a fix to a stylesheet would not reach
        anyone who had already loaded the old one. The HTML itself is only
@@ -58,9 +58,11 @@
        requested is the way out. Check the build first:
          gh api repos/ondra001/flexlex/pages/builds/latest --jq .status
        and only curl the versioned URL once that says "built". -->
-  <link rel="stylesheet" href="/theme.css?v=2026091603">
-  <link rel="stylesheet" href="style.css?v=2026091603">
-  <link rel="stylesheet" href="modes.css?v=2026091603">
+  <link rel="stylesheet" href="/theme.css?v=2026112201">
+  <link rel="stylesheet" href="style.css?v=2026112201">
+  <link rel="stylesheet" href="modes.css?v=2026112201">
+  <link rel="stylesheet" href="/fx.css?v=2026112201">
+  <link rel="stylesheet" href="/system.css?v=2026112201">
 
   <!-- ── Structured data ────────────────────────────────────────────────
        The app itself, the site, and the FAQ below — so search engines and
@@ -98,7 +100,7 @@
       "Import from Excel (.xlsx), CSV, TSV and JSON with no row limit",
       "AI Story mode using the learner's own Google AI Studio key",
       "Offline on-device translation for 50+ languages",
-      "Offline Hunspell spell check for around 23 languages",
+      "Offline Hunspell spell check for around 22 languages",
       "Text to speech in around 27 languages",
       "Streaks, XP, levels, achievements, gems and hearts",
       "Full backup and one-tap restore, plus automatic post-update backup to Downloads",
@@ -160,12 +162,23 @@
         "@type": "Question",
         "name": "Is my data safe if I switch phones?",
         "acceptedAnswer": { "@type": "Answer", "text": "Back up to a file whenever you like and restore it in one tap — the backup holds every set, folder and bit of progress. FlexLex also writes an automatic backup to your Downloads folder after an update, which survives even uninstalling the app. Because there's no account, that file is the whole story: keep it and you keep everything." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is FlexLex on iPhone?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not yet. FlexLex runs on Android 8 and up, and iOS is coming later. Meanwhile you can build a set in your browser and study it there." }
       }
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The Play listing as a QR code (desktop "scan to install" cards). One
+       33×33 module path, ECC M, encoded offline and decode-checked against
+       the exact Play URL; drawn with <use> in the hero and the final CTA. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="qr-play" viewBox="0 0 33 33"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h7v1h-7zM9 0h2v1h-2zM18 0h4v1h-4zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM15 1h2v1h-2zM20 1h3v1h-3zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM15 2h2v1h-2zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h3v1h-3zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM16 4h2v1h-2zM19 4h5v1h-5zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h3v1h-3zM17 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM14 7h2v1h-2zM20 7h3v1h-3zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h4v1h-4zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM0 9h4v1h-4zM7 9h1v1h-1zM9 9h5v1h-5zM16 9h5v1h-5zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h4v1h-4zM1 10h6v1h-6zM9 10h1v1h-1zM13 10h3v1h-3zM18 10h1v1h-1zM21 10h2v1h-2zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM5 11h1v1h-1zM7 11h3v1h-3zM12 11h2v1h-2zM18 11h5v1h-5zM24 11h2v1h-2zM28 11h3v1h-3zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h2v1h-2zM14 12h4v1h-4zM19 12h1v1h-1zM22 12h4v1h-4zM27 12h3v1h-3zM0 13h3v1h-3zM7 13h1v1h-1zM10 13h3v1h-3zM16 13h5v1h-5zM23 13h1v1h-1zM26 13h1v1h-1zM30 13h3v1h-3zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2zM15 14h2v1h-2zM22 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h2v1h-2zM19 15h5v1h-5zM25 15h2v1h-2zM30 15h1v1h-1zM1 16h1v1h-1zM4 16h3v1h-3zM9 16h1v1h-1zM11 16h3v1h-3zM15 16h4v1h-4zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h2v1h-2zM7 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h4v1h-4zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM29 17h4v1h-4zM1 18h1v1h-1zM4 18h4v1h-4zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM20 18h1v1h-1zM26 18h3v1h-3zM30 18h2v1h-2zM2 19h1v1h-1zM7 19h4v1h-4zM12 19h2v1h-2zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h3v1h-3zM24 19h2v1h-2zM27 19h4v1h-4zM3 20h1v1h-1zM5 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM0 21h1v1h-1zM4 21h2v1h-2zM7 21h1v1h-1zM9 21h2v1h-2zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h5v1h-5zM23 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM12 23h2v1h-2zM16 23h1v1h-1zM19 23h6v1h-6zM29 23h3v1h-3zM0 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM10 26h1v1h-1zM15 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM15 27h2v1h-2zM20 27h5v1h-5zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h3v1h-3zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM24 29h2v1h-2zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h2v1h-2zM20 30h1v1h-1zM22 30h2v1h-2zM26 30h2v1h-2zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h3v1h-3zM15 31h1v1h-1zM20 31h4v1h-4zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h3v1h-3zM14 32h1v1h-1zM16 32h2v1h-2zM19 32h1v1h-1zM22 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></symbol></svg>
 
   <!-- Ambient background: three slow-drifting colour fields behind the whole
        page. Fixed, pointer-transparent, and switched off under
@@ -176,7 +189,7 @@
   <nav class="nav" id="nav">
     <div class="nav__progress" aria-hidden="true"><i id="navProgress"></i></div>
     <div class="wrap nav__inner">
-      <a href="#" class="nav__logo"><img src="flx-logo.png" alt="">FlexLex</a>
+      <a href="#" class="nav__logo"><img src="/flx-logo-144.png" alt="" width="34" height="34">FlexLex</a>
       <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
         <span class="sym">menu</span>
       </button>
@@ -197,6 +210,7 @@
     </div>
   </nav>
 
+  <main id="main">
   <!-- HERO -->
   <header class="hero" id="hero">
     <div class="wrap hero__inner">
@@ -204,17 +218,26 @@
         <div class="hero__free"><span class="sym">check_circle</span>Fully free. Forever.</div>
         <!-- The swash is a drawn stroke, not a border: it sits under the
              second line only, and draws itself in once on load. -->
-        <h1>Learn words.<br>Remember <span class="swash">them.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></h1>
+        <h1 class="fx-words"><span class="wd" style="--w:0">Learn</span> <span class="wd" style="--w:1">words.</span><br><span class="hero__nb"><span class="wd" style="--w:2">Remember</span> <span class="wd" style="--w:3"><span class="swash">them.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></span></span></h1>
         <p class="hero__sub">Nine study modes and spaced repetition that brings each word back on the day you’re about to forget it. Everything stays on your phone.</p>
         <div class="hero__actions">
-          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go"><span class="sym">android</span>Get it on Google Play</a>
-          <a href="/create/" class="btn"><span class="sym">add_circle</span>Build a set in your browser</a>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg></a>
+          <a href="/create/" class="btn btn--quiet">Build a set in your browser<svg class="btn--quiet__arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <button type="button" class="qr-btn" data-qr aria-haspopup="dialog" aria-label="Show a QR code to install FlexLex on your phone" title="Scan to install on your phone"><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><use href="#qr-play"/></svg></button>
         </div>
-        <div class="hero__trust">
+        <!-- The same developer-supplied average as the proof band (see the
+             note there) — deliberately not in the JSON-LD. -->
+        <p class="hero__rating"><span class="hero__stars" aria-hidden="true"><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span></span><span class="hero__score"><b>4.8</b><small>average rating</small></span><span class="hero__sep" aria-hidden="true"></span><span class="hero__score"><b>53</b><small>countries learning</small></span></p>
+        <!-- Platform line; on iPhone/iPad (html.is-ios, fx.js) it swaps for
+             the Android-only pill below. -->
+        <p class="hero__note">Android 8 and up · iOS coming later</p>
+        <p class="hero__ios"><span class="sym">phone_iphone</span><span>On iPhone? FlexLex is Android-only for now. iOS is coming later. <a href="/create/">You can still build a set in your browser.</a></span></p>
+        <!-- One quiet line, no boxes (fx.js draws the 14px duotone glyphs). -->
+        <p class="hero__assure">
           <span><span class="sym">person_off</span>No account</span>
-          <span><span class="sym">cloud_off</span>Works offline</span>
-          <span><span class="sym">lock</span>Nothing leaves your phone</span>
-        </div>
+          <span><span class="sym">cloud_off</span><em class="t-long">Works offline</em><em class="t-short">Offline</em></span>
+          <span><span class="sym">lock</span><em class="t-long">Nothing leaves your phone</em><em class="t-short">Private by design</em></span>
+        </p>
       </div>
 
       <!-- ══ The app's set-detail screen, 1:1 ══
@@ -230,30 +253,34 @@
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__glow"></div>
 
-        <div class="fw fw--1">
+        <div class="fw fw--1" aria-hidden="true">
           <div class="fw__ico c-green" style="background: var(--cat-green)"><span class="sym">style</span></div>
           <div><div class="fw__t">die Wolke</div><div class="fw__s">the cloud</div></div>
         </div>
-        <div class="fw fw--2">
+        <div class="fw fw--2" aria-hidden="true">
           <div class="fw__ico" style="background: var(--streak)"><span class="sym">local_fire_department</span></div>
           <div><div class="fw__t">42-day streak</div><div class="fw__s">+120 XP today</div></div>
         </div>
-        <div class="fw fw--3">
+        <div class="fw fw--3" aria-hidden="true">
           <div class="fw__ico" style="background: var(--cat-blue)"><span class="sym">event_repeat</span></div>
           <div><div class="fw__t">8 due today</div><div class="fw__s">back right on time</div></div>
         </div>
 
-      <div class="phone">
+      <div class="phone" aria-hidden="true">
         <div class="phone__screen">
           <div class="pa">
 
             <div class="pa__bar">
-              <span class="pa__ib pa__ib--lead"><span class="sym">chevron_left</span></span>
+              <!-- The app's Holo icons (holo_icon.dart): a 20%-opacity gradient
+                   body under a 2.1px gradient stroke, one shared user-space
+                   gradient — #8BB24B → accent #43A047 → #409995. -->
+              <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20"><stop offset="0" stop-color="#8BB24B"/><stop offset=".5" stop-color="#43A047"/><stop offset="1" stop-color="#409995"/></linearGradient></defs></svg>
+              <span class="pa__ib pa__ib--lead"><svg class="holo" viewBox="0 0 24 24"><path class="s" d="M14.5 5.5L8 12l6.5 6.5"/></svg></span>
               <span class="pa__crumb"><span class="sym">folder</span>German</span>
-              <span class="pa__ib"><span class="sym">ios_share</span></span>
-              <span class="pa__ib"><span class="sym">edit</span></span>
-              <span class="pa__ib"><span class="sym">search</span></span>
-              <span class="pa__ib"><span class="sym">more_vert</span></span>
+              <span class="pa__ib"><svg class="holo" viewBox="0 0 24 24"><path class="f" d="M4 12.5A2.5 2.5 0 0 1 6.5 10h11a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path class="s" d="M8.5 10H6.5A2.5 2.5 0 0 0 4 12.5v6A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-6A2.5 2.5 0 0 0 17.5 10h-2"/><path class="s" d="M12 14.5V3"/><path class="s" d="M8 7l4-4 4 4"/></svg></span>
+              <span class="pa__ib"><svg class="holo" viewBox="0 0 24 24"><path class="f" d="M5 19l.8-4.2L15.6 5a2.3 2.3 0 0 1 3.3 3.3L9.2 18.2z"/><path class="s" d="M5 19l.8-4.2L15.6 5a2.3 2.3 0 0 1 3.3 3.3L9.2 18.2z"/><path class="s" d="M13.8 6.8l3.3 3.3"/><path class="s" d="M13 21h7"/></svg></span>
+              <span class="pa__ib"><svg class="holo" viewBox="0 0 24 24"><path class="f" d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/><path class="s" d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/><path class="s" d="M20.5 20.5l-4.9-4.9"/><path class="s" d="M7.3 9.2a3.6 3.6 0 0 1 2.6-2.5"/></svg></span>
+              <span class="pa__ib"><svg class="holo" viewBox="0 0 24 24" fill="url(#holo)"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>
             </div>
 
             <div class="pa__page">
@@ -264,7 +291,7 @@
                 <div class="pa__hero-pct">62% learned</div>
               </div>
 
-              <button class="pa__review"><span>Review due cards</span><b>8</b></button>
+              <div class="pa__review"><span>Review due cards</span><b>8</b></div>
 
               <div class="tile pa__tile pa__tile--story" data-mode="story">
                 <div class="tile-ico"><span class="sym">auto_stories</span></div>
@@ -303,7 +330,13 @@
        translation languages, 11 achievements. script.js counts them up. -->
   <section class="proof" id="proof" aria-label="FlexLex in numbers">
     <div class="wrap">
+      <!-- One crafted panel (fx.css §35): the five figures on top, the
+           language marquee along its bottom edge. -->
+      <div class="proof__panel">
       <div class="proof__grid">
+        <!-- Countries the app has been installed in, from the Google Play
+             Console (developer-supplied, 2026-11-21). -->
+        <div class="stat stat--wide"><div class="stat__row"><span class="globe-wrap" aria-hidden="true"><svg class="globe" viewBox="-6 -6 60 60" focusable="false"><defs><clipPath id="globeClip"><circle cx="24" cy="24" r="21"/></clipPath><radialGradient id="globeHalo" cx="50%" cy="50%" r="50%"><stop offset=".66" stop-color="#3FB8FF" stop-opacity="0"/><stop offset=".72" stop-color="#5CC8FF" stop-opacity=".75"/><stop offset=".8" stop-color="#3FA9FF" stop-opacity=".32"/><stop offset="1" stop-color="#3FA9FF" stop-opacity="0"/></radialGradient><radialGradient id="globeSea" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#8FE0FF"/><stop offset=".45" stop-color="#2AA2F0"/><stop offset=".8" stop-color="#1068C8"/><stop offset="1" stop-color="#0A3F86"/></radialGradient><linearGradient id="globeLand" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9BE86A"/><stop offset=".45" stop-color="#4CC94F"/><stop offset=".75" stop-color="#36A845"/><stop offset="1" stop-color="#E8F4FF"/></linearGradient><radialGradient id="globeNight" cx="30%" cy="26%" r="82%"><stop offset=".45" stop-color="#001226" stop-opacity="0"/><stop offset=".85" stop-color="#001226" stop-opacity=".38"/><stop offset="1" stop-color="#001226" stop-opacity=".62"/></radialGradient><radialGradient id="globeSpec" cx="31%" cy="25%" r="34%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".4" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="globeRimLight" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#9BE3FF" stop-opacity="0"/><stop offset="1" stop-color="#9BE3FF" stop-opacity=".7"/></radialGradient></defs><circle class="globe__halo" cx="24" cy="24" r="30" fill="url(#globeHalo)"/><circle cx="24" cy="24" r="21" fill="url(#globeSea)"/><g clip-path="url(#globeClip)"><g transform="translate(3 3) scale(.7)"><g class="globe__land"><path d="M5 8.3L13.3 6.7L26.7 6L35 7.3L40 11.7L38.3 15L33.3 19.3L32.7 21.7L33.3 27.3L30 26L27.7 23.3L25 22.7L20.7 19L18.3 15L15 11L8.3 10.7Z M43.3 2.7L51.7 3.3L52.7 6.7L45 10L41.7 6Z M34 26.7L40 27.3L43.3 30L48.3 32.7L46.7 37.3L40.7 42.7L37.3 48.3L35.3 45L36 36.7L33 31.7Z M56.7 18L57 15.3L59.3 13.7L61.7 10.7L65 6.7L73.3 6.7L83.3 5L96.7 4.3L106.7 6L118.3 7.3L113.3 10.7L106.7 13.3L102.7 17.3L100.7 21.7L96 26L93.3 29.3L92.7 25L90 22.7L86 27.3L84 23.3L79 21.7L76.7 20L71.7 19.3L69.3 16.7L65 17.3L61 16Z M54.3 23L56.7 18.3L63.3 17.7L70.7 19.7L74.3 26L77 26.3L73.3 35L70.7 39.3L66.7 41.7L64 35.7L63 28.7L57.3 28.7L54.3 25.3Z M98 37.3L103.3 34L107.3 33.7L111 39L108.7 43L103.3 40.7L98.3 41.3Z M57.6 10.6L59 10.4L59.2 13L57.8 13.4Z M105.2 15.6L106.6 15.2L107 18.6L105.6 19.6Z M75.2 35.2L76.4 34.8L76.2 38.6L75 38.6Z M94 30.6L99 31.2L103 30.4L104 32L98 32.6L94.6 32Z M116 42.6L117.4 43L116.4 46L115.4 45.4Z M0 56.5L120 56.5L120 60L0 60Z"/><g transform="translate(120 0)"><path d="M5 8.3L13.3 6.7L26.7 6L35 7.3L40 11.7L38.3 15L33.3 19.3L32.7 21.7L33.3 27.3L30 26L27.7 23.3L25 22.7L20.7 19L18.3 15L15 11L8.3 10.7Z M43.3 2.7L51.7 3.3L52.7 6.7L45 10L41.7 6Z M34 26.7L40 27.3L43.3 30L48.3 32.7L46.7 37.3L40.7 42.7L37.3 48.3L35.3 45L36 36.7L33 31.7Z M56.7 18L57 15.3L59.3 13.7L61.7 10.7L65 6.7L73.3 6.7L83.3 5L96.7 4.3L106.7 6L118.3 7.3L113.3 10.7L106.7 13.3L102.7 17.3L100.7 21.7L96 26L93.3 29.3L92.7 25L90 22.7L86 27.3L84 23.3L79 21.7L76.7 20L71.7 19.3L69.3 16.7L65 17.3L61 16Z M54.3 23L56.7 18.3L63.3 17.7L70.7 19.7L74.3 26L77 26.3L73.3 35L70.7 39.3L66.7 41.7L64 35.7L63 28.7L57.3 28.7L54.3 25.3Z M98 37.3L103.3 34L107.3 33.7L111 39L108.7 43L103.3 40.7L98.3 41.3Z M57.6 10.6L59 10.4L59.2 13L57.8 13.4Z M105.2 15.6L106.6 15.2L107 18.6L105.6 19.6Z M75.2 35.2L76.4 34.8L76.2 38.6L75 38.6Z M94 30.6L99 31.2L103 30.4L104 32L98 32.6L94.6 32Z M116 42.6L117.4 43L116.4 46L115.4 45.4Z M0 56.5L120 56.5L120 60L0 60Z"/></g></g></g><g transform="translate(3 3) scale(.7)"><g class="globe__clouds"><ellipse cx="12" cy="14" rx="7" ry="1.6"/><ellipse cx="30" cy="40" rx="9" ry="1.8"/><ellipse cx="52" cy="22" rx="6" ry="1.4"/><ellipse cx="70" cy="46" rx="8" ry="1.6"/><ellipse cx="88" cy="12" rx="7" ry="1.5"/><ellipse cx="104" cy="34" rx="9" ry="1.8"/><ellipse cx="62" cy="31" rx="4" ry="1.1"/><ellipse cx="20" cy="27" rx="5" ry="1.2"/><g transform="translate(120 0)"><ellipse cx="12" cy="14" rx="7" ry="1.6"/><ellipse cx="30" cy="40" rx="9" ry="1.8"/><ellipse cx="52" cy="22" rx="6" ry="1.4"/><ellipse cx="70" cy="46" rx="8" ry="1.6"/><ellipse cx="88" cy="12" rx="7" ry="1.5"/><ellipse cx="104" cy="34" rx="9" ry="1.8"/><ellipse cx="62" cy="31" rx="4" ry="1.1"/><ellipse cx="20" cy="27" rx="5" ry="1.2"/></g></g></g></g><circle cx="24" cy="24" r="21" fill="url(#globeNight)"/><circle cx="24" cy="24" r="21" fill="url(#globeRimLight)"/><circle cx="24" cy="24" r="21" fill="url(#globeSpec)"/><g class="globe__pin" style="--c:#58CC02;--d:0s"><circle class="globe__ring" cx="15" cy="19" r="1.5"/><circle class="globe__dot" cx="15" cy="19" r="1.5"/></g><g class="globe__pin" style="--c:#12B6F3;--d:.9s"><circle class="globe__ring" cx="32" cy="14" r="1.5"/><circle class="globe__dot" cx="32" cy="14" r="1.5"/></g><g class="globe__pin" style="--c:#FF9600;--d:1.8s"><circle class="globe__ring" cx="35" cy="30" r="1.5"/><circle class="globe__dot" cx="35" cy="30" r="1.5"/></g><g class="globe__pin" style="--c:#FF4B6E;--d:2.7s"><circle class="globe__ring" cx="22" cy="34" r="1.5"/><circle class="globe__dot" cx="22" cy="34" r="1.5"/></g><g class="globe__pin" style="--c:#A560F0;--d:3.6s"><circle class="globe__ring" cx="27" cy="23" r="1.5"/><circle class="globe__dot" cx="27" cy="23" r="1.5"/></g></svg></span><div class="stat__n" data-count="53">53</div></div><div class="stat__l">countries learning with it</div></div>
         <div class="stat"><div class="stat__n" data-count="9">9</div><div class="stat__l">study modes</div></div>
         <div class="stat"><div class="stat__n" data-count="27">27</div><div class="stat__l">languages spoken aloud</div></div>
         <div class="stat"><div class="stat__n" data-count="50" data-suffix="+">50+</div><div class="stat__l">translated on-device</div></div>
@@ -324,7 +357,6 @@
           <div class="stat__l"><span class="sym stat__star" aria-hidden="true">star</span>average rating</div>
         </div>
       </div>
-    </div>
 
     <!-- Two identical halves; the track travels exactly -50%, so the loop
          has no seam. Duplicated in markup rather than cloned in JS so it
@@ -353,14 +385,16 @@
         </div>
       </div>
     </div>
+      </div>
+    </div>
   </section>
 
   <!-- STUDY MODES -->
-  <section class="section" id="modes">
+  <section class="section sec--stage" id="modes">
     <div class="wrap">
-      <div class="eyebrow">Eight ways in</div>
-      <h2>One set. Eight ways to drill it.</h2>
-      <p class="lede">The same words, eight different ways — because the mode that finally makes a word stick isn’t the same for everyone. These are the tiles you’ll actually tap, so tap one: each opens the real screen, running.</p>
+      <div class="eyebrow">Nine ways in</div>
+      <h2><span class="nb">One set.</span> <span class="nb">Nine ways to drill it.</span></h2>
+      <p class="lede">The same words, nine different ways — because the mode that finally makes a word stick isn’t the same for everyone. Tap a tile and it opens the real screen, running.</p>
       <div class="try"><span class="sym">touch_app</span>Pick a mode to watch it play</div>
       <div class="modes">
         <button class="tile c-green" data-mode="flashcards" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">style</span></div><div><div class="tile-l">Flashcards</div><div class="tile-d">Flip, swipe, shuffle</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
@@ -368,21 +402,75 @@
         <button class="tile c-purple" data-mode="choice" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">checklist</span></div><div><div class="tile-l">Multi Choice</div><div class="tile-d">Four options, one answer</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
         <button class="tile c-teal" data-mode="test" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">assignment</span></div><div><div class="tile-l">Test</div><div class="tile-d">Mixed questions, graded</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
         <button class="tile c-orange" data-mode="match" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">extension</span></div><div><div class="tile-l">Match</div><div class="tile-d">Pair against the clock</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
-        <button class="tile c-pink" data-mode="rush" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">bolt</span></div><div><div class="tile-l">Rush</div><div class="tile-d">Fast drill, three lives</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
+        <button class="tile c-pink" data-mode="rush" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">bolt</span></div><div><div class="tile-l">Rush</div><div class="tile-d">Fast drill, three shields</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
         <button class="tile c-indigo" data-mode="spell" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">graphic_eq</span></div><div><div class="tile-l">Spell</div><div class="tile-d">Letter for letter</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
         <button class="tile c-lime" data-mode="learn" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">school</span></div><div><div class="tile-l">Learn</div><div class="tile-d">Adapts as you go</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
       </div>
-      <p class="note"><span class="sym">event_repeat</span>Plus a spaced-repetition <strong>Review</strong> queue that surfaces only what’s due today — and <button class="linkish" data-mode="story">Story</button>, the ninth mode, below.</p>
+      <!-- The ninth mode is a link down to its own band, not a modal tile. -->
+      <a class="mode-story-link" href="#story">
+        <span class="mode-story-link__ico"><span class="sym">auto_stories</span></span>
+        <span class="mode-story-link__t"><b>Story</b><span class="mode-story-link__d"> — your words woven into a short story</span></span>
+        <span class="mode-story-link__go"><span class="sym">arrow_downward</span></span>
+      </a>
+      <p class="note"><span class="sym">event_repeat</span>Plus a spaced-repetition <strong>Review</strong> queue that surfaces only what’s due today.</p>
+    </div>
+  </section>
+
+  <!-- TOUR — pinned: the stage holds still while you scroll; each scroll
+       moves exactly one step, which flies in and settles; the phone morphs. -->
+  <section class="section tour" id="tour" aria-label="One set, four sessions">
+    <div class="wrap tour__head">
+      <div class="eyebrow"><span class="sym">touch_app</span>Scroll to play</div>
+      <h2>Watch one set come alive.</h2>
+      <p class="lede">Ten German words, four sessions. Keep scrolling — the phone plays each one exactly as the app does.</p>
+    </div>
+    <div class="tour__track">
+      <div class="tour__pin">
+        <span class="tour__num" aria-hidden="true">01</span>
+        <div class="wrap tour__grid">
+          <div class="tour__texts">
+            <article class="tour__step tc-green" data-demo="flashcards">
+              <span class="tour__n">01 <i>/ 04</i></span>
+              <h3>Meet the words</h3>
+              <p>Flip through the set at your own pace. Swipe away the ones you know, keep the ones you don’t.</p>
+              <ul class="tour__chips"><li><span class="sym" aria-hidden="true">style</span>Flip</li><li><span class="sym" aria-hidden="true">touch_app</span>Swipe</li><li><span class="sym" aria-hidden="true">shuffle</span>Shuffle</li></ul>
+            </article>
+            <article class="tour__step tc-blue" data-demo="write">
+              <span class="tour__n">02 <i>/ 04</i></span>
+              <h3>Pull them from memory</h3>
+              <p>Write mode hides the answer and makes you type it. Typos are forgiven, wrong words are not.</p>
+              <ul class="tour__chips"><li><span class="sym" aria-hidden="true">stylus_note</span>Type it from memory</li><li><span class="sym" aria-hidden="true">spellcheck</span>Typos are forgiven</li></ul>
+            </article>
+            <article class="tour__step tc-orange" data-demo="match">
+              <span class="tour__n">03 <i>/ 04</i></span>
+              <h3>Make it a game</h3>
+              <p>Match every word to its meaning before the clock runs out. Your best time is the one to beat.</p>
+              <ul class="tour__chips"><li><span class="sym" aria-hidden="true">timer</span>Against the clock</li><li><span class="sym" aria-hidden="true">grid_view</span>2, 3 or 4 columns</li><li><span class="sym" aria-hidden="true">emoji_events</span>Your best time</li></ul>
+            </article>
+            <article class="tour__step tc-pink" data-demo="rush">
+              <span class="tour__n">04 <i>/ 04</i></span>
+              <h3>Lock it in under pressure</h3>
+              <p>Rush throws the set at you fast, with three shields. Build a combo and the points multiply.</p>
+              <ul class="tour__chips"><li><span class="sym" aria-hidden="true">shield</span>Three shields</li><li><span class="sym" aria-hidden="true">local_fire_department</span>Build a combo</li><li><span class="sym" aria-hidden="true">trending_up</span>Points multiply</li></ul>
+            </article>
+            <div class="tour__bar" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="tour__stick" aria-hidden="true">
+            <div class="tour__phone"><div class="tour__screen"></div></div>
+            <div class="tour__dots"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- STORY — the ninth mode, and the one nobody else has -->
-  <section class="section story" id="story">
+  <section class="section story sec--split" id="story">
     <div class="wrap story__grid">
       <div>
         <div class="eyebrow eyebrow--amber"><span class="sym">auto_stories</span>Story mode</div>
-        <h2>Your words. One story.<br>Written tonight, for you.</h2>
-        <p class="lede">Every other app drills words in isolation. FlexLex takes the words <em>you</em> picked and writes a short story around them — at your level, from your set. Then you read it, and tap anything you don’t recognise.</p>
+        <h2><span class="nb">Your words.</span> <span class="nb">One story.</span> <span class="nb">Written tonight,</span> <span class="nb">for you.</span></h2>
+        <p class="lede">Most vocabulary apps drill words in isolation. FlexLex takes the words <em>you</em> picked and writes a short story around them — at your level, from your set. Then you read it, and tap anything you don’t recognise.</p>
         <div class="story__opts">
           <div class="opt">
             <span class="opt__label">Words</span>
@@ -434,38 +522,78 @@
   </section>
 
   <!-- FEATURES -->
-  <section class="section" id="features">
+  <section class="section sec--wide" id="features">
     <div class="wrap">
       <div class="eyebrow">Beyond the drill</div>
-      <h2>Get words in fast. Keep them forever.</h2>
+      <h2>Get words in fast.<br class="d"> Keep them forever.</h2>
       <p class="lede">Typing vocabulary by hand is the reason most people quit. So most of FlexLex is about skipping that part.</p>
-      <div class="features__grid">
-        <div class="fcard">
+      <div class="features__grid bento">
+        <div class="fcard bento-card bento-card--scan">
+          <!-- Micro-visuals (decoration only): a page is scanned and its words
+               pop out; a spreadsheet folds into a set; a set rides in a link.
+               CSS transitions keyed on .bento-on (fx.js), so they play
+               forward on the way in and back out on the way up. -->
+          <div class="bento-vis bento-scan" aria-hidden="true">
+            <div class="bento-scan__page">
+              <i class="bento-scan__line"><b style="--w:46%"></b><b style="--w:30%"></b></i>
+              <i class="bento-scan__line"><b style="--w:40%"></b><b style="--w:34%"></b></i>
+              <i class="bento-scan__line"><b style="--w:36%"></b><b style="--w:26%"></b></i>
+              <i class="bento-scan__line"><b style="--w:48%"></b><b style="--w:38%"></b></i>
+              <i class="bento-scan__line"><b style="--w:30%"></b><b style="--w:22%"></b></i>
+              <span class="bento-scan__beam"></span>
+              <span class="bento-scan__corner bento-scan__corner--tl"></span><span class="bento-scan__corner bento-scan__corner--tr"></span>
+              <span class="bento-scan__corner bento-scan__corner--bl"></span><span class="bento-scan__corner bento-scan__corner--br"></span>
+            </div>
+            <ul class="bento-scan__list">
+              <li style="--i:0"><b>die Wolke</b><span>the cloud</span></li>
+              <li style="--i:1"><b>der Regen</b><span>the rain</span></li>
+              <li style="--i:2"><b>der Hund</b><span>the dog</span></li>
+              <li style="--i:3"><b>das Wetter</b><span>the weather</span></li>
+            </ul>
+          </div>
           <div class="fcard__ico" style="background:var(--cat-blue)"><span class="sym">photo_camera</span></div>
           <h3>Scan a page</h3>
           <p>Photograph a textbook page — or your own handwriting — and FlexLex pulls the words out. Shoot several pages and it merges them.</p>
         </div>
-        <div class="fcard">
+        <div class="fcard bento-card bento-card--sheet">
+          <div class="bento-vis bento-sheet" aria-hidden="true">
+            <div class="bento-sheet__file">
+              <span class="bento-sheet__tag">.csv</span>
+              <i class="bento-sheet__row" style="--i:0"><b>der Regen</b><span>the rain</span></i>
+              <i class="bento-sheet__row" style="--i:1"><b>der Hund</b><span>the dog</span></i>
+              <i class="bento-sheet__row" style="--i:2"><b>das Wetter</b><span>the weather</span></i>
+            </div>
+            <span class="bento-sheet__arrow"><span class="sym">chevron_right</span></span>
+            <div class="bento-sheet__set">
+              <span class="bento-sheet__cards"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>
+              <b>New set</b><span>3 words</span>
+            </div>
+          </div>
           <div class="fcard__ico" style="background:var(--cat-green)"><span class="sym">table_view</span></div>
           <h3>Import a spreadsheet</h3>
           <p>Drop in an Excel, CSV or JSON file and it becomes a set. No row limit in the app.</p>
         </div>
-        <div class="fcard">
+        <div class="fcard bento-card bento-card--link">
+          <div class="bento-vis bento-link" aria-hidden="true">
+            <span class="bento-link__words"><i style="--i:0">die Wolke</i><i style="--i:1">der Regen</i><i style="--i:2">der Hund</i></span>
+            <span class="bento-link__pill"><span class="sym">link</span><span>flexlex.app/s<em>#…</em></span></span>
+            <span class="bento-link__ok"><span class="sym">check</span>Nothing is uploaded</span>
+          </div>
           <div class="fcard__ico" style="background:var(--cat-purple)"><span class="sym">ios_share</span></div>
           <h3>Share a set as a link</h3>
           <p>The whole set travels inside the link itself. Nothing is uploaded, and no server ever sees your words.</p>
         </div>
-        <div class="fcard">
+        <div class="fcard bento-card">
           <div class="fcard__ico" style="background:var(--cat-orange)"><span class="sym">folder</span></div>
           <h3>Folders that make sense</h3>
           <p>Colour-coded folders, article colour-coding for German and friends, and bulk edits when a set gets messy.</p>
         </div>
-        <div class="fcard">
-          <div class="fcard__ico" style="background:var(--xp)"><span class="sym">trending_up</span></div>
+        <div class="fcard bento-card">
+          <div class="fcard__ico" style="background:var(--xp)"><span class="sym">local_fire_department</span></div>
           <h3>Streaks, levels, gems</h3>
           <p>A streak worth protecting, XP that levels up, chests to open. The part that gets you back tomorrow.</p>
         </div>
-        <div class="fcard">
+        <div class="fcard bento-card">
           <div class="fcard__ico" style="background:var(--cat-teal)"><span class="sym">cloud_off</span></div>
           <h3>Yours, on your device</h3>
           <p>No account, no sync, no cloud. Back up to a file whenever you like — and it restores in one tap.</p>
@@ -476,66 +604,79 @@
   </section>
 
   <!-- SPACED REPETITION -->
-  <section class="section" id="srs">
+  <section class="section sec--split" id="srs">
     <div class="wrap srs__grid">
       <div>
         <div class="eyebrow">Spaced repetition</div>
         <h2>Reviewed right before you’d forget.</h2>
         <p class="lede">Each answer tells FlexLex how well you know a word, and it schedules the next review from that. Words you fumble come back tomorrow. Words you own aren’t seen again for months. You just open the app; it decides what’s due.</p>
-        <a href="/create/" class="btn"><span class="sym">play_arrow</span>Try it in your browser</a>
+        <a href="/s/#1.H4sIAAAAAAAACj3KMQoDIRBG4avIX9uktQyEpE6zhVjIzqASV2F02SIs5BA5YU4SQmTb970nil8YBleWxRf1eb3V-QSNJjMMLiXk1CI0eujHBY2tCjUYa0GJ1VTzg39TZDXnuhKctiAWdefAZYj4VA64rYVGpxr-2Tc1ce8sAzb2PbLAuf0L_FZwfqgAAAA" class="btn"><span class="sym">play_arrow</span>Study a sample set in your browser</a>
       </div>
       <div class="srs__steps">
         <div class="srs__step"><span class="srs__day">Today</span><p><strong>die Wolke</strong> — got it wrong, so it’s back tomorrow.</p></div>
-        <div class="srs__step"><span class="srs__day">+1 day</span><p>Right this time. Next review moves out to three days.</p></div>
-        <div class="srs__step"><span class="srs__day">+3 days</span><p>Right again. The gap widens to a week.</p></div>
+        <div class="srs__step"><span class="srs__day">+1 day</span><p>Right this time. Next review moves out to six days.</p></div>
+        <div class="srs__step"><span class="srs__day">+6 days</span><p>Right again. From here the gap keeps growing: weeks, then months.</p></div>
         <div class="srs__step"><span class="srs__day">+3 weeks</span><p>Still right. It’s yours — see you in a couple of months.</p></div>
       </div>
     </div>
+    <!-- SRS curve: cloned in by fx.js (§SRS curve) -->
+    <template id="srs-curve"><figure class="srs-curve"><svg class="srs-curve__svg srs-curve__svg--w" viewBox="0 0 480 200" role="img" aria-label="Reviewed right before you’d forget: Today, +1 day, +6 days, +3 weeks" focusable="false"><defs><linearGradient id="srsFillW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="srs-curve__stop1"/><stop offset="1" class="srs-curve__stop2"/></linearGradient><mask id="srsTailW0" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200"><path class="srs-curve__tm" style="--i:0" d="M107.8 117.2L112.9 118.4L118 119.6L123.1 120.6L128.2 121.6L133.3 122.5L138.4 123.4L143.5 124.2L148.6 124.9L153.7 125.7L158.8 126.3L163.9 127L169 127.6" pathLength="1"/></mask><mask id="srsTailW1" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200"><path class="srs-curve__tm" style="--i:1" d="M226.4 99L231.4 99.8L236.5 100.6L241.6 101.3L246.6 102L251.7 102.7L256.8 103.3L261.8 103.9L266.9 104.5L272 105.1L277 105.6L282.1 106.2L287.2 106.7L292.2 107.2L297.3 107.6L302.4 108.1L307.4 108.5L312.5 109L317.6 109.4" pathLength="1"/></mask><mask id="srsTailW2" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200"><path class="srs-curve__tm" style="--i:2" d="M400.8 86L405.7 86.5L410.6 86.9L415.5 87.4L420.3 87.8L425.2 88.2L430.1 88.6L435 89L439.9 89.4L444.7 89.8L449.6 90.1L454.5 90.5L459.4 90.9L464.2 91.2L469.1 91.5L474 91.9" pathLength="1"/></mask></defs><text class="srs-curve__y" x="0" y="11">remembered</text><path class="srs-curve__area" d="M26 164L26 34L31.1 54.8L36.2 68.1L41.3 77.4L46.4 84.5L51.6 90.1L56.7 94.6L61.8 98.5L66.9 101.7L72 104.5L77.1 107L82.2 109.1L87.3 111.1L92.5 112.8L97.6 114.4L102.7 115.9L107.8 117.2L107.8 34L112.7 44.4L117.7 52.1L122.6 58.2L127.6 63.2L132.5 67.3L137.4 70.9L142.4 74L147.3 76.7L152.3 79.1L157.2 81.3L162.1 83.3L167.1 85.1L172 86.7L177 88.2L181.9 89.7L186.8 91L191.8 92.2L196.7 93.3L201.7 94.4L206.6 95.4L211.5 96.4L216.5 97.3L221.4 98.2L226.4 99L226.4 34L231.3 39.6L236.3 44.1L241.3 47.9L246.3 51.2L251.3 54.1L256.3 56.6L261.2 58.9L266.2 60.9L271.2 62.8L276.2 64.5L281.2 66.1L286.2 67.5L291.2 68.9L296.1 70.2L301.1 71.3L306.1 72.4L311.1 73.5L316.1 74.5L321.1 75.4L326 76.3L331 77.2L336 78L341 78.8L346 79.5L351 80.2L356 80.9L360.9 81.5L365.9 82.2L370.9 82.8L375.9 83.4L380.9 83.9L385.9 84.5L390.9 85L395.8 85.5L400.8 86L400.8 34L405.7 38L410.6 40.9L415.5 43.1L420.3 44.9L425.2 46.4L430.1 47.7L435 48.8L439.9 49.8L444.7 50.7L449.6 51.6L454.5 52.3L459.4 53L464.2 53.6L469.1 54.2L474 54.8L474 164Z" fill="url(#srsFillW)"/><line class="srs-curve__top" x1="26" y1="34" x2="474" y2="34"/><line class="srs-curve__base" x1="0" y1="164" x2="480" y2="164"/><line class="srs-curve__tick" x1="26" y1="164" x2="26" y2="169"/><line class="srs-curve__tick" x1="107.8" y1="164" x2="107.8" y2="169"/><line class="srs-curve__tick" x1="226.4" y1="164" x2="226.4" y2="169"/><line class="srs-curve__tick" x1="400.8" y1="164" x2="400.8" y2="169"/><path class="srs-curve__tail" d="M107.8 117.2L112.9 118.4L118 119.6L123.1 120.6L128.2 121.6L133.3 122.5L138.4 123.4L143.5 124.2L148.6 124.9L153.7 125.7L158.8 126.3L163.9 127L169 127.6" mask="url(#srsTailW0)"/><path class="srs-curve__tail" d="M226.4 99L231.4 99.8L236.5 100.6L241.6 101.3L246.6 102L251.7 102.7L256.8 103.3L261.8 103.9L266.9 104.5L272 105.1L277 105.6L282.1 106.2L287.2 106.7L292.2 107.2L297.3 107.6L302.4 108.1L307.4 108.5L312.5 109L317.6 109.4" mask="url(#srsTailW1)"/><path class="srs-curve__tail" d="M400.8 86L405.7 86.5L410.6 86.9L415.5 87.4L420.3 87.8L425.2 88.2L430.1 88.6L435 89L439.9 89.4L444.7 89.8L449.6 90.1L454.5 90.5L459.4 90.9L464.2 91.2L469.1 91.5L474 91.9" mask="url(#srsTailW2)"/><path class="srs-curve__seg" style="--i:0" d="M26 34L31.1 54.8L36.2 68.1L41.3 77.4L46.4 84.5L51.6 90.1L56.7 94.6L61.8 98.5L66.9 101.7L72 104.5L77.1 107L82.2 109.1L87.3 111.1L92.5 112.8L97.6 114.4L102.7 115.9L107.8 117.2"/><path class="srs-curve__seg" style="--i:1" d="M107.8 117.2L107.8 34L112.7 44.4L117.7 52.1L122.6 58.2L127.6 63.2L132.5 67.3L137.4 70.9L142.4 74L147.3 76.7L152.3 79.1L157.2 81.3L162.1 83.3L167.1 85.1L172 86.7L177 88.2L181.9 89.7L186.8 91L191.8 92.2L196.7 93.3L201.7 94.4L206.6 95.4L211.5 96.4L216.5 97.3L221.4 98.2L226.4 99"/><path class="srs-curve__seg" style="--i:2" d="M226.4 99L226.4 34L231.3 39.6L236.3 44.1L241.3 47.9L246.3 51.2L251.3 54.1L256.3 56.6L261.2 58.9L266.2 60.9L271.2 62.8L276.2 64.5L281.2 66.1L286.2 67.5L291.2 68.9L296.1 70.2L301.1 71.3L306.1 72.4L311.1 73.5L316.1 74.5L321.1 75.4L326 76.3L331 77.2L336 78L341 78.8L346 79.5L351 80.2L356 80.9L360.9 81.5L365.9 82.2L370.9 82.8L375.9 83.4L380.9 83.9L385.9 84.5L390.9 85L395.8 85.5L400.8 86"/><path class="srs-curve__seg" style="--i:3" d="M400.8 86L400.8 34L405.7 38L410.6 40.9L415.5 43.1L420.3 44.9L425.2 46.4L430.1 47.7L435 48.8L439.9 49.8L444.7 50.7L449.6 51.6L454.5 52.3L459.4 53L464.2 53.6L469.1 54.2L474 54.8"/><circle class="srs-curve__ring" style="--i:0" cx="26" cy="34" r="4"/><circle class="srs-curve__ring" style="--i:1" cx="107.8" cy="34" r="4"/><circle class="srs-curve__ring" style="--i:2" cx="226.4" cy="34" r="4"/><circle class="srs-curve__ring" style="--i:3" cx="400.8" cy="34" r="4"/><circle class="srs-curve__dot" style="--i:0" cx="26" cy="34" r="4"/><circle class="srs-curve__dot" style="--i:1" cx="107.8" cy="34" r="4"/><circle class="srs-curve__dot" style="--i:2" cx="226.4" cy="34" r="4"/><circle class="srs-curve__dot" style="--i:3" cx="400.8" cy="34" r="4"/><text class="srs-curve__lab" x="26" y="186" text-anchor="middle">Today</text><text class="srs-curve__lab" x="107.8" y="186" text-anchor="middle">+1 day</text><text class="srs-curve__lab" x="226.4" y="186" text-anchor="middle">+6 days</text><text class="srs-curve__lab" x="400.8" y="186" text-anchor="middle">+3 weeks</text></svg><svg class="srs-curve__svg srs-curve__svg--n" viewBox="0 0 340 178" role="img" aria-label="Reviewed right before you’d forget: Today, +1 day, +6 days, +3 weeks" focusable="false"><defs><linearGradient id="srsFillN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="srs-curve__stop1"/><stop offset="1" class="srs-curve__stop2"/></linearGradient><mask id="srsTailN0" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="178"><path class="srs-curve__tm" style="--i:0" d="M83.2 103.7L88.5 105.1L93.7 106.3L99 107.5L104.2 108.5L109.5 109.5L114.7 110.3L120 111.2L125.2 111.9L130.5 112.6" pathLength="1"/></mask><mask id="srsTailN1" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="178"><path class="srs-curve__tm" style="--i:1" d="M174.8 88L179.8 88.9L184.7 89.7L189.7 90.5L194.7 91.2L199.7 91.9L204.6 92.6L209.6 93.2L214.6 93.8L219.5 94.4L224.5 94.9L229.5 95.4L234.4 95.9L239.4 96.4" pathLength="1"/></mask><mask id="srsTailN2" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="178"><path class="srs-curve__tm" style="--i:2" d="M309.6 76.8L314 77.3L318.4 77.7L322.8 78.2L327.2 78.6L331.6 79L336 79.4" pathLength="1"/></mask></defs><text class="srs-curve__y" x="0" y="11">remembered</text><path class="srs-curve__area" d="M20 144L20 32L24.9 53L29.7 65.4L34.6 73.8L39.4 80L44.3 84.8L49.2 88.7L54 91.8L58.9 94.5L63.8 96.9L68.6 98.9L73.5 100.7L78.3 102.3L83.2 103.7L83.2 32L88.3 43.4L93.4 51.3L98.5 57.1L103.6 61.8L108.6 65.6L113.7 68.8L118.8 71.5L123.9 73.9L129 76L134.1 77.9L139.2 79.6L144.3 81.1L149.4 82.5L154.5 83.8L159.5 84.9L164.6 86L169.7 87L174.8 88L174.8 32L179.8 38L184.8 42.7L189.8 46.5L194.8 49.7L199.8 52.5L204.8 54.8L209.8 56.9L214.8 58.8L219.7 60.5L224.7 62L229.7 63.4L234.7 64.7L239.7 65.9L244.7 67L249.7 68L254.7 69L259.7 69.9L264.7 70.8L269.7 71.6L274.7 72.4L279.7 73.1L284.7 73.8L289.6 74.4L294.6 75.1L299.6 75.7L304.6 76.2L309.6 76.8L309.6 32L312.3 36.8L314.9 39.8L317.5 42.1L320.2 43.8L322.8 45.2L325.4 46.4L328.1 47.5L330.7 48.4L333.4 49.2L336 49.9L336 144Z" fill="url(#srsFillN)"/><line class="srs-curve__top" x1="20" y1="32" x2="336" y2="32"/><line class="srs-curve__base" x1="0" y1="144" x2="340" y2="144"/><line class="srs-curve__tick" x1="20" y1="144" x2="20" y2="149"/><line class="srs-curve__tick" x1="83.2" y1="144" x2="83.2" y2="149"/><line class="srs-curve__tick" x1="174.8" y1="144" x2="174.8" y2="149"/><line class="srs-curve__tick" x1="309.6" y1="144" x2="309.6" y2="149"/><path class="srs-curve__tail" d="M83.2 103.7L88.5 105.1L93.7 106.3L99 107.5L104.2 108.5L109.5 109.5L114.7 110.3L120 111.2L125.2 111.9L130.5 112.6" mask="url(#srsTailN0)"/><path class="srs-curve__tail" d="M174.8 88L179.8 88.9L184.7 89.7L189.7 90.5L194.7 91.2L199.7 91.9L204.6 92.6L209.6 93.2L214.6 93.8L219.5 94.4L224.5 94.9L229.5 95.4L234.4 95.9L239.4 96.4" mask="url(#srsTailN1)"/><path class="srs-curve__tail" d="M309.6 76.8L314 77.3L318.4 77.7L322.8 78.2L327.2 78.6L331.6 79L336 79.4" mask="url(#srsTailN2)"/><path class="srs-curve__seg" style="--i:0" d="M20 32L24.9 53L29.7 65.4L34.6 73.8L39.4 80L44.3 84.8L49.2 88.7L54 91.8L58.9 94.5L63.8 96.9L68.6 98.9L73.5 100.7L78.3 102.3L83.2 103.7"/><path class="srs-curve__seg" style="--i:1" d="M83.2 103.7L83.2 32L88.3 43.4L93.4 51.3L98.5 57.1L103.6 61.8L108.6 65.6L113.7 68.8L118.8 71.5L123.9 73.9L129 76L134.1 77.9L139.2 79.6L144.3 81.1L149.4 82.5L154.5 83.8L159.5 84.9L164.6 86L169.7 87L174.8 88"/><path class="srs-curve__seg" style="--i:2" d="M174.8 88L174.8 32L179.8 38L184.8 42.7L189.8 46.5L194.8 49.7L199.8 52.5L204.8 54.8L209.8 56.9L214.8 58.8L219.7 60.5L224.7 62L229.7 63.4L234.7 64.7L239.7 65.9L244.7 67L249.7 68L254.7 69L259.7 69.9L264.7 70.8L269.7 71.6L274.7 72.4L279.7 73.1L284.7 73.8L289.6 74.4L294.6 75.1L299.6 75.7L304.6 76.2L309.6 76.8"/><path class="srs-curve__seg" style="--i:3" d="M309.6 76.8L309.6 32L312.3 36.8L314.9 39.8L317.5 42.1L320.2 43.8L322.8 45.2L325.4 46.4L328.1 47.5L330.7 48.4L333.4 49.2L336 49.9"/><circle class="srs-curve__ring" style="--i:0" cx="20" cy="32" r="4"/><circle class="srs-curve__ring" style="--i:1" cx="83.2" cy="32" r="4"/><circle class="srs-curve__ring" style="--i:2" cx="174.8" cy="32" r="4"/><circle class="srs-curve__ring" style="--i:3" cx="309.6" cy="32" r="4"/><circle class="srs-curve__dot" style="--i:0" cx="20" cy="32" r="4"/><circle class="srs-curve__dot" style="--i:1" cx="83.2" cy="32" r="4"/><circle class="srs-curve__dot" style="--i:2" cx="174.8" cy="32" r="4"/><circle class="srs-curve__dot" style="--i:3" cx="309.6" cy="32" r="4"/><text class="srs-curve__lab" x="20" y="166" text-anchor="middle">Today</text><text class="srs-curve__lab" x="83.2" y="166" text-anchor="middle">+1 day</text><text class="srs-curve__lab" x="174.8" y="166" text-anchor="middle">+6 days</text><text class="srs-curve__lab" x="309.6" y="166" text-anchor="middle">+3 weeks</text></svg></figure></template>
   </section>
 
   <!-- PRICING -->
-  <section class="section pricing" id="pricing">
+  <section class="section pricing sec--stage" id="pricing">
     <div class="wrap">
       <div class="eyebrow">Pricing</div>
-      <h2>Every feature is free.</h2>
+      <h2 class="pricing__h">Every feature is <span class="pr-free"><span class="pr-free__t">free.</span></span></h2>
       <p class="lede">All nine modes, unlimited sets and words, scanning, import, backup — free, with no account. Pro is for people who’d rather not see an ad.</p>
       <div class="pricing__grid">
-        <div class="plan">
+        <div class="plan plan--free">
           <div class="plan__head"><h3>Free</h3></div>
           <div class="plan__amount">$0</div>
-          <div class="plan__per">forever · no account</div>
+          <div class="plan__per">forever</div>
+          <div class="plan__month">no account needed</div>
           <ul class="plan__feat">
             <li><span class="sym">check_circle</span>All nine study modes</li>
             <li><span class="sym">check_circle</span>Unlimited sets and words</li>
             <li><span class="sym">check_circle</span>Scan printed pages and handwriting</li>
             <li><span class="sym">check_circle</span>Import Excel, CSV and JSON</li>
             <li><span class="sym">check_circle</span>Backup, export and share links</li>
-            <li><span class="sym">check_circle</span>5 hearts a day for Test and Rush</li>
+            <li><span class="sym">check_circle</span>5 hearts a day for Test and Rush, every other mode unlimited</li>
           </ul>
-          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--full">Download free</a>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--full">Download free</a>
+          <p class="price__note">No sign-up. Install and start.</p>
         </div>
         <div class="plan plan--pro">
           <div class="plan__head"><h3>Pro</h3><span class="plan__badge">NO ADS</span></div>
           <div class="plan__amount">$15</div>
           <div class="plan__per">per year</div>
+          <div class="plan__month">about $1.25 a month</div>
           <ul class="plan__feat">
             <li><span class="sym">check_circle</span>No ads, anywhere</li>
             <li><span class="sym">check_circle</span>Unlimited hearts — never interrupted</li>
             <li><span class="sym">check_circle</span>Everything in Free, obviously</li>
             <li><span class="sym">check_circle</span>Supports one developer, not a company</li>
           </ul>
-          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--full">Go Pro</a>
+          <div class="plan__hearts" aria-hidden="true">
+            <div class="plan__hearts-side"><span class="plan__hearts-row"><span class="sym">favorite</span><span class="sym">favorite</span><span class="sym">favorite</span><span class="sym">favorite</span><span class="sym">favorite</span></span><span class="plan__hearts-l">5 a day</span></div>
+            <svg class="plan__hearts-chev" viewBox="0 0 12 24" focusable="false"><path d="M3 4l6 8-6 8"/></svg>
+            <div class="plan__hearts-side"><span class="plan__hearts-one"><span class="sym">favorite</span><svg class="plan__inf" viewBox="0 0 40 20" focusable="false"><path pathLength="1" d="M20 10c-3.2-4.2-5.6-6.4-8.8-6.4a6.4 6.4 0 0 0 0 12.8c3.2 0 5.6-2.2 8.8-6.4s5.6-6.4 8.8-6.4a6.4 6.4 0 0 1 0 12.8c-3.2 0-5.6-2.2-8.8-6.4z"/></svg></span><span class="plan__hearts-l">unlimited</span></div>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--line btn--full">Get the app, upgrade inside</a>
+          <p class="price__note">Pro is bought in the app. Install free first.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
+  <section class="section sec--wide" id="faq">
     <div class="wrap">
-      <div class="eyebrow">FAQ</div>
-      <h2>Questions, answered.</h2>
-      <p class="lede">The things people actually ask.</p>
+      <div class="faq__head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions, answered.</h2>
+        <p class="lede">The things people actually ask.</p>
+      </div>
       <div class="faq__list">
         <details class="faq__item">
           <summary class="faq__q"><span>Is FlexLex really free?</span><span class="sym">expand_more</span></summary>
@@ -585,16 +726,71 @@
             <p>Back up to a file whenever you like and restore it in one tap — the backup holds every set, folder and bit of progress. FlexLex also writes an automatic backup to your Downloads folder after an update, which survives even uninstalling the app. Because there’s no account, that file is the whole story: keep it and you keep everything.</p>
           </div>
         </details>
+        <details class="faq__item">
+          <summary class="faq__q"><span>Is FlexLex on iPhone?</span><span class="sym">expand_more</span></summary>
+          <div class="faq__a">
+            <p>Not yet. FlexLex runs on Android 8 and up, and iOS is coming later. Meanwhile you can <a href="/create/">build a set in your browser</a> and study it there.</p>
+          </div>
+        </details>
+      </div>
+      <div class="faq__stuck">
+        <span class="sym">help</span>
+        <div>
+          <b>Still stuck?</b>
+          <p>Ask anything — it goes straight to the developer.</p>
+          <div class="faq__stuck-links">
+            <a href="#feedback"><span class="sym" aria-hidden="true">chat</span>Send feedback</a>
+            <a href="mailto:support@flexlex.app"><span class="sym" aria-hidden="true">mail</span>support@flexlex.app</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section cta sec--finale" id="download">
+    <div class="wrap">
+      <div class="cta__orbit" aria-hidden="true">
+        <div class="orb__ring orb__ring--in">
+          <span class="orb__slot" style="--a:45deg;--m:0deg"><i class="orb__ic" data-ic="style"></i></span>
+          <span class="orb__slot" style="--a:135deg;--m:80deg"><i class="orb__ic" data-ic="checklist"></i></span>
+          <span class="orb__slot" style="--a:225deg;--m:160deg"><i class="orb__ic" data-ic="extension"></i></span>
+          <span class="orb__slot" style="--a:315deg;--m:240deg"><i class="orb__ic" data-ic="graphic_eq"></i></span>
+        </div>
+        <div class="orb__ring orb__ring--out">
+          <span class="orb__slot" style="--a:0deg;--m:40deg"><i class="orb__ic" data-ic="stylus_note"></i></span>
+          <span class="orb__slot" style="--a:72deg;--m:120deg"><i class="orb__ic" data-ic="assignment"></i></span>
+          <span class="orb__slot" style="--a:144deg;--m:200deg"><i class="orb__ic" data-ic="bolt"></i></span>
+          <span class="orb__slot" style="--a:216deg;--m:280deg"><i class="orb__ic" data-ic="school"></i></span>
+          <span class="orb__slot" style="--a:288deg;--m:320deg"><i class="orb__ic" data-ic="auto_stories"></i></span>
+        </div>
+        <div class="cta__orbit-core"></div>
+      </div>
+      <div class="eyebrow">Download</div>
+      <h2>Start learning <span class="swash">today.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></h2>
+      <p>Free, no account, no internet required. Download it and start.</p>
+      <div class="cta__buttons">
+        <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg></a>
+        <a href="/create/" class="btn btn--ghost-light btn--arr">Build a set in your browser<svg class="btn--quiet__arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <button type="button" class="qr-btn qr-btn--cta" data-qr aria-haspopup="dialog" aria-label="Show a QR code to install FlexLex on your phone" title="Scan to install on your phone"><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><use href="#qr-play"/></svg></button>
+      </div>
+      <p class="cta__note">Android 8 and up · iOS coming later</p>
+      <div class="cta__trust">
+        <span><span class="sym">person_off</span>No account</span>
+        <span><span class="sym">cloud_off</span>Works offline</span>
+        <span><span class="sym">lock</span>Nothing leaves your phone</span>
       </div>
     </div>
   </section>
 
   <!-- FEEDBACK -->
-  <section class="section" id="feedback">
+  <section class="section section--quiet feedback" id="feedback">
     <div class="wrap">
-      <div class="eyebrow">Feedback</div>
-      <h2>Got an idea?</h2>
-      <p class="lede">FlexLex is built by one person, and most of what’s in it started as someone’s email. Tell me what’s missing.</p>
+      <div class="feedback__head">
+        <div class="eyebrow">Feedback</div>
+        <h2>Got an idea?</h2>
+        <p class="lede">FlexLex is built by one person, and most of what’s in it started as someone’s email. Tell me what’s missing.</p>
+      </div>
 
       <form class="feedback__form" action="https://formsubmit.co/91e725936700f15fa10966d7987dca8e" method="POST">
         <input type="hidden" name="_subject" value="FlexLex Feedback from Website">
@@ -620,28 +816,26 @@
       </form>
     </div>
   </section>
+  </main>
 
-  <!-- DOWNLOAD -->
-  <section class="section cta" id="download">
-    <div class="wrap">
-      <div class="eyebrow">Download</div>
-      <h2>Start learning today.</h2>
-      <p>Free, no account, no internet required. Download it and start.</p>
-      <div class="cta__buttons">
-        <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="store-badge">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play">
-        </a>
-      </div>
-      <p class="cta__note">Android 8 and up · iOS coming later</p>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
+
+  <!-- ═══ FOOTER (shared block, 2026-11-21) ══════════════════════════════
+       Copy this whole <footer> as-is to /create and /s (links that point at
+       sections of the home page use "/#id" there, as on /features/).
+       .footer__bar: © on the left; a theme toggle (any .theme-btn /
+       [data-theme-toggle] — theme.js + the fx.js circular wipe pick it up,
+       and the wipe starts from this button), then the scan-to-install QR
+       button (fx.js "QR full screen"; needs the #qr-play symbol on the
+       page) on ≥900px, or the small Play button on phones.
+       .footer__mark: the big cropped wordmark behind it all (fx.css §38),
+       revealed by script.js like the rest of .footer__inner. -->
   <footer class="footer">
     <div class="wrap footer__inner">
       <div class="footer__brand">
-        <a href="#" class="nav__logo"><img src="flx-logo.png" alt="">FlexLex</a>
+        <a href="#" class="nav__logo"><img src="/flx-logo-144.png" alt="" width="34" height="34">FlexLex</a>
         <p>Learn words. Remember them.</p>
+        <p class="footer__tag"><span>Free on Android</span><span>Works offline</span><span>No account</span></p>
         <div class="social">
           <a class="social__link social__link--ig" href="https://www.instagram.com/flexlex.app/" target="_blank" rel="noopener me" aria-label="FlexLex on Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.13 5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
@@ -675,14 +869,25 @@
           <a href="https://ondra001.github.io/legal-docs/terms-of-service" target="_blank" rel="noopener">Terms of service</a>
         </div>
       </div>
-      <div class="footer__copy">© 2026 FlexLex</div>
+      <div class="footer__bar">
+        <div class="footer__copy">© 2026 FlexLex</div>
+        <div class="footer__bar-actions">
+          <button class="theme-btn footer__theme" type="button" data-theme-toggle aria-label="Switch theme"><span class="sym sym-light">dark_mode</span><span class="sym sym-dark">light_mode</span><span class="footer__theme-l">Theme</span></button>
+          <span class="footer__scan" aria-hidden="true">Scan to install</span>
+          <button type="button" class="qr-btn" data-qr aria-haspopup="dialog" aria-label="Show a QR code to install FlexLex on your phone" title="Scan to install on your phone"><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><use href="#qr-play"/></svg></button>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play btn--play-sm footer__play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__mark" aria-hidden="true">FlexLex</div>
     </div>
   </footer>
+  <!-- ═══ /FOOTER ═══ -->
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><span class="sym">arrow_upward</span></button>
   <div id="tip" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2026091603"></script>
-  <script src="modes.js?v=2026091603"></script>
+  <script src="script.js?v=2026112201"></script>
+  <script src="modes.js?v=2026112201"></script>
+  <script src="/fx.js?v=2026112201"></script>
 </body>
 </html>

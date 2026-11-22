@@ -2,34 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Create a set · FlexLex</title>
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/flx-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/flx-logo.png" />
   <meta name="description" content="Build a vocabulary set in your browser and share it to FlexLex with one link — no account, no upload." />
   <link rel="canonical" href="https://flexlex.app/create/" />
   <meta name="robots" content="index, follow, max-snippet:-1" />
-  <meta name="theme-color" content="#FBF7EC" />
+  <meta name="theme-color" content="#0F1218" />
   <!-- Theme first, synchronously: it stamps data-theme before any paint. -->
-  <script src="/theme.js?v=2026091603"></script>
+  <script src="/theme.js?v=2026112201"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0" />
-  <link rel="stylesheet" href="/theme.css?v=2026091603" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_awesome,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,content_copy,dark_mode,delete_forever,diamond,download,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,info,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,menu,notifications_active,open_in_new,palette,person_off,photo_camera,play_arrow,public,qr_code_2,quiz,school,search,sell,send,shield,smart_toy,spellcheck,star,style,stylus_note,swap_horiz,sync,table_chart,table_view,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" />
+  <link rel="stylesheet" href="/theme.css?v=2026112201" />
+  <!-- The landing page's nav + motion layer, so the header (and the logo in
+       its top-left corner) sits in exactly the same place on every page. -->
+  <link rel="stylesheet" href="/style.css?v=2026112201" />
+  <link rel="stylesheet" href="/fx.css?v=2026112201" />
+  <link rel="stylesheet" href="/system.css?v=2026112201" />
+  <link rel="stylesheet" href="/create.css?v=2026112201" />
   <style>
     /* Page-specific only — resets, primitives and tokens live in theme.css. */
-    body { min-height: 100vh; padding: 24px; }
-    .wrap { max-width: 720px; padding: 0; }
-    .top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 8px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-family: 'Nunito', system-ui, sans-serif; font-weight: 900;
-      letter-spacing: -0.03em; font-size: 1.4rem; color: var(--ink);
-    }
-    .brand img { width: 26px; height: 26px; border-radius: 7px; }
+    body { min-height: 100vh; }
+    /* Same 1080px frame and nav as every other page — only the top
+       padding is the page's own. */
+    .page { padding: 34px 0 90px; }
+    .page h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); margin-bottom: 8px; }
+    @media (max-width: 480px) { .word-row .num { display: none; } .word-row { gap: 6px; } }
     h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 6px; }
     .lead { color: var(--muted); margin-bottom: 24px; }
     .card { padding: 20px; margin-bottom: 16px; }
@@ -62,13 +64,20 @@
       background: linear-gradient(180deg, var(--accent-lite), var(--accent));
       color: var(--on-accent); box-shadow: 0 4px 0 var(--accent-depth);
     }
-    .btn--primary:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn--primary:disabled:active { transform: none; box-shadow: 0 4px 0 var(--accent-depth); }
+    /* Disabled reads as "not yet", not as a faded green. */
+    .btn--primary:disabled, .btn--glass:disabled {
+      background: var(--card-2); color: var(--muted); opacity: 1;
+      box-shadow: 0 4px 0 var(--card-border); cursor: not-allowed;
+    }
+    .btn--primary:disabled:active, .btn--glass:disabled:active { transform: none; box-shadow: 0 4px 0 var(--card-border); }
+    .btn:disabled::after { display: none; }
     /* .btn--glass needs nothing — .btn is already the secondary glossy face. */
     .btn--ghost {
-      background: none; color: var(--accent); border: 2px dashed var(--card-border);
-      box-shadow: none; width: 100%;
+      background: color-mix(in srgb, var(--card-2) 50%, transparent); color: var(--accent-ink);
+      border: 1.5px solid var(--card-border);
+      box-shadow: none; width: 100%; gap: 6px;
     }
+    .btn--ghost .sym { font-size: 20px; }
     .btn--ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
     .btn--ghost:active { transform: none; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
@@ -85,7 +94,7 @@
     .len-note { margin-top: 8px; }
     .len-note.warn { color: var(--story-ink); }
     details { margin-top: 12px; }
-    summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+    summary { cursor: pointer; color: var(--accent-ink); font-size: 0.9rem; font-weight: 600; }
     textarea { min-height: 120px; margin-top: 10px; font-size: 0.95rem; resize: vertical; }
     .error { color: var(--danger); margin-top: 10px; font-size: 0.9rem; }
     .drop {
@@ -95,54 +104,362 @@
       transition: border-color var(--t-fast), background var(--t-fast);
     }
     .drop.is-over { border-color: var(--accent); background: var(--accent-soft); }
+    /* The drop zone is already card-2, so the import button needs its own face
+       (in dark the glossy .btn face was the same tone as the zone). */
+    .drop .btn {
+      background: var(--card); color: var(--accent-ink); gap: 8px;
+      border: 1.5px solid color-mix(in srgb, var(--accent) 35%, var(--card-border));
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 30%, var(--card-border));
+    }
+    .drop .btn .sym { font-size: 20px; }
+    .drop .btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    /* In dark, --card is darker than the card-2 zone, so the face read as a
+       hole with a heavy underside. Lift it above the zone with a green tint. */
+    :root[data-theme="dark"] .drop .btn {
+      background: color-mix(in srgb, var(--accent) 14%, var(--card-2));
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 3px 0 color-mix(in srgb, var(--accent) 38%, var(--card-2));
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .drop .btn {
+        background: color-mix(in srgb, var(--accent) 14%, var(--card-2));
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 3px 0 color-mix(in srgb, var(--accent) 38%, var(--card-2));
+      }
+    }
+    :root[data-theme="dark"] .drop .btn:hover { background: color-mix(in srgb, var(--accent) 22%, var(--card-2)); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .drop .btn:hover { background: color-mix(in srgb, var(--accent) 22%, var(--card-2)); }
+    }
     .drop__t { color: var(--muted); font-size: 0.85rem; }
-    .ok { color: var(--accent); font-size: 0.85rem; }
-    a.plain { color: var(--accent); font-weight: 600; }
-    .back { margin-top: 28px; }
+    .ok { color: var(--accent-ink); font-size: 0.85rem; }
+    a.plain { color: var(--accent-ink); font-weight: 600; }
+
+    /* ── 2026-11-21 (batch 3): head, steps, live preview, sticky actions ── */
+    .page { padding: 30px 0 76px; }
+    .cr-head { margin-bottom: 26px; }
+    .cr-head > * { animation: fx-rise 700ms var(--ease-out, ease) both; }
+    .cr-head > :nth-child(2) { animation-delay: 60ms; }
+    .cr-head > :nth-child(3) { animation-delay: 120ms; }
+    .cr-head > :nth-child(4) { animation-delay: 180ms; }
+    .cr-head h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -.02em; line-height: 1.04; margin-bottom: 10px; }
+    .cr-head .lead { font-size: 1.06rem; line-height: 1.6; max-width: 60ch; margin-bottom: 20px; }
+    .cr-steps { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; padding: 0; margin: 0; }
+    .cr-steps li { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: .9rem; color: var(--label); }
+    .cr-steps li + li::before {
+      content: ''; width: 30px; height: 2px; border-radius: 2px; margin: 0 12px 0 10px;
+      background: linear-gradient(90deg, var(--card-border), color-mix(in srgb, var(--accent) 55%, var(--card-border)));
+    }
+    .cr-steps__n {
+      flex: none; width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(180deg, var(--accent-lite), var(--accent));
+      color: #fff; font: 900 .8rem/1 'Nunito', system-ui, sans-serif;
+      box-shadow: 0 2px 0 var(--accent-depth), 0 0 0 4px var(--accent-soft);
+    }
+
+    .cr-main > .card { border-radius: var(--r-xl); padding: 22px; }
+    .cr-main { min-width: 0; }
+
+    .cr-actions { margin-top: 4px; align-items: center; }
+    .hint {
+      flex-basis: 100%; margin: 2px 0 0; display: flex; align-items: center; gap: 8px;
+      font-size: .84rem; font-weight: 600; color: var(--muted);
+    }
+    .hint::before {
+      content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--card-border); transition: background 300ms ease, box-shadow 300ms ease;
+    }
+    .hint.is-ready { color: var(--accent-ink); }
+    .hint.is-ready::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+    /* Preview: the /s card look — a coloured top edge, the word on the front. */
+    .cr-side { display: none; }
+    @media (min-width: 1100px) {
+      .cr-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+      .cr-side { display: block; position: sticky; top: 110px; animation: fx-rise 760ms var(--ease-out, ease) 220ms both; }
+    }
+    .cr-prev {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r-xl);
+      padding: 20px 22px 22px;
+      box-shadow: var(--card-shadow), 0 26px 50px -32px rgba(30, 50, 100, .35);
+    }
+    .cr-prev__k {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px 5px 9px; border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent-ink); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .cr-prev__k::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .cr-prev__deck { position: relative; height: 168px; margin: 18px 8px 22px; }
+    .cr-prev__back, .cr-prev__card {
+      position: absolute; inset: 0; border-radius: 16px;
+      background: var(--card); border: 1.5px solid var(--card-border);
+    }
+    .cr-prev__back { border-top-width: 4px; }
+    .cr-prev__back:nth-child(1) { transform: rotate(-6deg) translate(-8px, 8px); border-top-color: var(--cat-blue); }
+    .cr-prev__back:nth-child(2) { transform: rotate(4.5deg) translate(8px, 5px); border-top-color: var(--cat-purple); }
+    .cr-prev__back::after {   /* two faint text bars, so a back card reads as a flashcard */
+      content: ''; position: absolute; left: 24%; right: 24%; top: calc(50% - 13px); height: 26px;
+      background:
+        linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 0 0) top / 100% 9px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 0 0) 50% 100% / 62% 8px no-repeat;
+      border-radius: 5px;
+    }
+    .cr-prev__card {
+      display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center;
+      padding: 18px 16px; border-top: 4px solid var(--cat-green);
+      box-shadow: 0 14px 28px -14px rgba(20, 40, 80, .38);
+    }
+    .cr-prev__side {
+      position: absolute; top: 10px; left: 13px;
+      font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .cr-prev__word {
+      font: 900 1.6rem/1.15 'Nunito', system-ui, sans-serif; color: var(--ink);
+      overflow-wrap: anywhere; max-width: 100%;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .cr-prev__tr { color: var(--muted); font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
+    .cr-prev__card.is-empty .cr-prev__word { color: color-mix(in srgb, var(--muted) 60%, transparent); font-size: 1.3rem; }
+    .cr-prev__card.is-empty .cr-prev__tr { color: color-mix(in srgb, var(--muted) 60%, transparent); }
+    .cr-prev__name { font: 900 1.22rem/1.2 'Nunito', system-ui, sans-serif; color: var(--ink); overflow-wrap: anywhere; }
+    .cr-prev__meta { color: var(--muted); font-weight: 600; font-size: .88rem; margin-top: 3px; }
+    .cr-prev__perks {
+      list-style: none; display: grid; gap: 9px; padding: 16px 0 0; margin: 16px 0 0;
+      border-top: 1px solid var(--hairline); font-size: .85rem; font-weight: 600; color: var(--label);
+    }
+    .cr-prev__perks li { display: flex; align-items: center; gap: 9px; }
+    .cr-prev__perks .sym { font-size: 18px; color: var(--accent-ink); }
+
+    /* Phones: the two actions ride along at the bottom of the screen. */
+    @media (max-width: 600px) {
+      .cr-head .lead { font-size: 1rem; }
+      .cr-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+      .cr-steps li { position: relative; flex-direction: column; gap: 7px; font-size: .78rem; text-align: center; line-height: 1.25; }
+      .cr-steps li + li::before { position: absolute; top: 11px; right: calc(50% + 18px); width: calc(100% - 36px); margin: 0; }
+      .cr-steps__n { width: 22px; height: 22px; font-size: .72rem; box-shadow: 0 2px 0 var(--accent-depth), 0 0 0 3px var(--accent-soft); }
+      .cr-main > .card { padding: 18px 16px; }
+      .cr-actions {
+        position: sticky; bottom: 0; z-index: 6;
+        margin: 0 -18px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+        gap: 10px; flex-wrap: wrap;
+        background: color-mix(in srgb, var(--scaffold) 84%, transparent);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+        border-top: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
+      }
+      .cr-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; font-size: .9rem; justify-content: center; white-space: nowrap; }
+      .hint { justify-content: center; font-size: .8rem; margin: 0; }
+      /* The sticky bar is the page's last element: no extra air before the footer. */
+      main.page { padding-bottom: 28px; }
+    }
+
+    /* ── 2026-11-21 (b2): an inviting first step ──────────────────────── */
+    /* Fields: a white well on the card (dark: one step up), a hairline top
+       highlight, an accent ring on focus. Placeholders muted, still legible. */
+    input[type="text"], textarea {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 2px 4px -2px rgba(30, 45, 80, .10);
+      transition: border-color 160ms ease, box-shadow 200ms ease, background-color 160ms ease;
+    }
+    input[type="text"]::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--muted) 78%, transparent); opacity: 1; }
+    input[type="text"]:hover, textarea:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--card-border)); }
+    input[type="text"]:focus, textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] textarea {
+      background: var(--card-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+    :root[data-theme="dark"] input[type="text"]:focus, :root[data-theme="dark"] textarea:focus {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) input[type="text"], :root:not([data-theme="light"]) textarea {
+        background: var(--card-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+      }
+      :root:not([data-theme="light"]) input[type="text"]:focus, :root:not([data-theme="light"]) textarea:focus {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+      }
+    }
+    label { font-weight: 600; color: var(--label); }
+
+    /* "Try a sample set": a soft accent pill under the steps. It steps
+       aside (and stays out of the tab order) once any word exists. */
+    .cr-head > :nth-child(5) { animation-delay: 240ms; animation-fill-mode: backwards; }
+    .cr-sample-wrap {
+      display: grid; grid-template-rows: 1fr; margin-top: 22px;
+      transition: grid-template-rows 320ms cubic-bezier(.2, .8, .25, 1), margin-top 320ms cubic-bezier(.2, .8, .25, 1), opacity 220ms ease;
+    }
+    .cr-sample-wrap > div { min-height: 0; overflow: hidden; padding: 4px; margin: -4px; }
+    .cr-sample-wrap.is-gone { grid-template-rows: 0fr; margin-top: 0; opacity: 0; pointer-events: none; }
+    .cr-sample {
+      display: inline-flex; align-items: center; gap: 12px; min-height: 48px;
+      padding: 6px 18px 6px 6px; border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--accent) 9%, var(--card));
+      border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--card-border));
+      color: var(--accent-ink); font: 800 .98rem/1.2 'Nunito', system-ui, sans-serif;
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 30%, var(--card-border)), 0 12px 24px -18px color-mix(in srgb, var(--accent) 70%, transparent);
+      cursor: pointer; transition: transform 380ms var(--spring, ease), box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .cr-sample__ic {
+      flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(180deg, var(--accent-lite), var(--accent)); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 0 var(--accent-depth);
+    }
+    .cr-sample__ic .sym { font-size: 20px; }
+    .cr-sample__m { color: var(--muted); font: 600 .84rem/1.2 'Inter', system-ui, sans-serif; padding-left: 12px; border-left: 1px solid var(--card-border); }
+    .cr-sample:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent) 14%, var(--card)); border-color: var(--accent); }
+    .cr-sample:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; transition-duration: 90ms; }
+    .cr-sample:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 3px; }
+    :root[data-theme="dark"] .cr-sample { color: #7FD883; background: color-mix(in srgb, var(--accent) 13%, var(--card-2)); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .cr-sample { color: #7FD883; background: color-mix(in srgb, var(--accent) 13%, var(--card-2)); }
+    }
+
+    /* Rows: a numbered pill per row (renumbered on every render). */
+    .word-row .num {
+      flex: none; min-width: 28px; height: 28px; padding: 0 7px; border-radius: var(--r-pill);
+      display: inline-grid; place-items: center; text-align: center;
+      background: color-mix(in srgb, var(--accent) 12%, var(--card-2));
+      color: var(--accent-ink); font: 900 .8rem/1 'Nunito', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    :root[data-theme="dark"] .word-row .num { color: #7FD883; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .word-row .num { color: #7FD883; } }
+    .word-row .icon-btn { width: 40px; height: 40px; }
+
+    /* The disabled actions say why: a hint line that fades once a word exists. */
+    .cr-actions .hint {
+      max-height: 2.4em; overflow: hidden;
+      transition: opacity 260ms ease, max-height 320ms cubic-bezier(.2, .8, .25, 1), margin 320ms cubic-bezier(.2, .8, .25, 1);
+    }
+    .cr-actions .hint::before { background: color-mix(in srgb, var(--muted) 55%, transparent); }
+    .cr-actions .hint.is-ready { opacity: 0; max-height: 0; margin: -6px 0 0; }
+
+    /* ≥900px: the preview rides along beside the form. */
+    @media (min-width: 900px) {
+      .cr-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+      .cr-side { display: block; position: sticky; top: 96px; animation: fx-rise 760ms var(--ease-out, ease) 220ms both; }
+    }
+    @media (min-width: 1100px) {
+      .cr-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .cr-sample-wrap > div { display: grid; }
+      .cr-sample { width: 100%; min-height: 52px; }
+      .cr-sample__m { margin-left: auto; }
+    }
+    @media (max-width: 480px) {
+      .word-row .num { display: inline-grid; min-width: 24px; height: 24px; padding: 0 5px; font-size: .72rem; }
+      .word-row .icon-btn { width: 38px; height: 38px; }
+      input[type="text"] { padding-inline: 11px; }
+    }
+    @media (max-width: 400px) {   /* 375: room for "the weather" in a half-width field */
+      .word-row { gap: 6px; }
+      .word-row .num { min-width: 20px; height: 20px; padding: 0 4px; font-size: .68rem; }
+      .word-row .icon-btn { width: 34px; height: 38px; }
+      .word-row input[type="text"] { padding-inline: 9px; }
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="/"><img src="/flx-logo.png" alt="" />FlexLex</a>
-      <button class="theme-btn" type="button"><span class="sym sym-light">dark_mode</span><span class="sym sym-dark">light_mode</span></button>
+<body data-no-dock class="page-ambient">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav class="nav" id="nav">
+    <div class="nav__progress" aria-hidden="true"><i id="navProgress"></i></div>
+    <div class="wrap nav__inner">
+      <a href="/" class="nav__logo"><img src="/flx-logo-144.png" alt="" width="34" height="34">FlexLex</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span class="sym">menu</span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/#modes">Study modes</a></li>
+        <li><a href="/#story">Story</a></li>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/create/" class="active" aria-current="page">Create a set</a></li>
+        <li>
+          <button class="theme-btn">
+            <span class="sym sym-light">dark_mode</span>
+            <span class="sym sym-dark">light_mode</span>
+          </button>
+        </li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--sm">Get the app</a></li>
+      </ul>
     </div>
-    <h1>Create a set</h1>
-    <p class="lead">Type your words below and get one link. Open it on a phone with
-      FlexLex to import the set — no account, and nothing is uploaded anywhere
-      (the words travel inside the link itself).</p>
+  </nav>
 
-    <div class="card">
+  <main class="page" id="main">
+  <div class="wrap cr-wrap">
+    <header class="cr-head">
+      <div class="eyebrow">Free · in your browser</div>
+      <h1>Create a set</h1>
+      <p class="lead">Type your words, get one link. Open it with FlexLex to import the set — no account, nothing uploaded; the words travel inside the link.</p>
+      <ol class="cr-steps" aria-label="How it works">
+        <li class="is-lit"><span class="cr-steps__n">1</span>Type or import</li>
+        <li><span class="cr-steps__bar" aria-hidden="true"><i></i></span><span class="cr-steps__n">2</span>Get one link</li>
+        <li><span class="cr-steps__bar" aria-hidden="true"><i></i></span><span class="cr-steps__n">3</span>Open it in FlexLex</li>
+      </ol>
+    </header>
+
+    <div class="cr-grid">
+    <div class="cr-main">
+    <div class="card cr-meta">
       <label for="setName">Set name</label>
-      <input type="text" id="setName" placeholder="e.g. Spanish Basics" autocomplete="off" />
+      <input type="text" id="setName" placeholder="e.g. Spanish Basics" autocomplete="off" enterkeyhint="next" />
       <div class="row-langs">
         <div>
-          <label for="srcLang">From (optional)</label>
-          <input type="text" id="srcLang" placeholder="e.g. English" autocomplete="off" />
+          <label for="srcLang">From <span class="cr-opt">optional</span></label>
+          <input type="text" id="srcLang" list="crLangs" placeholder="e.g. Spanish" autocomplete="off" enterkeyhint="next" />
         </div>
+        <button class="cr-swap" id="swapLangs" type="button" title="Swap the two sides" aria-label="Swap the two sides: the languages and every word with its translation"><span class="sym" aria-hidden="true">swap_horiz</span></button>
         <div>
-          <label for="tgtLang">To (optional)</label>
-          <input type="text" id="tgtLang" placeholder="e.g. Spanish" autocomplete="off" />
+          <label for="tgtLang">To <span class="cr-opt">optional</span></label>
+          <input type="text" id="tgtLang" list="crLangs" placeholder="e.g. English" autocomplete="off" enterkeyhint="next" />
         </div>
       </div>
+      <datalist id="crLangs">
+        <option value="English"></option><option value="Spanish"></option><option value="German"></option><option value="French"></option>
+        <option value="Italian"></option><option value="Portuguese"></option><option value="Czech"></option><option value="Slovak"></option>
+        <option value="Polish"></option><option value="Dutch"></option><option value="Swedish"></option><option value="Norwegian"></option>
+        <option value="Danish"></option><option value="Finnish"></option><option value="Russian"></option><option value="Ukrainian"></option>
+        <option value="Hungarian"></option><option value="Romanian"></option><option value="Greek"></option><option value="Turkish"></option>
+        <option value="Arabic"></option><option value="Hebrew"></option><option value="Hindi"></option><option value="Japanese"></option>
+        <option value="Korean"></option><option value="Chinese"></option><option value="Vietnamese"></option><option value="Thai"></option>
+        <option value="Indonesian"></option><option value="Latin"></option>
+      </datalist>
     </div>
 
-    <div class="card">
+    <div class="card cr-words">
       <div class="words-head">
-        <h2>Words</h2>
-        <span class="muted" id="wordCount">0 words</span>
+        <h2>Words <span class="cr-count" id="wordCount">0 words</span></h2>
+        <div class="words-tools">
+          <!-- Shown while the set has no words; fills a small German set through
+               the same row code as typing, so preview, link and study all work. -->
+          <div class="cr-sample-wrap" id="sampleWrap"><div>
+            <button class="cr-sample" id="sampleBtn" type="button"><span class="cr-sample__ic" aria-hidden="true"><span class="sym">auto_awesome</span></span>Try a sample<span class="cr-sample__m">4 German words</span></button>
+          </div></div>
+          <button class="cr-tool" id="swapCols" type="button" hidden title="Swap every word with its translation"><span class="sym" aria-hidden="true">swap_horiz</span>Swap sides</button>
+        </div>
       </div>
-      <div id="rows"></div>
-      <button class="btn btn--ghost" id="addRow" type="button">+ Add word</button>
+      <p class="cr-kbd" aria-hidden="true"><kbd>Enter</kbd> next field · <kbd>↑</kbd><kbd>↓</kbd> move between rows · paste a list to split it into rows</p>
+      <div id="rows" aria-label="Words"></div>
+      <button class="btn btn--ghost cr-add" id="addRow" type="button"><span class="sym" aria-hidden="true">add</span>Add word</button>
 
       <div class="drop" id="drop">
         <input type="file" id="fileIn" accept=".xlsx,.csv,.tsv,.txt,.json" hidden />
-        <button class="btn btn--glass" id="fileBtn" type="button">Import a file</button>
-        <span class="drop__t">or drop an Excel / CSV file here</span>
+        <span class="drop__ic" aria-hidden="true"><span class="sym">table_view</span></span>
+        <span class="drop__copy"><b class="drop__h">Import a spreadsheet</b><span class="drop__t"><span class="drop__idle">Excel, CSV or JSON<span class="drop__dnd"> · or drop a file here</span></span><span class="drop__over">Drop to import</span></span></span>
+        <button class="btn btn--glass" id="fileBtn" type="button">Choose file</button>
+        <i class="drop__bar" aria-hidden="true"></i>
       </div>
-      <p class="muted" id="importNote" style="margin-top:8px"></p>
+      <p class="muted cr-note" id="importNote" role="status"></p>
 
-      <details>
+      <details class="cr-bulk">
         <summary>Paste a list instead</summary>
         <p class="muted" style="margin-top:8px">One pair per line. Separate the word and
           translation with a tab, comma, semicolon, or “ - ”. Example:
@@ -152,37 +469,152 @@
       </details>
     </div>
 
-    <div class="actions" style="margin-top:0">
-      <button class="btn btn--primary" id="generate" type="button" disabled>Generate share link</button>
-      <button class="btn btn--glass" id="studyBtn" type="button" disabled>Study these words</button>
-    </div>
-    <div class="error" id="error"></div>
-
-    <div class="card result" id="result">
-      <label>Your share link</label>
-      <div class="out-link" id="outLink"></div>
-      <div class="actions">
-        <button class="btn btn--primary" id="copyBtn" type="button">Copy link</button>
-        <button class="btn btn--glass" id="openBtn" type="button">Open the set</button>
-        <button class="btn btn--glass" id="downloadBtn" type="button">Download file</button>
+    <div class="actions cr-actions" id="crActions">
+      <div class="cr-actions__btns">
+        <button class="btn btn--primary" id="generate" type="button" disabled aria-describedby="genHint"><span class="sym" aria-hidden="true">link</span><span id="genLabel">Get share link</span></button>
+        <button class="btn btn--glass" id="studyBtn" type="button" disabled aria-describedby="genHint"><span class="sym" aria-hidden="true">school</span>Study now</button>
       </div>
-      <p class="muted len-note" id="lenNote"></p>
-      <div id="qrBox" style="margin-top:18px;text-align:center"></div>
+      <p id="genHint" class="hint" aria-live="polite">Add at least one word</p>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+
+    <section class="card result cr-res" id="result" aria-labelledby="resTitle">
+      <div class="cr-res__head">
+        <span class="cr-res__medal" aria-hidden="true"><i class="cr-res__ring"></i><span class="sym">check</span></span>
+        <div class="cr-res__hd">
+          <h2 class="cr-res__t" id="resTitle">Your set is ready</h2>
+          <p class="cr-res__sub" id="resSub"></p>
+        </div>
+      </div>
+      <div class="cr-stale" id="resStale">
+        <span class="cr-stale__ic" aria-hidden="true"><span class="sym">sync</span></span>
+        <span class="cr-stale__t">You changed the words. Update the link so it carries them.</span>
+        <button class="btn btn--primary cr-stale__btn" id="resUpdate" type="button">Update link</button>
+      </div>
+      <div class="cr-link">
+        <div class="out-link" id="outLink" tabindex="0" aria-label="Your share link"></div>
+        <button class="cr-link__copy" id="copyIc" type="button" aria-label="Copy link" title="Copy link"><span class="sym" aria-hidden="true">content_copy</span></button>
+      </div>
+      <div class="cr-res__acts">
+        <button class="btn btn--primary cr-res__study" id="resStudy" type="button"><span class="sym" aria-hidden="true">school</span>Study these words now</button>
+        <button class="btn btn--glass cr-copy" id="copyBtn" type="button"><span class="cr-copy__a"><span class="sym" aria-hidden="true">content_copy</span>Copy link</span><span class="cr-copy__b" aria-hidden="true"><span class="sym">check</span>Copied</span></button>
+        <button class="btn btn--glass" id="openBtn" type="button"><span class="sym" aria-hidden="true">android</span><span id="openLabel">Open in app</span></button>
+      </div>
+      <div class="cr-qr" id="qrBox"></div>
+      <div class="cr-res__foot">
+        <p class="muted len-note" id="lenNote"></p>
+        <button class="cr-dl" id="downloadBtn" type="button"><span class="sym" aria-hidden="true">download</span>Download as file</button>
+      </div>
+      <span class="cr-sr" id="copyStatus" aria-live="polite"></span>
+    </section>
     </div>
 
-    <p class="back"><a class="plain" href="/">← Back to flexlex.app</a></p>
+    <!-- Live preview: reads the fields, never writes to them. Beside the
+         form from 700px, a compact strip above the words on phones. -->
+    <aside class="cr-side" aria-label="Preview of your set">
+      <div class="cr-prev" id="crPrev">
+        <div class="cr-prev__k">Preview</div>
+        <div class="cr-prev__deck">
+          <div class="cr-prev__back" aria-hidden="true"></div>
+          <div class="cr-prev__back" aria-hidden="true"></div>
+          <div class="cr-prev__card is-empty">
+            <span class="cr-prev__side" id="crPrevSide">Front</span>
+            <span class="cr-prev__eg" aria-hidden="true">Example</span>
+            <div class="cr-prev__face" id="crPrevFace">
+              <b class="cr-prev__word" id="crPrevWord">your first word</b>
+              <span class="cr-prev__tr" id="crPrevTr">its translation</span>
+            </div>
+          </div>
+        </div>
+        <div class="cr-prev__name" id="crPrevName">My Set</div>
+        <div class="cr-prev__meta" id="crPrevMeta">From → To · 0 words</div>
+        <ul class="cr-prev__perks">
+          <li><span class="sym" aria-hidden="true">person_off</span>No account</li>
+          <li><span class="sym" aria-hidden="true">cloud_off</span>Nothing uploaded</li>
+          <li><span class="sym" aria-hidden="true">link</span>The words travel inside the link</li>
+        </ul>
+      </div>
+    </aside>
+    </div>
   </div>
+  </main>
+
+  <!-- The QR symbol the footer button and the full-screen code draw from. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="qr-play" viewBox="0 0 33 33"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h7v1h-7zM9 0h2v1h-2zM18 0h4v1h-4zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM15 1h2v1h-2zM20 1h3v1h-3zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM15 2h2v1h-2zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h3v1h-3zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM16 4h2v1h-2zM19 4h5v1h-5zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h3v1h-3zM17 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM14 7h2v1h-2zM20 7h3v1h-3zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h4v1h-4zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM0 9h4v1h-4zM7 9h1v1h-1zM9 9h5v1h-5zM16 9h5v1h-5zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h4v1h-4zM1 10h6v1h-6zM9 10h1v1h-1zM13 10h3v1h-3zM18 10h1v1h-1zM21 10h2v1h-2zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM5 11h1v1h-1zM7 11h3v1h-3zM12 11h2v1h-2zM18 11h5v1h-5zM24 11h2v1h-2zM28 11h3v1h-3zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h2v1h-2zM14 12h4v1h-4zM19 12h1v1h-1zM22 12h4v1h-4zM27 12h3v1h-3zM0 13h3v1h-3zM7 13h1v1h-1zM10 13h3v1h-3zM16 13h5v1h-5zM23 13h1v1h-1zM26 13h1v1h-1zM30 13h3v1h-3zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2zM15 14h2v1h-2zM22 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h2v1h-2zM19 15h5v1h-5zM25 15h2v1h-2zM30 15h1v1h-1zM1 16h1v1h-1zM4 16h3v1h-3zM9 16h1v1h-1zM11 16h3v1h-3zM15 16h4v1h-4zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h2v1h-2zM7 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h4v1h-4zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM29 17h4v1h-4zM1 18h1v1h-1zM4 18h4v1h-4zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM20 18h1v1h-1zM26 18h3v1h-3zM30 18h2v1h-2zM2 19h1v1h-1zM7 19h4v1h-4zM12 19h2v1h-2zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h3v1h-3zM24 19h2v1h-2zM27 19h4v1h-4zM3 20h1v1h-1zM5 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM0 21h1v1h-1zM4 21h2v1h-2zM7 21h1v1h-1zM9 21h2v1h-2zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h5v1h-5zM23 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM12 23h2v1h-2zM16 23h1v1h-1zM19 23h6v1h-6zM29 23h3v1h-3zM0 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM10 26h1v1h-1zM15 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM15 27h2v1h-2zM20 27h5v1h-5zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h3v1h-3zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM24 29h2v1h-2zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h2v1h-2zM20 30h1v1h-1zM22 30h2v1h-2zM26 30h2v1h-2zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h3v1h-3zM15 31h1v1h-1zM20 31h4v1h-4zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h3v1h-3zM14 32h1v1h-1zM16 32h2v1h-2zM19 32h1v1h-1zM22 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></symbol></svg>
+
+  <!-- ═══ FOOTER (shared block, 2026-11-21) ══════════════════════════════
+       Copy this whole <footer> as-is to /create and /s (links that point at
+       sections of the home page use "/#id" there, as on /features/).
+       .footer__bar: © on the left; a theme toggle (any .theme-btn /
+       [data-theme-toggle] — theme.js + the fx.js circular wipe pick it up,
+       and the wipe starts from this button), then the scan-to-install QR
+       button (fx.js "QR full screen"; needs the #qr-play symbol on the
+       page) on ≥900px, or the small Play button on phones.
+       .footer__mark: the big cropped wordmark behind it all (fx.css §38),
+       revealed by script.js like the rest of .footer__inner. -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="nav__logo"><img src="/flx-logo-144.png" alt="" width="34" height="34">FlexLex</a>
+        <p>Learn words. Remember them.</p>
+        <p class="footer__tag"><span>Free on Android</span><span>Works offline</span><span>No account</span></p>
+        <div class="social">
+          <a class="social__link social__link--ig" href="https://www.instagram.com/flexlex.app/" target="_blank" rel="noopener me" aria-label="FlexLex on Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.13 5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+          </a>
+          <a class="social__link social__link--tt" href="https://www.tiktok.com/@flexlex437" target="_blank" rel="noopener me" aria-label="FlexLex on TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 1 1 .77-5.06V9.69a5.67 5.67 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.29 4.29 0 0 1-3.24-1.48z"/></svg>
+          </a>
+          <a class="social__link social__link--yt" href="https://www.youtube.com/@FlexLex.application" target="_blank" rel="noopener me" aria-label="FlexLex on YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81zM9.55 15.57V8.43L15.82 12z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__columns">
+        <div class="footer__col">
+          <h4>Product</h4>
+          <a href="/#modes">Study modes</a>
+          <a href="/#story">Story mode</a>
+          <a href="/features/">All features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/create/">Create a set</a>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <a href="/#faq">FAQ</a>
+          <a href="/#feedback">Send feedback</a>
+          <a href="mailto:support@flexlex.app">support@flexlex.app</a>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <a href="https://ondra001.github.io/legal-docs/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+          <a href="https://ondra001.github.io/legal-docs/terms-of-service" target="_blank" rel="noopener">Terms of service</a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <div class="footer__copy">© 2026 FlexLex</div>
+        <div class="footer__bar-actions">
+          <button class="theme-btn footer__theme" type="button" data-theme-toggle aria-label="Switch theme"><span class="sym sym-light">dark_mode</span><span class="sym sym-dark">light_mode</span><span class="footer__theme-l">Theme</span></button>
+          <span class="footer__scan" aria-hidden="true">Scan to install</span>
+          <button type="button" class="qr-btn" data-qr aria-haspopup="dialog" aria-label="Show a QR code to install FlexLex on your phone" title="Scan to install on your phone"><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><use href="#qr-play"/></svg></button>
+          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play btn--play-sm footer__play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__mark" aria-hidden="true">FlexLex</div>
+    </div>
+  </footer>
+  <!-- ═══ /FOOTER ═══ -->
 
   <!-- Vendored locally (MIT, Kazuhiko Arase) so QR generation stays fully
        client-side — the link contains the user's words and must never be sent
        to a third-party QR service. -->
-  <script src="qrcode.js?v=2026091603"></script>
+  <script src="qrcode.js?v=2026112201"></script>
   <!-- Study overlay (Flashcards + Write). Shared with /s; reads the rows
        straight out of the builder, so you can study before sharing. -->
-  <script src="../study.js?v=2026091603"></script>
+  <script src="/study.js?v=2026112201"></script>
   <!-- Spreadsheet import (.xlsx/.csv/.tsv/.txt/.json). Parses in the browser,
        no library and no upload — same no-server promise as the share links. -->
-  <script src="../import.js?v=2026091603"></script>
+  <script src="/import.js?v=2026112201"></script>
 
   <script>
     // Mirror of duok/lib/features/share/share_link_format.dart (encode side).
@@ -193,65 +625,367 @@
     // Above this link length a QR becomes too dense to scan reliably off a
     // screen (~roughly version 23+). Larger sets fall back to link/file.
     const QR_MAX_CHARS = 1200;
+    // Up to this length the QR carries the FLX badge (level M, see renderQR).
+    const QR_LOGO_CHARS = 600;
 
     const rowsEl = document.getElementById('rows');
     const wordCountEl = document.getElementById('wordCount');
     const generateBtn = document.getElementById('generate');
     const studyBtn = document.getElementById('studyBtn');
     const errorEl = document.getElementById('error');
+    const resultEl = document.getElementById('result');
+    const $id = (id) => document.getElementById(id);
 
+    // Motion. Rows entering, leaving and swapping are transitions, so they
+    // run under reduced motion too; only the size of the gesture shrinks.
+    const SPRING = 'cubic-bezier(.2, .9, .3, 1.15)';
+    const EASE_OUT = 'cubic-bezier(.2, .8, .25, 1)';
+    const EASE_IN_OUT = 'cubic-bezier(.4, 0, .2, 1)';
+    const canAnim = !!document.body.animate;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+
+    // rows[] is the model; each row keeps a reference to its own element,
+    // so adding, deleting or pasting touches only the rows it changes —
+    // focus, the caret and a half-typed IME word all survive.
     let rows = [];
 
     function cap(s) { return s.length > MAX_FIELD ? s.slice(0, MAX_FIELD) : s; }
+    function newRow(word, translation) { return { word: word || '', translation: translation || '', el: null }; }
 
-    function renderRows() {
-      rowsEl.innerHTML = '';
-      rows.forEach((r, i) => {
-        const div = document.createElement('div');
-        div.className = 'word-row';
-        div.innerHTML =
-          `<span class="num">${i + 1}</span>` +
-          `<input type="text" placeholder="word" value="${escAttr(r.word)}" data-i="${i}" data-f="word" autocomplete="off" />` +
-          `<input type="text" placeholder="translation" value="${escAttr(r.translation)}" data-i="${i}" data-f="translation" autocomplete="off" />` +
-          `<button class="icon-btn" data-del="${i}" title="Remove" type="button">×</button>`;
-        rowsEl.appendChild(div);
-      });
-      updateCount();
+    function makeRowEl(r) {
+      const div = document.createElement('div');
+      div.className = 'word-row';
+      div._r = r; r.el = div;
+      div.innerHTML =
+        '<span class="num" aria-hidden="true"></span>' +
+        '<input type="text" placeholder="word" data-f="word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" />' +
+        '<input type="text" placeholder="translation" data-f="translation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" />' +
+        '<button class="icon-btn" data-del title="Remove this word" aria-label="Remove this word" tabindex="-1" type="button"><span class="sym" aria-hidden="true">close</span></button>';
+      const f = div.querySelectorAll('input');
+      f[0].value = r.word; f[1].value = r.translation;
+      return div;
     }
 
-    function escAttr(s) { return (s || '').replace(/"/g, '&quot;'); }
+    // Numbers, indices, labels and placeholders, in place. A number that
+    // changes (a row above was deleted) rolls over instead of jumping.
+    function reindex(roll) {
+      rows.forEach((r, i) => {
+        const el = r.el;
+        const num = el.querySelector('.num');
+        const n = String(i + 1);
+        if (num.textContent !== n) {
+          const had = num.textContent;
+          num.textContent = n;
+          if (roll && had && canAnim) num.animate([{ opacity: .2, transform: 'translateY(-7px) scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: SPRING });
+        }
+        const f = el.querySelectorAll('input');
+        f[0].dataset.i = i; f[1].dataset.i = i;
+        f[0].setAttribute('aria-label', 'Word ' + n);
+        f[1].setAttribute('aria-label', 'Translation ' + n);
+        // Row 1 teaches the format while it is empty.
+        if (!el.classList.contains('is-half')) {
+          f[0].placeholder = i === 0 ? 'e.g. hola' : 'word';
+          f[1].placeholder = i === 0 ? 'e.g. hello' : 'translation';
+        }
+        el.querySelector('[data-del]').dataset.del = i;
+        el.classList.toggle('has-text', !!(r.word || r.translation));
+      });
+    }
+
+    // Puts every row that has no element yet into the list, in order.
+    function syncDom() {
+      let anchor = null;
+      const fresh = [];
+      for (let k = rows.length - 1; k >= 0; k--) {
+        const r = rows[k];
+        if (!r.el) { makeRowEl(r); rowsEl.insertBefore(r.el, anchor); fresh.unshift(r.el); }
+        anchor = r.el;
+      }
+      return fresh;
+    }
+
+    // Bulk load (sample, import, paste list): everything rebuilt, the
+    // first dozen rows stagger in.
+    function renderRows(opts) {
+      opts = opts || {};
+      rowsEl.querySelectorAll('.word-row').forEach((el) => { if (!el._r || rows.indexOf(el._r) < 0) el.remove(); });
+      const fresh = syncDom();
+      reindex(false);
+      updateCount();
+      if (opts.stagger) stagger(fresh, opts.flash);
+      return fresh;
+    }
+
+    function stagger(els, flash) {
+      if (!canAnim) return;
+      let k = 0;
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top > innerHeight + 40 || k >= 14) return;   // off-screen rows simply sit there
+        el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.985)' }, { opacity: 1, transform: 'none' }],
+                   { duration: 300, delay: k * 42, easing: EASE_OUT, fill: 'backwards' });
+        if (flash) { el.style.setProperty('--fd', (k * 42 + 120) + 'ms'); el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); }
+        k++;
+      });
+      if (flash) setTimeout(() => els.forEach((el) => el.classList.remove('is-flash')), 1400 + k * 42);
+    }
+
+    // One row grows in: height opens (no jump below it) while the row
+    // itself rises and settles on a small spring.
+    function enterRow(el) {
+      if (!canAnim) return;
+      const cs = getComputedStyle(el);
+      const h = el.offsetHeight, mb = cs.marginBottom;
+      el.animate([{ height: '0px', marginBottom: '0px' }, { height: h + 'px', marginBottom: mb }], { duration: 240, easing: EASE_OUT });
+      el.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: SPRING });
+      const num = el.querySelector('.num');
+      if (num) num.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.18)', offset: .6 }, { transform: 'scale(1)' }], { duration: 360, delay: 60, easing: EASE_OUT, fill: 'backwards' });
+    }
+
+    function addRow(at, data) {
+      if (at === undefined) at = rows.length;
+      const r = newRow(data && data[0], data && data[1]);
+      rows.splice(at, 0, r);
+      syncDom();
+      reindex(true);
+      updateCount();
+      enterRow(r.el);
+      return r;
+    }
+
+    function field(r, f) { return r && r.el && r.el.querySelector('[data-f="' + f + '"]'); }
+    function focusField(r, f, atEnd) {
+      const inp = field(r, f);
+      if (!inp) return;
+      inp.focus({ preventScroll: true });
+      if (atEnd) { const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (e) { /* not a text field */ } }
+      reveal(inp);
+    }
+    // Keep the focused row clear of the nav island above and the sticky
+    // bar below (both covered by scroll-padding in create.css).
+    function reveal(el) {
+      const r = el.getBoundingClientRect();
+      const vh = window.visualViewport ? visualViewport.height : innerHeight;
+      if (r.top < 96 || r.bottom > vh - 110) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function shake(el) {
+      if (!canAnim || !el) return;
+      el.animate([{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }],
+                 { duration: 300, easing: 'ease-in-out' });
+    }
+
+    // Collapse: the row slides right and fades while its slot closes, the
+    // rows below glide up, then focus lands on the neighbour.
+    function removeRow(r, focusTo) {
+      const i = rows.indexOf(r);
+      if (i < 0) return;
+      if (rows.length === 1) {
+        // The last row stays; it just empties.
+        r.word = ''; r.translation = '';
+        r.el.querySelectorAll('input').forEach((inp) => { inp.value = ''; });
+        r.el.classList.remove('is-half');
+        reindex(false); updateCount(); notify();
+        shake(r.el);
+        const ae = document.activeElement;
+        if (!coarse || (ae && ae.tagName === 'INPUT')) focusField(r, 'word'); else if (ae) ae.blur();
+        return;
+      }
+      rows.splice(i, 1);
+      const el = r.el;
+      // Out of the model now; the element only plays its exit.
+      el._r = null;
+      el.classList.add('is-leaving');
+      el.inert = true;
+      // Focus first, so the keyboard never drops while the row animates.
+      if (focusTo) focusTo();
+      else {
+        const next = rows[i] || rows[i - 1];
+        const ae = document.activeElement;
+        const f = (ae && ae.dataset && ae.dataset.f) || 'word';
+        // A tap on × must not pop the phone keyboard up; typing keeps going.
+        if (next && el.contains(ae)) { if (ae.tagName === 'INPUT' || !coarse) focusField(next, f); else ae.blur(); }
+      }
+      reindex(true);
+      updateCount();
+      if (!canAnim) { el.remove(); notify(); return; }
+      const h = el.offsetHeight, mb = getComputedStyle(el).marginBottom;
+      el.style.overflow = 'hidden';
+      // The row is gone from sight (opacity) before its slot closes, so no
+      // half-clipped text ever shows between the neighbours.
+      el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(36px) scale(.96)' }], { duration: 170, easing: 'cubic-bezier(.3, 0, .7, 1)', fill: 'forwards' });
+      const a = el.animate([{ height: h + 'px', marginBottom: mb }, { height: '0px', marginBottom: '0px' }], { duration: 240, delay: 90, easing: EASE_IN_OUT, fill: 'forwards' });
+      a.onfinish = () => { el.remove(); notify(); };
+    }
+
+    // Lets the live preview (fx.js §56) re-read the rows after a change
+    // made by code rather than by typing.
+    function notify() { rowsEl.dispatchEvent(new Event('input', { bubbles: true })); }
 
     function filledRows() {
       return rows.filter(r => r.word.trim() || r.translation.trim());
     }
 
+    let lastCount = 0;
     function updateCount() {
       const n = filledRows().length;
       wordCountEl.textContent = n + (n === 1 ? ' word' : ' words');
+      if (n > lastCount && lastCount !== n && canAnim) {
+        wordCountEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)', offset: .4 }, { transform: 'scale(1)' }], { duration: 300, easing: EASE_OUT });
+      }
+      lastCount = n;
       generateBtn.disabled = n === 0;
       studyBtn.disabled = n === 0;
+      document.documentElement.classList.toggle('cr-has-words', n > 0);
+      const hint = document.getElementById('genHint');
+      if (hint) {
+        // Says why the actions are disabled; fades out once a word exists.
+        hint.textContent = 'Add at least one word';
+        hint.classList.toggle('is-ready', n > 0);
+        hint.setAttribute('aria-hidden', n > 0 ? 'true' : 'false');
+        [generateBtn, studyBtn].forEach(b => n > 0 ? b.removeAttribute('aria-describedby') : b.setAttribute('aria-describedby', 'genHint'));
+      }
+      // The sample is an empty-set offer only: once any word exists it
+      // steps aside, so it can never touch what the user typed.
+      const sw = document.getElementById('sampleWrap');
+      if (sw) {
+        sw.classList.toggle('is-gone', n > 0);
+        const sb = document.getElementById('sampleBtn');
+        if (sb) { sb.tabIndex = n > 0 ? -1 : 0; sb.setAttribute('aria-hidden', n > 0 ? 'true' : 'false'); }
+      }
+      const sc = $id('swapCols');
+      if (sc) sc.hidden = n === 0;
     }
 
     rowsEl.addEventListener('input', (e) => {
-      const i = e.target.dataset.i, f = e.target.dataset.f;
-      if (i === undefined) return;
-      rows[+i][f] = e.target.value;
+      const f = e.target.dataset && e.target.dataset.f;
+      const row = e.target.closest && e.target.closest('.word-row');
+      if (!f || !row || !row._r) return;
+      row._r[f] = e.target.value;
+      if (e.target.value.trim()) row.classList.remove('is-half');
+      row.classList.toggle('has-text', !!(row._r.word || row._r.translation));
       updateCount();
+      markStale();
     });
 
     rowsEl.addEventListener('click', (e) => {
-      const del = e.target.dataset.del;
-      if (del === undefined) return;
-      rows.splice(+del, 1);
-      if (rows.length === 0) rows.push({ word: '', translation: '' });
-      renderRows();
+      const btn = e.target.closest && e.target.closest('[data-del]');
+      if (!btn) return;
+      const row = btn.closest('.word-row');
+      if (!row || !row._r) return;
+      removeRow(row._r);
+      markStale();
     });
 
+    // Keyboard flow, like a small spreadsheet:
+    //  Enter: word → translation → next row's word (a new row on the last
+    //  one). Shift+Enter goes back. ↑/↓ move between rows in the same
+    //  column. Backspace in an empty row removes it.
+    rowsEl.addEventListener('keydown', (e) => {
+      const inp = e.target;
+      const f = inp.dataset && inp.dataset.f;
+      const row = inp.closest && inp.closest('.word-row');
+      if (!f || !row || !row._r || e.isComposing || e.keyCode === 229) return;
+      const r = row._r, i = rows.indexOf(r);
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.shiftKey) {
+          if (f === 'translation') focusField(r, 'word', true);
+          else if (rows[i - 1]) focusField(rows[i - 1], 'translation', true);
+          return;
+        }
+        if (f === 'word') { focusField(r, 'translation'); return; }
+        if (rows[i + 1]) { focusField(rows[i + 1], 'word'); return; }
+        if (!r.word.trim() && !r.translation.trim()) { shake(row); return; }
+        const nr = addRow();
+        focusField(nr, 'word');
+        return;
+      }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.altKey && !e.metaKey && !e.ctrlKey) {
+        const t = rows[i + (e.key === 'ArrowDown' ? 1 : -1)];
+        if (t) { e.preventDefault(); focusField(t, f, true); }
+        return;
+      }
+      if (e.key === 'Backspace' && !inp.value && inp.selectionStart === 0 && !e.repeat) {
+        if (f === 'translation') { e.preventDefault(); focusField(r, 'word', true); return; }
+        if (!r.translation && rows.length > 1) {
+          e.preventDefault();
+          const prev = rows[i - 1], next = rows[i + 1];
+          removeRow(r, () => prev ? focusField(prev, 'translation', true) : focusField(next, 'word'));
+          markStale();
+        }
+      }
+    });
+
+    // Paste a list into any row and it splits into rows. Several lines, or
+    // one "word - translation" line in an empty field. Lines with no
+    // separator fill the column downwards, like a spreadsheet. A single
+    // plain phrase keeps the native paste.
+    rowsEl.addEventListener('paste', (e) => {
+      const inp = e.target;
+      const f = inp.dataset && inp.dataset.f;
+      const row = inp.closest && inp.closest('.word-row');
+      if (!f || !row || !row._r) return;
+      const cd = e.clipboardData || window.clipboardData;
+      const text = ((cd && cd.getData('text')) || '').replace(/\r/g, '');
+      const lines = text.split('\n').filter(l => l.trim());
+      if (!lines.length) return;
+      if (lines.length === 1) {
+        const l = lines[0];
+        if (inp.value || !(l.includes('\t') || l.includes(' - '))) return;
+      }
+      e.preventDefault();
+      const parsed = parseBulk(lines.join('\n'));
+      if (!parsed.length) return;
+      const r = row._r;
+      let i = rows.indexOf(r);
+      const touched = [];
+      const column = lines.length > 1 && parsed.every(p => !p.translation);
+      if (column) {
+        parsed.forEach((p, k) => {
+          let t = rows[i + k];
+          if (!t) { t = newRow(); rows.push(t); }
+          t[f] = p.word;
+          touched.push(t);
+        });
+      } else {
+        const empty = !r.word.trim() && !r.translation.trim();
+        if (empty) { r.word = parsed[0].word; r.translation = parsed[0].translation; touched.push(r); }
+        const rest = empty ? parsed.slice(1) : parsed;
+        const add = rest.map(p => newRow(p.word, p.translation));
+        rows.splice(i + 1, 0, ...add);
+        touched.push(...add);
+      }
+      touched.forEach((t) => { if (t.el) { const q = t.el.querySelectorAll('input'); q[0].value = t.word; q[1].value = t.translation; } });
+      syncDom();
+      reindex(true);
+      updateCount();
+      stagger(touched.map(t => t.el), true);
+      notify();
+      markStale();
+      const last = touched[touched.length - 1];
+      if (last) focusField(last, column ? f : 'translation', true);
+      note('Split into ' + touched.length + (touched.length === 1 ? ' word' : ' words'), 'ok');
+    });
+
+    function note(text, kind) {
+      const n = $id('importNote');
+      n.innerHTML = '';
+      if (!text) { n.className = 'muted cr-note'; return; }
+      const ic = document.createElement('span');
+      ic.className = 'sym'; ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = kind === 'warn' ? 'info' : 'check_circle';
+      n.append(ic, document.createTextNode(text));
+      n.className = 'cr-note is-on ' + (kind === 'warn' ? 'is-warn' : 'is-ok');
+      if (canAnim) n.animate([{ opacity: 0, transform: 'translateY(-4px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: SPRING });
+    }
+
     document.getElementById('addRow').addEventListener('click', () => {
-      rows.push({ word: '', translation: '' });
-      renderRows();
-      const inputs = rowsEl.querySelectorAll('input');
-      if (inputs.length) inputs[inputs.length - 2].focus();
+      // An empty last row is reused rather than piling up blanks.
+      const last = rows[rows.length - 1];
+      const r = last && !last.word && !last.translation ? last : addRow();
+      if (r === last) shake(r.el);
+      focusField(r, 'word');
     });
 
     document.getElementById('bulkAdd').addEventListener('click', () => {
@@ -260,9 +994,13 @@
       if (!parsed.length) return;
       // Drop the trailing empty row if present, then append.
       rows = filledRows();
-      parsed.forEach(p => rows.push(p));
+      parsed.forEach(p => rows.push(newRow(p.word, p.translation)));
       document.getElementById('bulk').value = '';
-      renderRows();
+      const fresh = renderRows();
+      stagger(fresh, true);
+      notify();
+      markStale();
+      note('Added ' + parsed.length + (parsed.length === 1 ? ' word' : ' words'), 'ok');
     });
 
     function parseBulk(text) {
@@ -286,6 +1024,44 @@
       }
       return out;
     }
+
+    // ── Swap sides: the two languages and every word with its translation.
+    // Each field box flies across to the other's place; at the end the
+    // values swap and the boxes are back home, so the last frame matches.
+    function swapPair(a, b, delay) {
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const dx = rb.left - ra.left, dy = rb.top - ra.top;
+      const on = canAnim && ra.bottom > -40 && ra.top < innerHeight + 40;
+      const done = () => { const t = a.value; a.value = b.value; b.value = t; };
+      if (!on) { done(); return null; }
+      const opt = { duration: 380, delay: delay, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'backwards' };
+      a.animate([{ transform: 'none' }, { transform: 'translate(' + dx / 2 + 'px,' + (dy / 2 - 6) + 'px) scale(.96)', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px)' }], opt);
+      const an = b.animate([{ transform: 'none' }, { transform: 'translate(' + (-dx / 2) + 'px,' + (-dy / 2 + 6) + 'px) scale(.96)', offset: .5 }, { transform: 'translate(' + (-dx) + 'px,' + (-dy) + 'px)' }], opt);
+      return new Promise((res) => { an.onfinish = () => { done(); res(); }; });
+    }
+    let swapping = false;
+    async function swapSides(btn) {
+      if (swapping) return;
+      swapping = true;
+      if (btn && canAnim) {
+        const ic = btn.querySelector('.sym');
+        if (ic) ic.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(180deg)' }], { duration: 420, easing: SPRING });
+      }
+      const jobs = [swapPair($id('srcLang'), $id('tgtLang'), 0)];
+      let k = 0;
+      rows.forEach((r) => {
+        const q = r.el.querySelectorAll('input');
+        jobs.push(swapPair(q[0], q[1], Math.min(k++, 12) * 18));
+        const t = r.word; r.word = r.translation; r.translation = t;
+      });
+      await Promise.all(jobs.filter(Boolean));
+      swapping = false;
+      $id('srcLang').dispatchEvent(new Event('input', { bubbles: true }));
+      notify();
+      markStale();
+    }
+    $id('swapLangs').addEventListener('click', (e) => swapSides(e.currentTarget));
+    $id('swapCols').addEventListener('click', (e) => swapSides(e.currentTarget));
 
     async function encodeSetShareLink(set) {
       const payload = { name: set.name, src: set.src, tgt: set.tgt };
@@ -318,13 +1094,64 @@
 
     let lastSet = null, lastLink = '';
 
-    document.getElementById('generate').addEventListener('click', async () => {
-      errorEl.textContent = '';
+    // ── Rows with only one side: still shared (as before), but shown. ──
+    function markHalves() {
+      let first = null, n = 0;
+      rows.forEach((r) => {
+        const w = r.word.trim(), t = r.translation.trim();
+        const half = (!!w) !== (!!t);
+        r.el.classList.toggle('is-half', half);
+        if (half) {
+          n++;
+          const q = r.el.querySelectorAll('input');
+          q[0].placeholder = w ? 'word' : 'word?';
+          q[1].placeholder = t ? 'translation' : 'translation?';
+          if (!first) first = r.el;
+        }
+      });
+      if (first) shake(first);
+      return n;
+    }
+    function showError(text, kind) {
+      errorEl.innerHTML = '';
+      errorEl.className = 'error';
+      if (!text) return;
+      const ic = document.createElement('span');
+      ic.className = 'sym'; ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = kind === 'warn' ? 'info' : 'cancel';
+      errorEl.append(ic, document.createTextNode(text));
+      errorEl.className = 'error is-on' + (kind === 'warn' ? ' is-warn' : '');
+      if (canAnim) errorEl.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: EASE_OUT });
+    }
+
+    // ── A link that no longer matches the words is marked, never hidden ──
+    let stale = false;
+    function markStale() {
+      if (!resultEl.classList.contains('show') || stale) return;
+      stale = true;
+      resultEl.classList.add('is-stale');
+      $id('genLabel').textContent = 'Update link';
+      const s = $id('resStale');
+      if (canAnim) s.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_OUT });
+    }
+    ['setName', 'srcLang', 'tgtLang'].forEach((id) => $id(id).addEventListener('input', () => { markStale(); if (errorEl.classList.contains('is-on')) showError(''); }));
+    rowsEl.addEventListener('input', () => { if (errorEl.classList.contains('is-on') && !errorEl.classList.contains('is-warn')) showError(''); });
+
+    // A long link is shown on one line: the start, an ellipsis, the end.
+    function shortLink(link) {
+      const s = link.replace(/^https:\/\//, '');
+      return s.length <= 44 ? s : s.slice(0, 26) + '…' + s.slice(-12);
+    }
+
+    // Builds the link from the rows as they are now. quiet: refresh a stale
+    // link in place (Copy / Open while out of date), without the scroll.
+    async function makeLink(quiet) {
+      showError('');
       const words = filledRows()
         .map(r => ({ word: cap(r.word.trim()), translation: cap(r.translation.trim()) }))
         .filter(p => p.word || p.translation)
         .slice(0, MAX_WORDS);
-      if (!words.length) { errorEl.textContent = 'Add at least one word.'; return; }
+      if (!words.length) { showError('Add at least one word.'); return false; }
 
       const set = {
         name: (document.getElementById('setName').value || '').trim() || 'My Set',
@@ -335,45 +1162,114 @@
 
       try {
         const link = await encodeSetShareLink(set);
+        const halves = markHalves();
+        if (halves) showError(halves + (halves === 1 ? ' word has' : ' words have') + ' only one side. It’s still in the link; fill it in any time and update.', 'warn');
+        const fresh = !resultEl.classList.contains('show');
+        const changed = link !== lastLink;
         lastSet = set; lastLink = link;
-        document.getElementById('outLink').textContent = link;
+        const out = document.getElementById('outLink');
+        out.textContent = link;
+        out.title = link;
+        out.dataset.short = shortLink(link);
+        // The set's name leads (it is what the person called it), then the facts.
+        const sub = $id('resSub');
+        sub.textContent = '';
+        const nm = document.createElement('b');
+        nm.className = 'cr-res__name';
+        nm.textContent = set.name;
+        sub.append(nm, document.createTextNode(' · ' + words.length + (words.length === 1 ? ' word' : ' words')));
+        if (set.src || set.tgt) {
+          const pair = document.createElement('span');
+          pair.className = 'cr-res__pair';
+          pair.textContent = (set.src || '…') + ' → ' + (set.tgt || '…');
+          sub.append(document.createTextNode(' · '), pair);
+        }
         const note = document.getElementById('lenNote');
-        note.textContent = `${words.length} words · link is ${link.length} characters long.`;
+        note.textContent = 'The link is ' + link.length.toLocaleString('en') + ' characters long.';
         note.className = 'muted len-note' + (link.length > 4000 ? ' warn' : '');
         if (link.length > 4000) {
-          note.textContent += ' Very long links can be awkward in some chat apps — consider splitting into smaller sets or using “Download file”.';
+          note.textContent += ' Very long links can be awkward in some chat apps — consider splitting into smaller sets or using “Download as file”.';
         }
-        renderQR(link);
-        document.getElementById('result').classList.add('show');
-        document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        renderQR(link, !fresh && changed);
+        stale = false;
+        resultEl.classList.remove('is-stale');
+        $id('genLabel').textContent = 'Show my link';
+        resultEl.classList.add('show');
+        // Measure before the entrance transform, so the card lands just
+        // under the nav island.
+        const top = resultEl.getBoundingClientRect().top + scrollY - 96;
+        celebrate(fresh);
+        if (!quiet) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        return true;
       } catch (e) {
-        errorEl.textContent = 'Could not build the link in this browser.';
+        showError('Could not build the link in this browser.');
+        return false;
       }
-    });
+    }
+    generateBtn.addEventListener('click', () => { makeLink(false); });
+    $id('resUpdate').addEventListener('click', () => { makeLink(true); });
+    // Copy and Open never hand out a link that is missing the latest edits.
+    async function freshLink() {
+      if (stale && !(await makeLink(true))) return '';
+      return lastLink;
+    }
+
+    // The payoff. First time: the card rises on a spring, the check pops,
+    // one ring breathes out of it, the QR settles. Again: a smaller nod.
+    function celebrate(first) {
+      if (!canAnim) return;
+      const medal = resultEl.querySelector('.cr-res__medal');
+      const ring = resultEl.querySelector('.cr-res__ring');
+      if (first) {
+        resultEl.animate([{ opacity: 0, transform: 'translateY(18px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING });
+        resultEl.querySelectorAll('.cr-link, .cr-res__acts, .cr-qr, .cr-res__foot').forEach((el, k) =>
+          el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 160 + k * 60, easing: EASE_OUT, fill: 'backwards' }));
+      }
+      medal.animate([{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'scale(1.16) rotate(4deg)', offset: .6 }, { transform: 'none' }], { duration: 520, delay: first ? 140 : 0, easing: EASE_OUT, fill: 'backwards' });
+      ring.animate([{ opacity: .7, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(2.3)' }], { duration: 900, delay: first ? 380 : 160, easing: 'cubic-bezier(.2, .6, .3, 1)', fill: 'backwards' });
+      // The FLX badge lands in the middle of the code once it has settled.
+      const badge = resultEl.querySelector('.cr-qr__logo');
+      if (badge && first) badge.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.18)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 420, easing: EASE_OUT, fill: 'backwards' });
+      // Step 3 of the rail gets a nod at the same moment.
+      const n3 = document.querySelectorAll('.cr-steps__n')[2];
+      if (n3) n3.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)', offset: .45 }, { transform: 'scale(1)' }], { duration: 520, delay: 200, easing: EASE_OUT });
+    }
 
     // Capped QR: only render when the link is short enough to scan reliably.
-    function renderQR(link) {
+    function renderQR(link, crossfade) {
       const box = document.getElementById('qrBox');
       const tooBig =
-        '<p class="muted">This set is too large for a scannable QR code (link is ' +
-        link.length + ' characters). Share the link or use “Download file” above.</p>';
+        '<div class="cr-qr__big"><span class="sym" aria-hidden="true">qr_code_2</span><p>This set is too large for a scannable QR code (link is ' +
+        link.length + ' characters). Share the link or use “Download as file”.</p></div>';
+      let html;
       if (link.length > QR_MAX_CHARS || typeof qrcode !== 'function') {
-        box.innerHTML = link.length > QR_MAX_CHARS ? tooBig : '';
-        return;
+        html = link.length > QR_MAX_CHARS ? tooBig : '';
+      } else {
+        try {
+          // Up to QR_LOGO_CHARS the code is built at level M (15% recovery)
+          // and the FLX badge sits in the middle, covering ~3% of it. Longer
+          // links keep level L (fewer, larger modules) and no badge.
+          const logo = link.length <= QR_LOGO_CHARS;
+          const qr = qrcode(0, logo ? 'M' : 'L');
+          qr.addData(link);
+          qr.make();
+          html =
+            '<div class="cr-qr__tile' + (logo ? ' has-logo' : '') + '"><img alt="QR code for this set" src="' + qr.createDataURL(8, 2) + '" />' +
+            (logo ? '<span class="cr-qr__logo" aria-hidden="true"><img src="/flx-logo-144.png" alt="" width="34" height="34" /></span>' : '') + '</div>' +
+            '<div class="cr-qr__cap"><b><span class="sym" aria-hidden="true">photo_camera</span>Scan to open on a phone</b>' +
+            '<span>Point another phone’s camera at the code to open this set in FlexLex.</span></div>';
+        } catch (e) {
+          html = tooBig;
+        }
       }
-      try {
-        const qr = qrcode(0, 'L');
-        qr.addData(link);
-        qr.make();
-        box.innerHTML =
-          '<img alt="QR code for this set" src="' + qr.createDataURL(8, 4) + '" ' +
-          'style="width:240px;height:240px;image-rendering:pixelated;background:#fff;' +
-          'padding:10px;border-radius:12px" />' +
-          '<p class="muted" style="margin-top:8px">Scan with another phone’s camera ' +
-          'to open this set in FlexLex.</p>';
-      } catch (e) {
-        box.innerHTML = tooBig;
-      }
+      const old = box.firstElementChild;
+      if (crossfade && canAnim && old) {
+        const a = box.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 150, easing: 'ease-in' });
+        a.onfinish = () => {
+          box.innerHTML = html;
+          box.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE_OUT });
+        };
+      } else box.innerHTML = html;
     }
 
     // Open the set in the installed app, or fall back to the Play Store so a
@@ -398,19 +1294,63 @@
         if (!left && !document.hidden) window.location.href = PLAY_URL;
       }, 1500);
     }
+    // Off Android the same button goes to Play, so it says so.
+    $id('openLabel').textContent = isAndroid() ? 'Open in app' : 'Get the app';
 
     document.getElementById('openBtn').addEventListener('click', () => {
-      if (lastLink) openInApp(lastLink);
+      freshLink().then((l) => { if (l) openInApp(l); });
     });
 
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(lastLink);
-        const b = document.getElementById('copyBtn');
-        const t = b.textContent; b.textContent = 'Copied ✓';
-        setTimeout(() => { b.textContent = t; }, 1500);
-      } catch (e) { /* clipboard blocked — user can select manually */ }
-    });
+    // ── Copy: the label rolls up, "Copied" rolls in, the pill glints. ──
+    let copyTimer = 0;
+    async function copyLink() {
+      let ok = false, link = lastLink;
+      if (stale) {
+        // The fresh link needs an async gzip, and a clipboard write after
+        // an await loses the tap (Safari, Chrome). A ClipboardItem that
+        // holds the promise is written inside the tap and filled later.
+        const p = freshLink();
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({
+              'text/plain': p.then((l) => { if (!l) throw new Error('no link'); return new Blob([l], { type: 'text/plain' }); }),
+            })]);
+            ok = true;
+          } catch (e) { /* fall back below */ }
+        }
+        link = await p;
+      }
+      if (!link) return;
+      const b = $id('copyBtn');
+      if (!ok) { try { await navigator.clipboard.writeText(link); ok = true; } catch (e) { /* blocked: select instead */ } }
+      if (!ok) {
+        const out = $id('outLink');
+        const range = document.createRange();
+        range.selectNodeContents(out);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        out.classList.add('is-selected');
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (!ok) { showError(coarse ? 'Long-press the link to copy it.' : 'Press Ctrl+C to copy the selected link.', 'warn'); return; }
+      }
+      clearTimeout(copyTimer);
+      b.style.minWidth = b.offsetWidth + 'px';
+      b.classList.add('is-copied');
+      $id('copyIc').classList.add('is-copied');
+      $id('copyIc').querySelector('.sym').textContent = 'check';
+      $id('copyStatus').textContent = 'Link copied';
+      const pill = resultEl.querySelector('.cr-link');
+      pill.classList.remove('is-glint'); void pill.offsetWidth; pill.classList.add('is-glint');
+      if (coarse && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) { /* no haptics */ } }
+      copyTimer = setTimeout(() => {
+        b.classList.remove('is-copied');
+        $id('copyIc').classList.remove('is-copied');
+        $id('copyIc').querySelector('.sym').textContent = 'content_copy';
+        $id('copyStatus').textContent = '';
+        setTimeout(() => { b.style.minWidth = ''; }, 300);
+      }, 1700);
+    }
+    $id('copyBtn').addEventListener('click', copyLink);
+    $id('copyIc').addEventListener('click', copyLink);
 
     document.getElementById('downloadBtn').addEventListener('click', () => {
       if (!lastSet) return;
@@ -427,28 +1367,30 @@
     // ── file import ────────────────────────────────────────────────────────
     const dropEl = document.getElementById('drop');
     const fileIn = document.getElementById('fileIn');
-    const importNote = document.getElementById('importNote');
 
     async function importFile(file) {
-      importNote.textContent = '';
-      importNote.className = 'muted';
-      errorEl.textContent = '';
+      note('');
+      showError('');
+      dropEl.classList.add('is-busy');
       try {
         const res = await FlexLexImport.parseFile(file);
         if (!res.pairs.length) {
-          errorEl.textContent = 'No words found in that file.';
+          showError('No words found in that file.');
           return;
         }
 
         // Append rather than replace: importing twice merges, and nothing the
         // user already typed is silently thrown away.
-        rows = filledRows().concat(res.pairs);
-        renderRows();
+        rows = filledRows().concat(res.pairs.map(p => newRow(p.word, p.translation)));
+        const fresh = renderRows();
+        stagger(fresh, true);
+        notify();
 
         // A file that names the set should fill an empty name field, but must
         // never overwrite one the user chose.
         const nameEl = document.getElementById('setName');
-        if (res.setName && !nameEl.value.trim()) nameEl.value = res.setName;
+        if (res.setName && !nameEl.value.trim()) { nameEl.value = res.setName; nameEl.dispatchEvent(new Event('input', { bubbles: true })); }
+        markStale();
 
         const bits = [
           'Imported ' + res.pairs.length +
@@ -460,10 +1402,13 @@
           bits.push(res.truncated + ' more were left out (' +
             FlexLexImport.MAX_WORDS + ' is the limit here)');
         }
-        importNote.textContent = bits.join(' · ');
-        importNote.className = res.truncated ? 'len-note warn' : 'ok';
+        note(bits.join(' · '), res.truncated ? 'warn' : 'ok');
+        dropEl.classList.add('is-done');
+        setTimeout(() => dropEl.classList.remove('is-done'), 1200);
       } catch (e) {
-        errorEl.textContent = (e && e.message) || 'Could not read that file.';
+        showError((e && e.message) || 'Could not read that file.');
+      } finally {
+        dropEl.classList.remove('is-busy');
       }
     }
 
@@ -473,17 +1418,15 @@
       fileIn.value = ''; // let the same file be picked twice
     });
 
-    ['dragenter', 'dragover'].forEach((ev) =>
-      dropEl.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropEl.classList.add('is-over');
-      }));
-    ['dragleave', 'drop'].forEach((ev) =>
-      dropEl.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropEl.classList.remove('is-over');
-      }));
+    // dragleave fires when the pointer crosses into a child, so count.
+    let dragDepth = 0;
+    dropEl.addEventListener('dragenter', (e) => { e.preventDefault(); dragDepth++; dropEl.classList.add('is-over'); });
+    dropEl.addEventListener('dragover', (e) => { e.preventDefault(); dropEl.classList.add('is-over'); });
+    dropEl.addEventListener('dragleave', (e) => { e.preventDefault(); if (--dragDepth <= 0) { dragDepth = 0; dropEl.classList.remove('is-over'); } });
     dropEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      dropEl.classList.remove('is-over');
       const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (f) importFile(f);
     });
@@ -500,7 +1443,7 @@
         .map(r => ({ word: cap(r.word.trim()), translation: cap(r.translation.trim()) }))
         .filter(p => p.word || p.translation)
         .slice(0, MAX_WORDS);
-      if (!words.length) return;
+      if (!words.length || !window.FlexLexStudy) return;
       window.FlexLexStudy.open({
         name: (document.getElementById('setName').value || '').trim() || 'My Set',
         src: (document.getElementById('srcLang').value || '').trim(),
@@ -508,10 +1451,73 @@
         pairs: words,
       });
     });
+    $id('resStudy').addEventListener('click', () => studyBtn.click());
+
+    // ── Phones: the sticky bar steps out of the keyboard's way ──────────
+    // While a field in the form has focus on a touch device, the bar slides
+    // down out of view; it comes back 120ms after focus leaves (so a tap
+    // on one of its own buttons still lands).
+    if (coarse) {
+      // Typing = a form field has focus AND the keyboard is up (the visual
+      // viewport is well short of the tallest height seen). Android's back
+      // key closes the keyboard but keeps focus; the bar comes back then.
+      let maxH = innerHeight, offT = 0;
+      const vv = window.visualViewport;
+      const sync = () => {
+        const h = vv ? vv.height : innerHeight;
+        maxH = Math.max(maxH, innerHeight, h);
+        const a = document.activeElement;
+        const inForm = !!(a && a.matches && a.matches('.cr-main input, .cr-main textarea'));
+        const kb = maxH - h > 120;
+        document.documentElement.classList.toggle('is-typing', inForm && kb);
+      };
+      const later = () => { clearTimeout(offT); offT = setTimeout(sync, 120); };
+      document.addEventListener('focusin', later);
+      document.addEventListener('focusout', later);
+      if (vv) vv.addEventListener('resize', later);
+      window.addEventListener('resize', later);
+      window.addEventListener('orientationchange', () => { maxH = 0; later(); });
+    }
+
+    // ── Try a sample set ───────────────────────────────────────────────
+    // Same path as the paste list and the file import: rows[] + renderRows(),
+    // so the preview, the share link and "Study these words" treat these
+    // exactly like typed words. Only offered while the set has no words, and
+    // the name/language fields are filled only where they are still empty.
+    const SAMPLE = {
+      name: 'German — B1', src: 'German', tgt: 'English',
+      words: [['die Wolke', 'the cloud'], ['der Regen', 'the rain'], ['der Hund', 'the dog'], ['das Wetter', 'the weather']],
+    };
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      if (filledRows().length) return;
+      [['setName', SAMPLE.name], ['srcLang', SAMPLE.src], ['tgtLang', SAMPLE.tgt]].forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
+      });
+      rows = SAMPLE.words.map(([word, translation]) => newRow(word, translation));
+      rows.push(newRow());
+      const fresh = renderRows();
+      // An entrance, so it runs under reduced motion too (WAAPI stagger).
+      stagger(fresh, true);
+      const last = rows[rows.length - 1];
+      // On a phone a focus would raise the keyboard over the entrance.
+      if (last && !coarse) field(last, 'word').focus({ preventScroll: true });
+      // Bring the words card up so the entrance is seen.
+      const card = rowsEl.closest('.card');
+      const r = card.getBoundingClientRect();
+      if (r.top > window.innerHeight * .5 || r.top < 0) {
+        window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 104), behavior: 'smooth' });
+      }
+    });
 
     // Seed three empty rows.
-    rows = [{ word: '', translation: '' }, { word: '', translation: '' }, { word: '', translation: '' }];
+    rows = [newRow(), newRow(), newRow()];
     renderRows();
   </script>
+  <!-- Live preview card, sample ghost loop and step rail: fx.js
+       ("/create: live preview"). They read the form, never write to it. -->
+  <!-- Shared nav behaviour (mobile menu, island/rail, store dock). -->
+  <script src="/script.js?v=2026112201"></script>
+  <script src="/fx.js?v=2026112201"></script>
 </body>
 </html>

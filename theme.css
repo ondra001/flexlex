@@ -1,12 +1,12 @@
 /* ══════════════════════════════════════════════════════════════════════
    FlexLex — shared theme tokens
    ----------------------------------------------------------------------
-   These are lifted from the Android app so the site and the product read
-   as one thing. Do not "improve" a value here without changing it in the
-   app too — the point is that they match.
+   Mostly lifted from the Android app so the site and the product read as
+   one thing. Exception: the surfaces (scaffold/card/borders/tracks) use the
+   site's own "Cool slate" palette — everything else should match the app.
 
-     scaffold   #FBF7EC / #16150F   duok app_theme.dart:290
-     card       #FFFFFF / #222017   duok app_theme.dart:293
+     scaffold   #F4F6FA / #0F1218   site-only "Cool slate" (app: #FBF7EC / #16150F)
+     card       #FFFFFF / #191D26   site-only "Cool slate" (app: #222017)
      onSurface  #211F26 / #E7E4EE   duok app_theme.dart:304
      muted      #7B7390 / #98919F   duok app_theme.dart:306
      accent     #43A047             duok accent_palette.dart:15  ("Green", index 0 = default)
@@ -18,28 +18,31 @@
 
 /* ── LIGHT (default) ── */
 :root {
-  --scaffold: #FBF7EC;
+  --scaffold: #F4F6FA;
   --card: #FFFFFF;
-  --card-2: #F7F3E7;
+  --card-2: #EEF1F7;
   --ink: #211F26;
-  --muted: #7B7390;
+  --muted: #5A6079;         /* 2026-11-21: was #6E7490 — 4.5:1+ on card and scaffold */
   --label: #2C2C34;
 
   --accent: #43A047;
+  /* Accent as TEXT (eyebrows, kicker, inline links). The fill green is too
+     light for small type on white; this is the same hue at ~5:1. */
+  --accent-ink: #2E7D32;
   --accent-lite: #55BF5A;   /* fx_widgets _glossy(): lighten(accent, .10) */
   --accent-depth: #2F7D33;  /* fx_widgets _darken() — the chunky shadow    */
   --accent-soft: #E8F5E9;
   --on-accent: #FFFFFF;
 
   /* cardBorderColor(): alphaBlend(primary @16%, #E6E0EF) under the green accent */
-  --card-border: #CCD6D4;
+  --card-border: #D3DAE8;
   /* cardShadow(): darken(primary,.04) @11%, blur 16, y+6, spread -4 */
   --card-shadow: 0 6px 16px -4px rgba(62, 150, 66, .11);
 
-  --btn-face: linear-gradient(180deg, #FFFFFF, #F3EFE4);
-  --btn-depth: #DED8C8;
-  --track: #EFEADC;
-  --hairline: #EDE6D6;
+  --btn-face: linear-gradient(180deg, #FFFFFF, #EEF1F7);
+  --btn-depth: #D3D9E6;
+  --track: #E7EBF3;
+  --hairline: #E1E6EF;
 
   /* Fixed gamification colours — never tied to the accent (app_tokens.dart:34) */
   --streak: #FF8A00;
@@ -52,8 +55,8 @@
   /* Story band */
   --story-band: #FFF7E8;
   --story-band-line: #F3E3C4;
-  --story-ink: #B67C00;
-  --story-chip: #F6F1E3;
+  --story-ink: #805400;     /* 2026-11-21: was #B67C00 — 4.5:1+ for the amber eyebrow on its amber chip */
+  --story-chip: #EEF1F7;
   --story-hl: #FFF1D6;
 
   --r-sm: 12px;
@@ -72,37 +75,39 @@
 }
 
 /* ── DARK ──
-   Warm near-black, not a cool/lilac one — a blue-grey card over this
-   scaffold reads as blue. Same reasoning as app_theme.dart:287-293. */
+   "Cool slate" (2026-11-20): a blue-grey near-black, chosen over the app's
+   warm #16150F, which read olive/greenish under the green accent on the
+   site. The site's surfaces deliberately differ from the app here. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --scaffold: #16150F;
-    --card: #222017;
-    --card-2: #2B291E;
-    --ink: #E7E4EE;
-    --muted: #98919F;
+    --scaffold: #0F1218;
+    --card: #191D26;
+    --card-2: #222733;
+    --ink: #E6E9F2;
+    --muted: #949AAF;
     --label: #FFFFFF;
 
     --accent: #43A047;
     --accent-lite: #55BF5A;
+    --accent-ink: var(--accent-lite);
     --accent-depth: #2C6B2F;
-    --accent-soft: #1D2B1E;
+    --accent-soft: #172720;
     --on-accent: #FFFFFF;
 
     --card-border: rgba(255, 255, 255, .10);
     --card-shadow: 0 8px 18px -8px rgba(0, 0, 0, .38);
 
-    --btn-face: linear-gradient(180deg, #2E2B21, #26241C);
-    --btn-depth: #14130E;
-    --track: #2E2B21;
-    --hairline: #35322A;
+    --btn-face: linear-gradient(180deg, #252A36, #1F242E);
+    --btn-depth: #080A0E;
+    --track: #252A36;
+    --hairline: #2E3442;
 
     --danger: #FF5A52;
 
-    --story-band: #1D1B12;
-    --story-band-line: #3A3323;
+    --story-band: #171A20;
+    --story-band-line: #363A40;
     --story-ink: #F0A818;
-    --story-chip: #2E2B21;
+    --story-chip: #252A36;
     --story-hl: #3A2F14;
 
     color-scheme: dark;
@@ -111,28 +116,29 @@
 
 /* The in-page toggle must beat the media query in BOTH directions. */
 :root[data-theme="dark"] {
-  --scaffold: #16150F;
-  --card: #222017;
-  --card-2: #2B291E;
-  --ink: #E7E4EE;
-  --muted: #98919F;
+  --scaffold: #0F1218;
+  --card: #191D26;
+  --card-2: #222733;
+  --ink: #E6E9F2;
+  --muted: #949AAF;
   --label: #FFFFFF;
   --accent: #43A047;
   --accent-lite: #55BF5A;
+  --accent-ink: var(--accent-lite);
   --accent-depth: #2C6B2F;
-  --accent-soft: #1D2B1E;
+  --accent-soft: #172720;
   --on-accent: #FFFFFF;
   --card-border: rgba(255, 255, 255, .10);
   --card-shadow: 0 8px 18px -8px rgba(0, 0, 0, .38);
-  --btn-face: linear-gradient(180deg, #2E2B21, #26241C);
-  --btn-depth: #14130E;
-  --track: #2E2B21;
-  --hairline: #35322A;
+  --btn-face: linear-gradient(180deg, #252A36, #1F242E);
+  --btn-depth: #080A0E;
+  --track: #252A36;
+  --hairline: #2E3442;
   --danger: #FF5A52;
-  --story-band: #1D1B12;
-  --story-band-line: #3A3323;
+  --story-band: #171A20;
+  --story-band-line: #363A40;
   --story-ink: #F0A818;
-  --story-chip: #2E2B21;
+  --story-chip: #252A36;
   --story-hl: #3A2F14;
   color-scheme: dark;
 }
@@ -141,7 +147,7 @@
    CategoryColors (app_tokens.dart:51). Each mode keeps a fixed hue so the
    eight stay recognisable at a glance whatever the accent is.
    Dark values are the app's own recipe, precomputed:
-     bg    = alphaBlend(color @22%, scaffold #16150F)
+     bg    = alphaBlend(color @22%, scaffold #0F1218)
      depth = alphaBlend(color @45%, black)                (set_detail_screen.dart:1390) */
 :root {
   --cat-green: #58CC02;  --cat-green-soft: #E7F7D8;  --cat-green-depth: #CDE6B0;
@@ -157,27 +163,27 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --cat-green-soft: #253D0C;  --cat-green-depth: #285C01;
-    --cat-blue-soft: #153841;   --cat-blue-depth: #08526D;
-    --cat-purple-soft: #362741; --cat-purple-depth: #4C2F6C;
-    --cat-teal-soft: #163930;   --cat-teal-depth: #09534B;
-    --cat-orange-soft: #49310C; --cat-orange-depth: #734400;
-    --cat-pink-soft: #492124;   --cat-pink-depth: #732232;
-    --cat-indigo-soft: #1E2D42; --cat-indigo-depth: #1B3B6F;
-    --cat-lime-soft: #213F24;   --cat-lime-depth: #216031;
-    --cat-amber-soft: #463511;  --cat-amber-depth: #6C4C0B;
+    --cat-green-soft: #1F3B13;  --cat-green-depth: #285C01;
+    --cat-blue-soft: #103648;   --cat-blue-depth: #08526D;
+    --cat-purple-soft: #312548; --cat-purple-depth: #4C2F6C;
+    --cat-teal-soft: #103737;   --cat-teal-depth: #09534B;
+    --cat-orange-soft: #442F13; --cat-orange-depth: #734400;
+    --cat-pink-soft: #441F2B;   --cat-pink-depth: #732232;
+    --cat-indigo-soft: #192B49; --cat-indigo-depth: #1B3B6F;
+    --cat-lime-soft: #1C3D2B;   --cat-lime-depth: #216031;
+    --cat-amber-soft: #403318;  --cat-amber-depth: #6C4C0B;
   }
 }
 :root[data-theme="dark"] {
-  --cat-green-soft: #253D0C;  --cat-green-depth: #285C01;
-  --cat-blue-soft: #153841;   --cat-blue-depth: #08526D;
-  --cat-purple-soft: #362741; --cat-purple-depth: #4C2F6C;
-  --cat-teal-soft: #163930;   --cat-teal-depth: #09534B;
-  --cat-orange-soft: #49310C; --cat-orange-depth: #734400;
-  --cat-pink-soft: #492124;   --cat-pink-depth: #732232;
-  --cat-indigo-soft: #1E2D42; --cat-indigo-depth: #1B3B6F;
-  --cat-lime-soft: #213F24;   --cat-lime-depth: #216031;
-  --cat-amber-soft: #463511;  --cat-amber-depth: #6C4C0B;
+  --cat-green-soft: #1F3B13;  --cat-green-depth: #285C01;
+  --cat-blue-soft: #103648;   --cat-blue-depth: #08526D;
+  --cat-purple-soft: #312548; --cat-purple-depth: #4C2F6C;
+  --cat-teal-soft: #103737;   --cat-teal-depth: #09534B;
+  --cat-orange-soft: #442F13; --cat-orange-depth: #734400;
+  --cat-pink-soft: #441F2B;   --cat-pink-depth: #732232;
+  --cat-indigo-soft: #192B49; --cat-indigo-depth: #1B3B6F;
+  --cat-lime-soft: #1C3D2B;   --cat-lime-depth: #216031;
+  --cat-amber-soft: #403318;  --cat-amber-depth: #6C4C0B;
 }
 
 /* ══ BASE ══ */
@@ -215,6 +221,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   user-select: none;
   flex: none;
 }
+/* No FOUT: the icon font is a ~30KB subset (icon_names= in each page's
+   link, display=block). Every glyph is a fixed 1em box, so a ligature name
+   can never spill out as text, and icons fade in once theme.js has seen
+   the font load (2.5s safety net). */
+.sym, .material-symbols-rounded {
+  display: inline-block;
+  width: 1em; height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1;
+  /* Letter-spacing or uppercase inherited from an eyebrow breaks the
+     ligature (the modal's eyebrow did exactly that). */
+  letter-spacing: normal;
+  text-transform: none;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+}
+.sym { transition: opacity 200ms ease; }
+html:not(.fx-icons) .sym { opacity: 0; }
 
 /* ══ PRIMITIVES ══ */
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
@@ -327,7 +353,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root:not([data-theme="light"]) .theme-btn .sym-dark { display: block; }
 }
 
+/* Motion policy (2026-11-20): with "reduce motion" on (e.g. Windows'
+   Animation effects off) the page still fades, reveals and responds to
+   taps — only ambient loops, parallax, tilt and the pointer magnet stop.
+   Those are switched off where they are defined. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

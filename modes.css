@@ -58,6 +58,13 @@ body.mx-open { overflow: hidden; }
   transition: opacity 260ms ease, transform 320ms cubic-bezier(.2, .9, .25, 1.05);
 }
 .mx.is-open .mx__panel { opacity: 1; transform: none; }
+/* Closing: an accelerating fall away that always plays to the end —
+   modes.js waits for this transform to finish before hiding the overlay. */
+.mx:not(.is-open) .mx__panel {
+  transform: translateY(14px) scale(.97);
+  transition: opacity 220ms cubic-bezier(.4, 0, 1, 1) 60ms, transform 300ms cubic-bezier(.4, 0, 1, 1);
+}
+.mx:not(.is-open) .mx__scrim { transition: opacity 280ms ease; }
 
 /* A wash of the active mode's colour so the whole sheet takes its tone. */
 .mx__panel::before {
@@ -88,7 +95,7 @@ body.mx-open { overflow: hidden; }
   color: var(--muted);
   transition: transform var(--t-fast), color var(--t-fast), background var(--t-fast);
 }
-.mx__close:hover { color: var(--ink); background: var(--scaffold); transform: rotate(90deg); }
+@media (hover: hover) { .mx__close:hover { color: var(--ink); background: var(--scaffold); transform: rotate(90deg); } }
 .mx__close .sym { font-size: 22px; }
 
 .mx__grid {
@@ -109,9 +116,9 @@ body.mx-open { overflow: hidden; }
     0 18px 40px -18px rgba(20, 18, 26, .5);
   animation: mx-float 7s ease-in-out infinite;
 }
-:root[data-theme="dark"] .mx__phone { background: linear-gradient(160deg, #38342A, #0B0A07); }
+:root[data-theme="dark"] .mx__phone { background: linear-gradient(160deg, #2E3442, #07090D); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .mx__phone { background: linear-gradient(160deg, #38342A, #0B0A07); }
+  :root:not([data-theme="light"]) .mx__phone { background: linear-gradient(160deg, #2E3442, #07090D); }
 }
 @keyframes mx-float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -182,7 +189,7 @@ body.mx-open { overflow: hidden; }
   color: var(--muted);
   transition: transform var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
-.mx__arrow:hover { color: var(--m); border-color: var(--m); transform: scale(1.06); }
+@media (hover: hover) { .mx__arrow:hover { color: var(--m); border-color: var(--m); transform: scale(1.06); } }
 .mx__arrow .sym { font-size: 22px; }
 .mx__count {
   font-family: 'Nunito', system-ui, sans-serif;
@@ -214,7 +221,7 @@ body.mx-open { overflow: hidden; }
               color var(--t-fast), box-shadow var(--t-fast);
 }
 .mx__dot .sym { font-size: 21px; }
-.mx__dot:hover { transform: translateY(-3px); color: var(--m); }
+@media (hover: hover) { .mx__dot:hover { transform: translateY(-3px); color: var(--m); } }
 .mx__dot.on {
   background: var(--m);
   border-color: var(--m);
@@ -239,6 +246,8 @@ body.mx-open { overflow: hidden; }
    GradientProgressBar, rebuilt in CSS.
    ══════════════════════════════════════════════════════════════════════ */
 .dm {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -388,12 +397,18 @@ body.mx-open { overflow: hidden; }
   background: color-mix(in srgb, #E5484D 10%, var(--card));
 }
 .dm__typed { white-space: pre; }
-.dm__field:has(.dm__typed:empty)::before {
+.dm__field:has(.dm__typed:empty)::after {
   /* Each mode carries its own hint text, exactly as the app does:
-     "Type the answer" / "Type fast!" / "Spell the word". */
+     "Type the answer" / "Type fast!" / "Spell the word". Laid under
+     the caret, so the caret blinks at the start like a real input. */
   content: attr(data-ph);
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--muted);
   opacity: .7;
+  pointer-events: none;
 }
 .dm__caret {
   width: 2px;
@@ -464,8 +479,6 @@ body.mx-open { overflow: hidden; }
   cursor: pointer;
 }
 .fc__card.is-flipped { transform: rotateY(180deg); }
-.fc__card.fly-right { transition: transform 260ms ease-in, opacity 260ms ease-in; transform: translateX(120%) rotate(14deg); opacity: 0; }
-.fc__card.fly-left  { transition: transform 260ms ease-in, opacity 260ms ease-in; transform: translateX(-120%) rotate(-14deg); opacity: 0; }
 .fc__face {
   position: absolute;
   inset: 0;
@@ -534,7 +547,6 @@ body.mx-open { overflow: hidden; }
   border-color: #E5484D;
   background: color-mix(in srgb, #E5484D 10%, var(--card));
   color: #C23339;
-  animation: dm-shake 480ms cubic-bezier(.36, .07, .19, .97) both;
 }
 .opt.is-bad .opt__ico { color: #E5484D; }
 :root[data-theme="dark"] .opt.is-ok { color: #7BD98A; }
@@ -587,8 +599,8 @@ body.mx-open { overflow: hidden; }
   color: var(--ink);
   transition: transform 90ms, background 180ms, border-color 180ms, color 180ms;
 }
-.tf--t.is-on { border-color: #43A047; background: color-mix(in srgb, #43A047 12%, var(--card)); color: #2F7D34; }
-.tf--f.is-on { border-color: #E5484D; background: color-mix(in srgb, #E5484D 12%, var(--card)); color: #C23339; }
+.tf.is-right { border-color: #43A047; background: color-mix(in srgb, #43A047 14%, var(--card)); color: #7BD98A; }
+.tf.is-wrong { border-color: #E5484D; background: color-mix(in srgb, #E5484D 14%, var(--card)); color: #FF8A8A; }
 .tf.is-on { animation: dm-spring 560ms cubic-bezier(.2, 1.3, .4, 1) both; }
 .tq__verdict {
   text-align: center;
@@ -619,13 +631,13 @@ body.mx-open { overflow: hidden; }
 .cn__item.is-tied { border-color: var(--m); }
 .cn__wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .cn__wire {
+  fill: none;
   stroke: var(--m);
   stroke-width: 2.4;
   stroke-linecap: round;
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
-  animation: cn-draw 380ms ease-out forwards;
+  animation: cn-draw 420ms cubic-bezier(.3, .7, .3, 1) forwards;
 }
+.cn__end { fill: var(--m); animation: dm-pop 300ms cubic-bezier(.2, 1.5, .4, 1) both; transform-box: fill-box; transform-origin: center; }
 @keyframes cn-draw { to { stroke-dashoffset: 0; } }
 
 /* ══ 5 · MATCH ══ */
@@ -656,11 +668,12 @@ body.mx-open { overflow: hidden; }
   animation: mx-in 320ms both;
   animation-delay: var(--d);
 }
-.mg__t span { display: block; overflow-wrap: anywhere; }
+.mg__t span { display: block; overflow-wrap: break-word; hyphens: manual; }
 .mg__t:hover { border-color: var(--m); }
 .mg__t.is-sel { border-color: #1E88E5; border-width: 2px; background: color-mix(in srgb, #1E88E5 12%, var(--card)); color: #1E88E5; }
 .mg__t.is-ok  { border-color: #43A047; border-width: 2px; background: color-mix(in srgb, #43A047 12%, var(--card)); color: #43A047; }
-.mg__t.is-bad { border-color: #E5484D; border-width: 2px; background: color-mix(in srgb, #E5484D 12%, var(--card)); color: #E5484D; animation: dm-shake 400ms both; }
+.mg__t.is-bad { border-color: #E5484D; border-width: 2px; background: color-mix(in srgb, #E5484D 12%, var(--card)); color: #E5484D; }
+.mg.is-dealt .mg__t { animation: none; }
 .mg__t.gone { opacity: 0; transform: scale(.5); pointer-events: none; }
 
 /* ══ 6 · RUSH ══ */
@@ -705,16 +718,28 @@ body.mx-open { overflow: hidden; }
   background: repeating-linear-gradient(180deg,
     color-mix(in srgb, #E5484D 75%, transparent) 0 9px, transparent 9px 17px);
 }
+/* modes.js moves the card by setting --x (-4% .. 78%) under an inline
+   transform transition. The card element is a full-lane carrier moved by
+   transform; the visible card is its span, pulled back by the same fraction
+   of its own width, so its left edge sits at x * (lane - card): it glides
+   (never jumps) and always stays inside the lane. */
 .rush__card {
   position: absolute;
   top: 14%;
-  left: var(--x, -6%);
-  max-width: 56%;
+  left: 0; right: 0;
+  transform: translateX(clamp(0%, var(--x, 0%), 100%));
+  pointer-events: none;
+}
+.rush__card > span {
+  position: relative; display: block;
+  width: max-content; max-width: 56%;
   padding: 16px 20px;
   border-radius: 22px;
   background: var(--card);
   border: 2px solid color-mix(in srgb, var(--m) 28%, transparent);
   box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--md) 50%, transparent);
+  transform: translateX(calc(-1 * clamp(0%, var(--x, 0%), 100%)));
+  transition: inherit;
 }
 .rush__card span {
   font-family: 'Nunito', system-ui, sans-serif;
@@ -722,10 +747,11 @@ body.mx-open { overflow: hidden; }
   font-size: 21px;
   letter-spacing: -.02em;
 }
-.rush__card.hit { animation: rush-hit 300ms ease-out forwards; }
-.rush__card.gone { animation: rush-gone 340ms ease-in forwards; }
-@keyframes rush-hit  { to { opacity: 0; transform: scale(1.14); } }
-@keyframes rush-gone { to { opacity: 0; transform: translateY(26px) rotate(9deg); } }
+/* individual transform properties, so they compose with the pull-back */
+.rush__card.hit > span { animation: rush-hit 300ms ease-out forwards; }
+.rush__card.gone > span { animation: rush-gone 340ms ease-in forwards; }
+@keyframes rush-hit  { to { opacity: 0; scale: 1.14; } }
+@keyframes rush-gone { to { opacity: 0; translate: 0 26px; rotate: 9deg; } }
 
 .rush__pop {
   position: absolute;
@@ -836,10 +862,12 @@ body.mx-open { overflow: hidden; }
 .ph__link {
   width: 24px; height: 2px;
   margin-top: 16px;
+  border-radius: 2px;
+  overflow: hidden;
   background: color-mix(in srgb, var(--ink) 18%, transparent);
-  transition: background 250ms;
 }
-.ph__link.on { background: var(--m); }
+.ph__link i { display: block; height: 100%; background: var(--m); transform: scaleX(0); transform-origin: 0 50%; transition: transform 340ms cubic-bezier(.3, .8, .3, 1); }
+.ph__link.on i { transform: none; }
 .ph__round {
   text-align: center;
   font-size: 10px;
@@ -849,6 +877,9 @@ body.mx-open { overflow: hidden; }
   margin-top: -6px;
 }
 .ph__streak {
+  opacity: 0;
+  scale: .5;
+  transition: opacity 200ms, scale 360ms cubic-bezier(.2, 1.5, .4, 1);
   position: absolute;
   top: 2px; right: 2px;
   display: inline-flex; align-items: center; gap: 3px;
@@ -859,13 +890,14 @@ body.mx-open { overflow: hidden; }
   font-family: 'Nunito', system-ui, sans-serif;
   font-weight: 900;
   font-size: 12px;
-  animation: dm-pop 420ms cubic-bezier(.2, 1.5, .4, 1) both;
 }
+.ph__streak.show { opacity: 1; scale: 1; }
 .ph__streak .sym { font-size: 15px; }
 
 /* ══ 9 · STORY ══ */
 .dm--story .dm__body { overflow-y: auto; }
-.st__meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.st__meta { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow: hidden; flex: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent); mask-image: linear-gradient(90deg, #000 84%, transparent); }
 .st__badge {
   padding: 3px 9px;
   border-radius: 8px;
@@ -875,7 +907,8 @@ body.mx-open { overflow: hidden; }
   font-weight: 900;
   font-size: 11px;
 }
-.st__chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.st__chips { display: flex; gap: 5px; flex-wrap: nowrap; }
+.st__badge, .st__chip { flex: none; white-space: nowrap; }
 .st__chip {
   padding: 3px 9px;
   border-radius: var(--r-pill);
@@ -892,6 +925,7 @@ body.mx-open { overflow: hidden; }
 }
 .st__hint .sym { font-size: 16px; }
 .st__card {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--card-border);
   border-radius: var(--r-md);
@@ -915,6 +949,675 @@ body.mx-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mx__phone { animation: none; }
   .dm__caret { animation: none; }
-  .ph__step.now .ph__dot { animation: none; }
-  .mx__list li, .opt, .mg__t, .pc, .dm--enter { animation: none; }
+
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   PHONES + TABLETS (r7 batch 3). Nothing below reaches a desktop ≥1100px.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Tablets: the sheet is measured against the visible viewport (dvh, with
+   vh kept as the fallback), and the mode rail rides the bottom edge, so
+   the dots are on screen without scrolling at 768×1024 too. */
+@media (min-width: 601px) and (max-width: 1099px) {
+  .mx__panel { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+  .mx__rail {
+    position: sticky;
+    bottom: -22px;
+    z-index: 2;
+    margin: 26px -32px -22px;
+    padding: 14px 32px 18px;
+    background: var(--card);
+  }
+  .mx__rail::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(100% + 1px);
+    height: 28px;
+    background: linear-gradient(to bottom, transparent, var(--card));
+    pointer-events: none;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .mx__panel { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .mx__rail { bottom: -18px; margin: 22px -20px -18px; padding: 14px 20px 18px; }
+}
+
+/* Phones: a bottom sheet.
+   Header  — grabber, the mode's name, a 44px close on a frosted chip; it
+             stays pinned while the sheet scrolls, and never sits on the
+             demo phone's bezel (the phone starts below it).
+   Body    — the demo phone, zoomed to the room that is left (modes.js,
+             the tour's fit formula), then the copy.
+   Footer  — the nine mode dots, then ‹ n/9 › and Get the app: both pinned
+             to the bottom edge with a fade above, 44px targets.
+   Drag the header (or anywhere while the sheet is scrolled to the top)
+   down to dismiss it; swipe the copy sideways for the next mode. */
+@media (max-width: 600px) {
+  .mx { align-items: flex-end; padding: 0; }
+  .mx__panel {
+    --mx-pad: 16px;
+    --mx-head: 60px;
+    --mx-foot: calc(66px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: var(--mx-head);
+    column-gap: 10px;
+    align-content: start;
+    max-width: none;
+    max-height: calc(100vh - 10px);
+    max-height: calc(100dvh - 10px);
+    padding: 0 var(--mx-pad);
+    border-radius: 28px 28px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -18px 50px -18px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .06);
+    transform: translateY(calc(100% + 24px));
+    transition: opacity 140ms linear, transform 460ms cubic-bezier(.22, 1, .36, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mx.is-open .mx__panel { transform: none; }
+  /* The mode's wash is the sheet's own background here (it stays put while
+     the copy scrolls), not the absolute layer, which scrolled away with a
+     hard edge. */
+  .mx__panel::before { display: none; }
+  .mx__panel {
+    background:
+      radial-gradient(70% 40% at 12% 0%, color-mix(in srgb, var(--m) 18%, transparent), transparent 70%),
+      radial-gradient(60% 30% at 100% 100%, color-mix(in srgb, var(--m) 10%, transparent), transparent 70%),
+      var(--card);
+  }
+  .mx:not(.is-open) .mx__panel {
+    transform: translateY(calc(100% + 24px));
+    transition: opacity 120ms linear 200ms, transform 320ms cubic-bezier(.55, 0, .75, .2);
+  }
+  /* Thrown down by the finger: it keeps going at the finger's speed
+     (modes.js sets --mx-fling) and stays opaque all the way off. */
+  .mx.mx--fling:not(.is-open) .mx__panel {
+    opacity: 1;
+    transition: transform var(--mx-fling, 260ms) cubic-bezier(.3, .7, .45, 1);
+  }
+  .mx.mx--fling:not(.is-open) .mx__scrim { transition: opacity var(--mx-fling, 260ms) ease-out; }
+
+  /* The two layout wrappers step aside, so every piece is a cell of the
+     sheet's own grid (and the pinned parts pin to the sheet's scroll). */
+  .mx__grid, .mx__copy { display: contents; }
+
+  /* Header bar: frosted, pinned, the grabber drawn into it. */
+  .mx__panel::after {
+    content: '';
+    grid-row: 1;
+    grid-column: 1 / -1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 calc(var(--mx-pad) * -1);
+    border-radius: 28px 28px 0 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='5'%3E%3Crect width='36' height='5' rx='2.5' fill='%23fff' fill-opacity='.3'/%3E%3C/svg%3E") center 8px / 36px 5px no-repeat,
+      linear-gradient(color-mix(in srgb, var(--card) 84%, transparent), color-mix(in srgb, var(--card) 84%, transparent));
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--card-border) 70%, transparent);
+    pointer-events: none;
+  }
+  .mx__title {
+    grid-row: 1;
+    grid-column: 1;
+    position: sticky;
+    z-index: 3;
+    top: 19px;
+    align-self: start;
+    margin: 19px 0 0 2px;
+    font-size: 1.32rem;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mx__close {
+    grid-row: 1;
+    grid-column: 2;
+    position: sticky;
+    top: 12px;
+    right: auto;
+    z-index: 3;
+    align-self: start;
+    margin-top: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--card-2) 78%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+  }
+  .mx__close:active { scale: .92; transition: scale 60ms ease-out; }
+
+  /* The demo phone: a zoom of the full-size phone, fitted by modes.js
+     (--mpz) to the room between the header and the footer. */
+  .mx__phone {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 320px;
+    margin: 14px 0 0;
+    zoom: var(--mpz, 1);
+  }
+  .mx__screen { height: 596px; }
+
+  .mx__eyebrow { grid-column: 1 / -1; justify-self: start; margin: 18px 0 8px; }
+  .mx__lede { grid-column: 1 / -1; font-size: .98rem; line-height: 1.6; margin-bottom: 18px; }
+  .mx__list { grid-column: 1 / -1; margin-bottom: 26px; }
+
+  /* Footer, part 1: the mode dots, one row, each a full-height cell. */
+  .mx__rail {
+    grid-column: 1 / -1;
+    order: 1;
+    position: sticky;
+    bottom: var(--mx-foot);
+    z-index: 2;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0 calc(var(--mx-pad) * -1);
+    padding: 8px 12px 4px;
+    border-top: 0;
+    background: var(--card);
+  }
+  /* The fade above the pinned footer: copy scrolls away under it. */
+  .mx__rail::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 100%;
+    height: 28px;
+    background: linear-gradient(to bottom, transparent, var(--card));
+    pointer-events: none;
+  }
+  .mx__dot {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 52px;
+    width: auto;
+    height: 44px;
+    border-radius: 13px;
+  }
+  .mx__dot .sym { font-size: 20px; }
+  .mx__dot.on { transform: translateY(-2px); }
+  .mx__dot:active:not(.on) { scale: .92; transition: scale 60ms ease-out; }
+
+  /* Footer, part 2: ‹ n/9 ›  ·  Get the app. */
+  .mx__foot {
+    grid-column: 1 / -1;
+    order: 2;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin: 0 calc(var(--mx-pad) * -1);
+    padding: 8px var(--mx-pad) calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--card);
+  }
+  .mx__nav { gap: 4px; }
+  .mx__arrow { width: 44px; height: 44px; border-radius: 14px; }
+  .mx__count { min-width: 40px; font-size: .86rem; }
+  .mx__foot .btn { min-height: 44px; padding-inline: 18px; }
+
+  /* The swipe: a short slide in from the side the next mode came from. */
+  .mx__panel.mx--swiping .mx__phone { animation-play-state: paused; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   R8 · DEMO CRAFT (2026-11-22). The demos act like the app in a hand:
+   a ghost finger causes every press, typing modes type on a keyboard,
+   Next leaves to the RIGHT and the next item comes in from the left,
+   Flashcards is a real deck. modes.js drives all of it.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* The body is a size container: the keyboard shows only where the
+   screen has the height for it. */
+.dm__body { container: dmb / size; }
+
+/* ── Ghost finger + touch ripple (Android "show taps") ── */
+.dm__finger {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 8;
+  width: 42px; height: 42px;
+  margin: -21px 0 0 -21px;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 400ms cubic-bezier(.3, .7, .2, 1), opacity 180ms ease;
+  will-change: transform;
+}
+.dm__finger.on { opacity: 1; }
+.dm__finger b {
+  display: block;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .62), rgba(255, 255, 255, .26) 58%, rgba(255, 255, 255, .08) 72%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .4), 0 6px 16px -4px rgba(0, 0, 0, .5);
+  transition: transform 110ms ease-out;
+}
+.dm__finger.down b { transform: scale(.76); }
+.dm__ripple {
+  position: absolute;
+  z-index: 7;
+  width: 60px; height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .55);
+  pointer-events: none;
+  animation: dm-ripple 480ms cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes dm-ripple {
+  from { transform: scale(.3); opacity: .85; }
+  to   { transform: scale(1.15); opacity: 0; }
+}
+
+/* ── Prompt card that fills the room above the answers ── */
+.pc--fill {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pc--fill .pc__word { font-size: 30px; }
+.pc--fill .pc__word--alt { font-size: 24px; }
+@container dmb (max-height: 470px) {
+  .pc--fill { padding-block: 14px; }
+  .pc--fill .pc__word { font-size: 26px; }
+}
+
+/* Answers sit low, in the thumb zone, as the app lays them out. */
+.opts--bottom { margin-top: auto; }
+.dm .opt { flex-wrap: nowrap; min-height: 54px; }
+.opt__t { min-width: 0; }
+.opt.is-dim { animation: none; opacity: .42; transition: opacity 260ms ease 120ms, transform 90ms ease-out; }
+.opt.is-truth { animation: dm-truth 700ms ease-out both; }
+@keyframes dm-truth {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, #43A047 55%, transparent); transform: scale(1); }
+  35%  { transform: scale(1.035); }
+  100% { box-shadow: 0 0 0 8px color-mix(in srgb, #43A047 0%, transparent); transform: scale(1); }
+}
+
+/* ── Field details: no caret once graded; the correction is a chip ── */
+.dm__ans { display: flex; flex-direction: column; flex: none; }
+.dm__field.is-ok .dm__caret, .dm__field.is-bad .dm__caret { display: none; }
+.dm__field { flex: none; }
+.dm__ans .dm__correction {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-height: 0;
+  margin-top: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #43A047 12%, var(--card));
+  border: 0 solid color-mix(in srgb, #43A047 45%, transparent);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: max-height 240ms cubic-bezier(.3, .8, .3, 1), margin-top 240ms cubic-bezier(.3, .8, .3, 1),
+              padding 240ms cubic-bezier(.3, .8, .3, 1), opacity 180ms ease, transform 320ms cubic-bezier(.2, 1.35, .4, 1);
+}
+.dm__ans .dm__correction.show {
+  max-height: 48px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-width: 1.5px;
+  opacity: 1;
+  transform: none;
+}
+.dm__correction s {
+  text-decoration: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dm__correction b {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: #7BD98A;
+}
+:root[data-theme="light"] .dm__correction b { color: #2F7D34; }
+
+/* ── Keyboard ── */
+.kb {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 -18px -16px;
+  padding: 9px 5px calc(16px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--ink) 5%, var(--scaffold));
+  border-top: 1px solid var(--card-border);
+}
+.kb__row { display: flex; justify-content: center; gap: 4px; }
+.kb__row:nth-child(2) { padding: 0 4.5%; }
+.kb__k {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 32px;
+  height: clamp(28px, 6.6cqh, 38px);
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ink) 11%, var(--card));
+  box-shadow: 0 1.5px 0 color-mix(in srgb, #000 35%, transparent);
+  font: 600 14px/1 'Inter', system-ui, sans-serif;
+  font-style: normal;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.kb__k--fn { flex: 1.45 1 0; max-width: 46px; background: color-mix(in srgb, var(--ink) 6%, var(--card)); color: var(--muted); }
+.kb__k--fn .sym { font-size: 18px; }
+.kb__k--sm { font-size: 11px; font-weight: 700; }
+.kb__k--space { flex: 5 1 0; max-width: none; }
+.kb__k--go { background: var(--m); color: #fff; }
+.kb__k.on {
+  background: var(--m);
+  color: #fff;
+  transform: translateY(-2px);
+  transition: none;
+}
+/* The key-press bubble, as a phone keyboard pops the letter up. */
+.kb__k[data-k].on::after {
+  content: attr(data-k);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  width: 34px; height: 40px;
+  margin-left: -17px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--m);
+  color: #fff;
+  font: 800 20px/1 'Inter', system-ui, sans-serif;
+  box-shadow: 0 8px 16px -6px rgba(0, 0, 0, .55);
+  animation: kb-pop 130ms cubic-bezier(.2, 1.4, .4, 1) both;
+}
+.kb__k--space.on::after { display: none; }
+@keyframes kb-pop { from { transform: translateY(6px) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+@container dmb (max-height: 400px) { .kb { display: none; } }
+
+/* ══ 1 · FLASHCARDS — the deck ══ */
+.fc { position: relative; }
+.fc .fc__card {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  transition: transform 420ms cubic-bezier(.3, .8, .3, 1);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.fc--deck .fc__card { bottom: 22px; }
+.fc .fc__card.is-top { z-index: 2; }
+.fc .fc__card.is-out { z-index: 3; }
+.fc .fc__card.is-under { z-index: 1; transform: translateY(22px) scale(.95); pointer-events: none; }
+.fc .fc__card.is-under .fc__face { opacity: .7; }
+.fc .fc__card.is-under .fc__hint { visibility: hidden; }
+/* A third card's edge, so it reads as a deck. */
+.fc--deck::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 22px;
+  z-index: 0;
+  border-radius: 26px;
+  background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--m) 16%, transparent);
+  transform: translateY(42px) scale(.9);
+  opacity: .45;
+  pointer-events: none;
+}
+.fc__stamp {
+  position: absolute;
+  top: 22px;
+  padding: 4px 10px;
+  border: 3px solid currentColor;
+  border-radius: 10px;
+  font: 900 17px/1.1 'Nunito', system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+.fc__stamp--ok { left: 18px; color: #43A047; transform: rotate(-12deg); }
+.fc__stamp--no { right: 18px; color: #E5484D; transform: rotate(12deg); }
+.chunky.is-hot { filter: brightness(1.12); }
+.chunky--green.is-hot { box-shadow: 0 4px 0 #2F7D34, 0 0 0 4px color-mix(in srgb, #43A047 32%, transparent); }
+.chunky--red.is-hot { box-shadow: 0 4px 0 #C23339, 0 0 0 4px color-mix(in srgb, #E5484D 32%, transparent); }
+
+/* ══ 4 · TEST ══ */
+.tf { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 60px; font-size: 17px; }
+.tf .sym { font-size: 20px; }
+.dm__row--tf { margin-top: auto; }
+.tq__verdict { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 22px; }
+.tq__verdict .sym { font-size: 19px; }
+.tq__verdict.show .sym { animation: dm-pop 420ms cubic-bezier(.2, 1.5, .4, 1) both; }
+.tq__verdict.bad { color: #FF8A8A; }
+.cn__wires { z-index: 0; overflow: visible; }
+.cn__col { position: relative; z-index: 1; }
+.cn__item.is-tied { background: color-mix(in srgb, var(--m) 8%, var(--card)); }
+
+.tr {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+.tr__ring { position: relative; width: 128px; height: 128px; margin-bottom: 6px; }
+.tr__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.tr__ring circle { fill: none; stroke-width: 9; }
+.tr__track { stroke: color-mix(in srgb, var(--ink) 10%, transparent); }
+.tr__arc { stroke: var(--m); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.tr__pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 900 28px/1 'Nunito', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.tr__title { font: 900 22px/1.2 'Nunito', system-ui, sans-serif; letter-spacing: -.02em; }
+.tr__score { color: var(--muted); font-weight: 700; font-size: 15px; }
+.tr__score b { color: var(--m); font-family: 'Nunito', system-ui, sans-serif; font-weight: 900; font-size: 18px; }
+
+/* ══ 5 · MATCH — finish chip ══ */
+.mg { position: relative; }
+.mg__t { position: relative; }
+.mg__t .spark { right: auto; left: 50%; }
+.mg__done {
+  position: absolute;
+  left: 50%; top: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: var(--m);
+  color: #fff;
+  font: 900 17px/1.2 'Nunito', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 6px 0 var(--md), 0 18px 34px -12px rgba(0, 0, 0, .6);
+  transform: translate(-50%, -50%);
+  animation: mg-done 480ms cubic-bezier(.2, 1.45, .4, 1) both;
+}
+.mg__done .sym { font-size: 22px; }
+.mg__done span { display: flex; flex-direction: column; }
+.mg__done em { font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+@keyframes mg-done {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ══ 6 · RUSH ══ */
+.rush__card { top: 50%; margin-top: -34px; }
+.rush__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)) 0 22% / 100% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)) 0 78% / 100% 1px no-repeat;
+}
+.rush__zone.is-hit { background: linear-gradient(90deg, transparent, color-mix(in srgb, #E5484D 36%, transparent)); }
+.rush__gate { transition: box-shadow 200ms ease; }
+.rush__gate.is-hit { width: 4px; background: #E5484D; box-shadow: 0 0 16px #E5484D; }
+.rush__pop {
+  z-index: 3;
+  top: 40%;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+}
+@keyframes rush-pop {
+  0%   { opacity: 0; transform: translate(-50%, -80%) scale(.8); }
+  25%  { opacity: 1; transform: translate(-50%, -115%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -260%) scale(1); }
+}
+.rush__missed { flex: none; }
+/* Rush is about the lane: a lower keyboard leaves the word room to run. */
+.rush__track { min-height: 120px; }
+.rush__track ~ .kb { gap: 5px; padding-top: 7px; }
+.rush__track ~ .kb .kb__k { height: clamp(24px, 5.2cqh, 32px); }
+/* The points pop is gone before the next word slides in, so a "+100"
+   never floats over a word that has not been answered yet. */
+.rush__pop.show { animation-duration: 600ms; }
+
+/* ══ 7 · SPELL ══ */
+.sp__speak { width: 72px; height: 72px; margin-bottom: 10px; flex: none; }
+.sp__speak .sym { font-size: 36px; transition: opacity 160ms; }
+.sp__eq {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+.sp__eq b { width: 4px; height: 26px; border-radius: 3px; background: var(--m); transform: scaleY(.3); }
+.sp__speak.ring .sym { opacity: 0; }
+.sp__speak.ring .sp__eq { opacity: 1; }
+.sp__speak.ring .sp__eq b { animation: sp-eq 520ms ease-in-out infinite alternate; }
+.sp__speak.ring .sp__eq b:nth-child(2) { animation-delay: 90ms; }
+.sp__speak.ring .sp__eq b:nth-child(3) { animation-delay: 180ms; }
+.sp__speak.ring .sp__eq b:nth-child(4) { animation-delay: 270ms; }
+@keyframes sp-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+.sp__hint { position: relative; transition: opacity 180ms ease, transform 180ms ease; }
+.sp__hint.is-used { opacity: 0; transform: scale(.9); pointer-events: none; }
+.sp__hinttext {
+  margin-top: -24px;
+  min-height: 24px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--m);
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 320ms cubic-bezier(.2, 1.35, .4, 1);
+}
+.sp__hinttext.show { transform: none; }
+
+/* ══ 8 · LEARN ══ */
+.ln { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+.ln .fc { flex: 1; min-height: 0; }
+.ln__toast {
+  position: absolute;
+  left: 50%; top: 20%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--m) 22%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--m) 55%, transparent);
+  color: var(--m);
+  font: 900 15px/1.2 'Nunito', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6);
+  transform: translate(-50%, -50%);
+  animation: ln-toast 460ms cubic-bezier(.2, 1.45, .4, 1) both;
+}
+.ln__toast .sym { font-size: 20px; }
+@keyframes ln-toast {
+  from { opacity: 0; transform: translate(-50%, -30%) scale(.6); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ══ 9 · STORY — the translation bubble ══ */
+.st__tip {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 12px 8px;
+  border-radius: 12px;
+  background: #F4F6FA;
+  color: #15171D;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .7);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(.9);
+  transform-origin: var(--ax, 50%) 100%;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.st__tip.is-below { transform-origin: var(--ax, 50%) 0; transform: translateY(-6px) scale(.9); }
+.st__tip.show {
+  opacity: 1;
+  transform: none;
+  transition: opacity 160ms ease, transform 260ms cubic-bezier(.2, 1.4, .4, 1);
+}
+.st__tip::after {
+  content: '';
+  position: absolute;
+  left: var(--ax, 50%);
+  top: 100%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #F4F6FA;
+}
+.st__tip.is-below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #F4F6FA; }
+.st__tip s {
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .55;
+}
+.st__tip b { font: 900 16px/1.15 'Nunito', system-ui, sans-serif; }
+:root[data-theme="light"] .st__tip { background: #15171D; color: #fff; }
+:root[data-theme="light"] .st__tip::after { border-top-color: #15171D; }
+
+/* ══ R8 · LAST 5% (polisher) ══ */
+/* A caret only blinks in a field that has focus (Spell waits for the
+   word to be heard before it focuses the field). */
+.dm__field:not(.is-focus):not(.is-ok):not(.is-bad) .dm__caret { visibility: hidden; }
+/* Match: words big enough to read on the zoomed phone; tiles had room. */
+.mg__t { font-size: 14.5px; padding: 6px 6px; }
+/* Rush: a two-word card never breaks onto two lines mid-run. */
+.rush__card > span { white-space: nowrap; max-width: 64%; }
+/* Story: the page fills the phone instead of stopping two thirds down. */
+.st__card { flex: 1 0 auto; }
+.st__text { font-size: 15.5px; line-height: 1.95; }
+@container dmb (max-height: 470px) { .st__text { font-size: 14.5px; line-height: 1.85; min-height: 0; } }

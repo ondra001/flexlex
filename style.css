@@ -102,13 +102,13 @@
   width: 299px;
   margin: 0 auto;
   border-radius: 38px;
-  background: #26241C;
+  background: #1E222B;
   padding: 9px;
   box-shadow: 0 22px 44px -14px rgba(33, 31, 38, .42);
 }
-:root[data-theme="dark"] .phone { background: #0D0C08; }
+:root[data-theme="dark"] .phone { background: #080A0E; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .phone { background: #0D0C08; }
+  :root:not([data-theme="light"]) .phone { background: #080A0E; }
 }
 .phone__screen {
   --pa-k: .72;
@@ -322,9 +322,6 @@
   animation-delay: calc(360ms + var(--i, 0) * 55ms);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pa__grid .pa__tile { animation: none; }
-}
 
 /* ── Story tile in a modes grid (/features/) — spans the row ── */
 :root { --story-grad-a: #FCECCC; --story-grad-b: #FFE2E8; }
@@ -734,31 +731,39 @@ body { background: transparent; }
   border-radius: 50%;
   /* Deliberately faint. This is a tint drifting under the page, not a
      backdrop — at anything stronger the green washes the hero copy. */
-  filter: blur(110px);
-  opacity: .20;
+  /* Soft by gradient alone. These used to carry filter: blur(110px) on
+     46vmax layers, re-blurred every frame of the drift — the single
+     heaviest thing on the page. A long gradient falloff reads the same. */
+  /* The strength lives IN the gradient (--ao, baked into --ac), not in
+     layer opacity. A gradient drawn at full strength and composited at
+     opacity .11 loses its dithering to the opacity and bands into
+     concentric contour rings; drawn at its final alpha, it dithers at
+     the precision it is seen at. */
+  --ao: .20;
+  background: radial-gradient(closest-side, var(--ac) 0%, color-mix(in srgb, var(--ac) 90%, transparent) 16%, color-mix(in srgb, var(--ac) 68%, transparent) 34%, color-mix(in srgb, var(--ac) 42%, transparent) 52%, color-mix(in srgb, var(--ac) 20%, transparent) 68%, color-mix(in srgb, var(--ac) 7%, transparent) 84%, transparent 100%);
   will-change: transform;
 }
 .aura i:nth-child(1) {
   width: 46vmax; height: 46vmax;
   top: -14vmax; left: -10vmax;
-  background: radial-gradient(circle, var(--cat-green) 0%, transparent 68%);
+  --ac: color-mix(in srgb, var(--cat-green) calc(var(--ao) * 100%), transparent);
   animation: aura-a 34s ease-in-out infinite;
 }
 .aura i:nth-child(2) {
   width: 40vmax; height: 40vmax;
   top: 26vmax; right: -14vmax;
-  background: radial-gradient(circle, var(--cat-blue) 0%, transparent 68%);
+  --ac: color-mix(in srgb, var(--cat-blue) calc(var(--ao) * 100%), transparent);
   animation: aura-b 42s ease-in-out infinite;
 }
 .aura i:nth-child(3) {
   width: 32vmax; height: 32vmax;
   bottom: -14vmax; left: 46%;
-  background: radial-gradient(circle, var(--cat-amber) 0%, transparent 68%);
+  --ac: color-mix(in srgb, var(--cat-amber) calc(var(--ao) * 100%), transparent);
   animation: aura-c 38s ease-in-out infinite;
 }
-:root[data-theme="dark"] .aura i { opacity: .26; }
+:root[data-theme="dark"] .aura i { --ao: .26; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .aura i { opacity: .26; }
+  :root:not([data-theme="light"]) .aura i { --ao: .26; }
 }
 @keyframes aura-a {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -790,16 +795,33 @@ body { background: transparent; }
 .nav__progress i {
   display: block;
   height: 100%;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   border-radius: 0 var(--r-pill) var(--r-pill) 0;
   /* The app's GradientProgressBar, to the value. */
   background: linear-gradient(90deg, #58CC02, #12CDB0, #12B6F3);
+}
+/* Scroll progress straight off the page's scroll timeline: no script runs
+   while scrolling. script.js scales the bar itself where this isn't
+   supported. */
+@supports (animation-timeline: scroll()) {
+  .nav__progress i {
+    animation: nav-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes nav-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
 /* Solidify once the page has moved, so type never sits on a blur. */
 .nav.is-stuck {
   background: color-mix(in srgb, var(--scaffold) 94%, transparent);
   box-shadow: 0 10px 30px -22px rgba(20, 18, 26, .8);
 }
+
+/* The modal locks scrolling (overflow: hidden on body); a reserved gutter
+   keeps the page from shifting sideways when the scrollbar goes. */
+html { scrollbar-gutter: stable; }
 
 /* ── Scroll reveal ──
    script.js tags each section's content and unveils it in order. With no JS,
@@ -885,11 +907,11 @@ body { background: transparent; }
   transition: transform 200ms cubic-bezier(.2, .9, .3, 1),
               box-shadow 200ms cubic-bezier(.2, .9, .3, 1);
 }
-.modes .tile:hover {
+@media (hover: hover) { .modes .tile:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 0 var(--tile-depth, var(--btn-depth)),
               0 18px 30px -16px rgba(20, 18, 26, .35);
-}
+} }
 .modes .tile:active { transform: translateY(2px); }
 .modes .c-green  { --tile-depth: var(--cat-green-depth); }
 .modes .c-blue   { --tile-depth: var(--cat-blue-depth); }
@@ -910,7 +932,7 @@ body { background: transparent; }
   transition: transform 720ms cubic-bezier(.2, .8, .3, 1);
   pointer-events: none;
 }
-.modes .tile:hover::after { transform: translateX(120%); }
+@media (hover: hover) { .modes .tile:hover::after { transform: translateX(120%); } }
 :root[data-theme="dark"] .modes .tile::after {
   background: linear-gradient(105deg, transparent 38%,
     rgba(255, 255, 255, .12) 50%, transparent 62%);
@@ -937,8 +959,8 @@ body { background: transparent; }
   transition: opacity var(--t-base), transform var(--t-base);
 }
 .tile-go .sym { font-size: 19px; }
-.modes .tile:hover .tile-go,
-.modes .tile:focus-visible .tile-go { opacity: 1; transform: none; }
+@media (hover: hover) { .modes .tile:hover .tile-go,
+.modes .tile:focus-visible .tile-go { opacity: 1; transform: none; } }
 
 /* An inline button that reads as a link (used in the Review note). */
 .linkish {
@@ -964,14 +986,14 @@ body { background: transparent; }
               box-shadow 240ms cubic-bezier(.2, .9, .3, 1),
               border-color 240ms;
 }
-.fcard:hover, .srs__step:hover {
+@media (hover: hover) { .fcard:hover, .srs__step:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 32px -18px rgba(20, 18, 26, .42);
-}
-.plan:hover { transform: translateY(-5px); box-shadow: 0 22px 40px -22px rgba(20, 18, 26, .45); }
+} }
+@media (hover: hover) { .plan:hover { transform: translateY(-5px); box-shadow: 0 22px 40px -22px rgba(20, 18, 26, .45); } }
 .fcard__ico { transition: transform 320ms cubic-bezier(.2, 1.3, .4, 1); }
-.fcard:hover .fcard__ico { transform: scale(1.08) rotate(-5deg); }
-.faq__item:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--card-border)); }
+@media (hover: hover) { .fcard:hover .fcard__ico { transform: scale(1.08) rotate(-5deg); } }
+@media (hover: hover) { .faq__item:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--card-border)); } }
 
 /* Buttons get a travelling highlight. */
 .btn { position: relative; overflow: hidden; }
@@ -985,7 +1007,7 @@ body { background: transparent; }
   transition: transform 680ms cubic-bezier(.2, .8, .3, 1);
   pointer-events: none;
 }
-.btn:hover::after { transform: translateX(130%); }
+@media (hover: hover) { .btn:hover::after { transform: translateX(130%); } }
 
 /* The SRS day pills pop as their step arrives. */
 .srs__step.in .srs__day { animation: pill-pop 460ms cubic-bezier(.2, 1.5, .4, 1) both; }
@@ -1004,19 +1026,19 @@ body { background: transparent; }
               color 200ms, background 200ms, box-shadow 200ms, border-color 200ms;
 }
 .social__link svg { width: 19px; height: 19px; fill: currentColor; }
-.social__link:hover { transform: translateY(-4px); color: #fff; border-color: transparent; }
-.social__link--ig:hover {
+@media (hover: hover) { .social__link:hover { transform: translateY(-4px); color: #fff; border-color: transparent; } }
+@media (hover: hover) { .social__link--ig:hover {
   background: linear-gradient(45deg, #F9CE34, #EE2A7B 55%, #6228D7);
   box-shadow: 0 6px 16px -6px rgba(238, 42, 123, .7);
-}
-.social__link--tt:hover {
+} }
+@media (hover: hover) { .social__link--tt:hover {
   background: linear-gradient(45deg, #25F4EE, #111 55%, #FE2C55);
   box-shadow: 0 6px 16px -6px rgba(254, 44, 85, .7);
-}
-.social__link--yt:hover {
+} }
+@media (hover: hover) { .social__link--yt:hover {
   background: #FF0033;
   box-shadow: 0 6px 16px -6px rgba(255, 0, 51, .7);
-}
+} }
 
 /* The back-to-top button would otherwise float over the modal scrim. */
 body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
@@ -1025,8 +1047,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
    theme.css zeroes transitions and animations globally; these rules make
    sure nothing is left stranded in its "before" state. */
 @media (prefers-reduced-motion: reduce) {
-  .aura { display: none; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .aura i { animation: none; }
   .hero h1 {
     background: none;
     -webkit-background-clip: border-box;
@@ -1058,13 +1079,31 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
    ══════════════════════════════════════════════════════════════════════ */
 
 /* ── Ambient wash, dialled down ──
-   Light especially: #FBF7EC is the app's paper and it should look like
+   Light especially: the scaffold is paper and it should look like
    paper. Dark can carry more, since the colour reads as light in a dark
    room rather than as dirt on a light one. */
-.aura i { opacity: .11; filter: blur(130px); }
-:root[data-theme="dark"] .aura i { opacity: .20; }
+.aura i { --ao: .11; }
+/* No filter: blur any more. A 130px blur on a 46vmax layer was rasterised
+   at low precision and banded into visible contour rings; the eased
+   six-stop falloff above is soft on its own. A static grain over the wash
+   dithers what banding is left. No blend mode, no animation. */
+.aura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+:root[data-theme="dark"] .aura::after { opacity: .05; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .aura i { opacity: .20; }
+  :root:not([data-theme="light"]) .aura::after { opacity: .05; }
+}
+:root[data-theme="dark"] .aura i { --ao: .20; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .aura i { --ao: .20; }
 }
 
 /* ── Paper texture ──
@@ -1210,10 +1249,10 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   font-size: .82rem;
   transition: transform var(--t-fast) ease-out, border-color var(--t-fast);
 }
-.hero__trust span:hover {
+@media (hover: hover) { .hero__trust span:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--card-border));
-}
+} }
 
 /* ── PROOF STRIP ─────────────────────────────────────────────────────
    Four numbers, counted up as they arrive. The figures are the app's
@@ -1296,7 +1335,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   width: max-content;
   animation: ticker 52s linear infinite;
 }
-.ticker:hover .ticker__track { animation-play-state: paused; }
+@media (hover: hover) { .ticker:hover .ticker__track { animation-play-state: paused; } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 .ticker__row { display: flex; gap: 10px; padding-right: 10px; }
 .lang {
@@ -1326,16 +1365,16 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
 .fcard, .srs__step, .faq__item, .plan {
   box-shadow: 0 4px 0 var(--btn-depth), var(--card-shadow);
 }
-.fcard:hover, .srs__step:hover {
+@media (hover: hover) { .fcard:hover, .srs__step:hover {
   transform: translateY(-5px);
   box-shadow: 0 9px 0 var(--btn-depth), 0 20px 34px -20px rgba(20, 18, 26, .42);
-}
-.plan:hover {
+} }
+@media (hover: hover) { .plan:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 0 var(--btn-depth), 0 24px 42px -24px rgba(20, 18, 26, .45);
-}
+} }
 .plan--pro { box-shadow: 0 4px 0 var(--accent-depth), var(--card-shadow); }
-.plan--pro:hover { box-shadow: 0 10px 0 var(--accent-depth), 0 24px 42px -24px rgba(20, 18, 26, .45); }
+@media (hover: hover) { .plan--pro:hover { box-shadow: 0 10px 0 var(--accent-depth), 0 24px 42px -24px rgba(20, 18, 26, .45); } }
 .faq__item[open] {
   box-shadow: 0 4px 0 var(--accent-depth);
   border-color: color-mix(in srgb, var(--accent) 50%, var(--card-border));
@@ -1453,7 +1492,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
 .swash path { stroke-width: 10; }
 
 /* Dark eats the glow pad: the same mix that lifts a cream scaffold
-   disappears against #16150F. It carries roughly twice the colour there. */
+   disappears against the dark scaffold. It carries roughly twice the colour there. */
 :root[data-theme="dark"] .hero__glow,
 :root[data-theme="dark"] .cta .wrap { --glow-k: 34%; }
 @media (prefers-color-scheme: dark) {
@@ -1482,3 +1521,33 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
    scrollWidth 435 vs clientWidth 390. `clip` rather than `hidden` so the
    hero never becomes a scroll container. */
 .hero { overflow-x: clip; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   PREMIUM PASS — 2026-11-21 (batch 2)
+   ----------------------------------------------------------------------
+   Accent as text goes through --accent-ink (theme.css), which holds 4.5:1
+   on white; fills and gradients stay on --accent. Sections get more air
+   on desktop and lose the hairline between them (the story band keeps
+   its edge — it is a change of surface, not just of topic).
+   ══════════════════════════════════════════════════════════════════════ */
+.eyebrow, .hero__free, .try { color: var(--accent-ink); }
+.eyebrow--amber { color: var(--story-ink); }
+.note a, .faq__a a, .lede a, .linkish { color: var(--accent-ink); }
+.linkish:hover { color: var(--ink); }
+.section::before { display: none; }
+.story::before { display: block; }
+@media (min-width: 900px) {
+  .section { padding: 112px 0; }
+  .section h2 { font-size: clamp(2.2rem, 3.6vw, 3.1rem); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+  .lede { font-size: 1.12rem; max-width: 52ch; }
+  /* The pinned tour keeps its old geometry exactly. */
+  .section.tour { padding: 74px 0 0; }
+}
+
+/* ── Typography: no orphans, no forced breaks (2026-11-21) ──
+   Headings balance their lines; body text avoids a lone last word.
+   .nb keeps a phrase together ("Written tonight,") without a <br>. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+.story h2 { text-wrap: balance; }
