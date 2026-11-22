@@ -1618,21 +1618,21 @@
         }
         return;
       }
-      busyUntil = Date.now() + 760;
-      var o = { duration: 680, easing: EASE };
+      busyUntil = Date.now() + 470;
+      var o = { duration: 420, easing: EASE };
       next.animate([{ clipPath: 'circle(0% at 12% 6%)' }, { clipPath: 'circle(145% at 12% 6%)' }], o);
       if (next.firstChild) next.firstChild.animate(
         [{ transform: 'scale(1.06)', opacity: .6 }, { transform: 'none', opacity: 1 }], o);
       var out = old.animate(
         [{ transform: 'none', opacity: 1 },
          { transform: 'scale(.88) translateY(14px)', opacity: .35 }],
-        { duration: 680, easing: EASE, fill: 'forwards' });
+        { duration: 420, easing: EASE, fill: 'forwards' });
       out.onfinish = function () { if (oldStop) oldStop(); old.remove(); };
       phone.animate([
         { transform: 'none' },
         { transform: 'perspective(900px) rotateY(-7deg) scale(.965)', offset: .42 },
         { transform: 'none' }
-      ], { duration: 720, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
+      ], { duration: 460, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
     }
 
     function set(n, force, how) {
@@ -1678,7 +1678,7 @@
     // plays as a full timed animation. Every step stays up for at least HOLD
     // ms, so even a fast continuous scroll pauses on each one in turn
     // (changes queue, one step at a time) instead of flickering past.
-    var HOLD = 780, last = 0, timer = null;   // ≥ the full step animation (~720ms)
+    var HOLD = 480, last = 0, timer = null;   // ≥ the full step animation (~460ms)
     function want() { return clamp(Math.floor(pos())); }
     function pump() {
       timer = null;
@@ -1689,7 +1689,42 @@
       set(cur < 0 ? w : cur + (w > cur ? 1 : -1));   // one step at a time
       if (want() !== cur) timer = setTimeout(pump, HOLD);
     }
-    window.addEventListener('scroll', function () { if (!timer) pump(); }, { passive: true });
+    // The gate: a fast scroll must not carry the pinned stage away while
+    // steps are still queued. When the page tries to leave the pinned
+    // stretch (either end) it is held right at the edge, the phone fully in
+    // view, until the queue has played through to the last step (going
+    // down) or the first (going up) AND that step has been on screen for
+    // SHOW ms; then it lets go. The smooth-wheel glide asks the same wall
+    // (window.FlexLexScrollWall) for its target, so a fast wheel eases into
+    // the edge instead of overshooting and snapping back. Touch and keys
+    // are held by the scroll handler. In-page link jumps (nav, "Pricing",
+    // back-to-top) pass straight through.
+    var SHOW = 700, lastY = window.scrollY, gateOffUntil = 0;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"], .back-to-top, [data-scroll-top]');
+      if (a) gateOffUntil = Date.now() + 2500;
+    }, true);
+    function holding(down) {
+      if (cur < 0 || Date.now() < gateOffUntil) return false;
+      var fresh = Date.now() - last < SHOW;
+      return down ? (cur < N - 1 || fresh) : (cur > 0 || fresh);
+    }
+    function wall(t, from) {
+      var g = geo(), end = g.top + N * g.len;
+      if (from < g.top - 2 || from > end + 2) return t;
+      if (t > end && holding(true)) { kick(); return end; }
+      if (t < g.top && holding(false)) { kick(); return g.top; }
+      return t;
+    }
+    // while held, keep the queue moving even if no more scroll events come
+    function kick() { if (!timer) timer = setTimeout(pump, Math.max(16, last + HOLD - Date.now())); }
+    window.FlexLexScrollWall = function (t) { return wall(t, window.scrollY); };
+    function gate() {
+      var y = window.scrollY, w = wall(y, lastY);
+      if (w !== y) { window.scrollTo({ top: w, behavior: 'instant' }); y = w; }
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () { gate(); if (!timer) pump(); }, { passive: true });
 
     dots.forEach(function (d, k) {
       d.addEventListener('click', function () {
@@ -1821,6 +1856,7 @@
       if (Math.abs(window.scrollY - setY) > 3) { stop(); return; }
       var dt = Math.min(64, t - (prev || t - 16.7)); prev = t;
       target = Math.max(0, Math.min(maxY(), target));
+      if (window.FlexLexScrollWall) target = window.FlexLexScrollWall(target);
       y += (target - y) * (1 - Math.pow(1 - 0.13, dt / 16.7));
       if (Math.abs(target - y) < 0.4) y = target;
       root.style.scrollBehavior = 'auto';
@@ -1835,6 +1871,7 @@
       e.preventDefault();
       if (!raf) { y = setY = target = window.scrollY; prev = 0; }
       target = Math.max(0, Math.min(maxY(), target + d));
+      if (window.FlexLexScrollWall) target = window.FlexLexScrollWall(target);
       if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: false });
     ['mousedown', 'keydown', 'touchstart'].forEach(function (n) {

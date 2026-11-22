@@ -6206,3 +6206,39 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink) 8%, transparent) 20%, color-mix(in oklab, var(--ink) 8%, transparent) 80%, transparent) bottom / 100% 1px no-repeat;
 }
 .plan li { text-wrap: pretty; }
+
+/* ═══ §65 Faster tour steps ═══
+   Owner: fast scrolling should keep up. Every step change now lands in
+   ~460ms (was ~720ms); fx.js HOLD 480ms and the scroll gate match. */
+.tour__step > * { transition-duration: 200ms, 200ms, 200ms; }
+.tour__step.is-on > * { transition-duration: 260ms, 260ms, 380ms; }
+.tour__step.is-on > :nth-child(1) { transition-delay: 50ms; }
+.tour__step.is-on > :nth-child(2) { transition-delay: 75ms; }
+.tour__step.is-on > :nth-child(3) { transition-delay: 100ms; }
+.tour__step.is-on > :nth-child(4) { transition-delay: 125ms; }
+.tour__num.is-swap { animation-duration: 420ms; }
+
+/* ═══ §66 Big yellow star beside the 4.8 rating (owner request) ═══
+   Sits next to the number like the globe beside 53: a gold-gradient star
+   with a soft warm glow, a gentle breathe and a light glint sweeping
+   across it every few seconds. Keeps moving under reduce (like the globe). */
+.bigstar { display: block; width: clamp(40px, 4vw, 54px); aspect-ratio: 1; flex: none; margin: -6px -2px -6px -6px; }
+.bigstar svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bigstar__body { stroke: #E08A00; stroke-width: 1; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: bigstar-breathe 3.2s ease-in-out infinite; }
+.bigstar__glow { fill: #FFC400; opacity: .55; filter: blur(5px); transform-box: fill-box; transform-origin: center; animation: bigstar-glow 3.2s ease-in-out infinite; }
+.bigstar__shine { animation: bigstar-shine 4.2s ease-in-out 1s infinite; }
+@keyframes bigstar-breathe { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.07) rotate(-4deg); } }
+@keyframes bigstar-glow { 0%, 100% { opacity: .4; transform: scale(1); } 50% { opacity: .75; transform: scale(1.12); } }
+@keyframes bigstar-shine { 0%, 55% { transform: translateX(0); } 85%, 100% { transform: translateX(96px); } }
+.stat.is-pre .bigstar { transform: scale(.4) rotate(-40deg); opacity: .3; }
+.stat .bigstar { transition: transform 700ms cubic-bezier(.2, 1.5, .4, 1), opacity 400ms ease; }
+.stat.is-in .bigstar { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .bigstar__body { animation: bigstar-breathe 3.2s ease-in-out infinite !important; }
+  .bigstar__glow { animation: bigstar-glow 3.2s ease-in-out infinite !important; }
+  .bigstar__shine { animation: bigstar-shine 4.2s ease-in-out 1s infinite !important; }
+}
+/* The gradient-ink numbers paint only inside their own box; in a tight
+   .stat__row (globe, star) the last glyph's overhang got clipped. Give the
+   paint box room on the right without moving the layout. */
+.proof__panel .stat__row .stat__n { padding-right: .14em; margin-right: -.14em; padding-left: .04em; margin-left: -.04em; }
