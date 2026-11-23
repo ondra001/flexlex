@@ -13,14 +13,17 @@
        gives shared links a tidy look instead of a bare URL. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FlexLex" />
-  <meta property="og:title" content="Shared FlexLex set" />
-  <meta property="og:description" content="Tap to open this vocabulary set in FlexLex — free, offline, no account needed." />
-  <meta property="og:image" content="https://flexlex.app/og-image.png" />
+  <meta property="og:title" content="A vocabulary set, shared with you" />
+  <meta property="og:description" content="Opens in FlexLex, or study it right here in your browser. Free, offline, no account." />
+  <meta property="og:image" content="https://flexlex.app/s/og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FlexLex: a vocabulary set, shared with you" />
   <meta property="og:url" content="https://flexlex.app/s" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shared FlexLex set" />
+  <meta name="twitter:title" content="A vocabulary set, shared with you" />
   <meta name="twitter:description" content="Tap to open this vocabulary set in FlexLex." />
-  <meta name="twitter:image" content="https://flexlex.app/og-image.png" />
+  <meta name="twitter:image" content="https://flexlex.app/s/og-share.png" />
   <meta name="theme-color" content="#0F1218" />
   <!-- Theme first, synchronously: it stamps data-theme before any paint. -->
   <script src="/theme.js?v=2026112202"></script>
@@ -53,6 +56,7 @@
       color: var(--accent); font-size: .74rem; font-weight: 800;
       letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px;
     }
+    .ss-kicker .ss-by { text-transform: none; letter-spacing: .01em; font-size: .84rem; }
     .ss-kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .ss-hero { padding: 28px 26px 24px; }
     .ss-hero .set-name { font-size: clamp(1.7rem, 5vw, 2.4rem); text-wrap: balance; }
@@ -432,7 +436,7 @@
     // Mirror of lib/features/share/share_link_format.dart. This page always
     // ships the newest decoder, so it is the safety net: even a link an
     // installed app can't yet parse can still be viewed and downloaded here.
-    const MAX_SUPPORTED_ENVELOPE = 1;
+    const MAX_SUPPORTED_ENVELOPE = 2;
     const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.flexlex.app';
 
     async function decodeShareHash(hash) {
@@ -453,10 +457,20 @@
       } catch (e) { throw { kind: 'format' }; }
 
       try {
-        const ds = new DecompressionStream('gzip');
+        // Envelope 1: gzip of a JSON object. Envelope 2: raw DEFLATE of
+        // records joined by U+001E, fields by U+001F — header record
+        // [name, src, tgt, sa, by], then one [word, translation] per word.
+        // Extra trailing fields are ignored (forward compatible).
+        const ds = new DecompressionStream(envelope === 1 ? 'gzip' : 'deflate-raw');
         const stream = new Blob([bytes]).stream().pipeThrough(ds);
         const text = await new Response(stream).text();
-        return JSON.parse(text);
+        if (envelope === 1) return JSON.parse(text);
+        const recs = text.split('\u001e').map((r) => r.split('\u001f'));
+        const h = recs[0] || [];
+        return {
+          name: h[0] || '', src: h[1] || '', tgt: h[2] || '', sa: h[3] || '', by: h[4] || '',
+          words: recs.slice(1).map((f) => [f[0] || '', f[1] || '']),
+        };
       } catch (e) { throw { kind: 'format' }; }
     }
 
@@ -512,6 +526,8 @@
       const pairs = normalizePairs(payload.words);
       const root = document.getElementById('root');
       const name = payload.name || 'Shared set';
+      // The sharer's name, as typed in the app (optional). Plain text only.
+      const by = (typeof payload.by === 'string' ? payload.by : '').trim().slice(0, 40);
       const langs = [payload.src, payload.tgt].filter(Boolean).join(' → ');
       const typeable = pairs.filter((p) => p.word && p.translation).length;
       const rows = pairs.map((p) =>
@@ -524,7 +540,7 @@
         `<section class="card ss-hero">
            <div class="ss-top">
              <div class="ss-top__t">
-               <div class="ss-kicker">Shared with you</div>
+               <div class="ss-kicker">${by ? 'Shared by <span class="ss-by">' + esc(by) + '</span>' : 'Shared with you'}</div>
                <h1 class="set-name">${esc(name)}</h1>
                <div class="ss-meta">${langs ? '<span class="nb">' + esc(langs) + '</span> · ' : ''}<span class="nb">${pairs.length} word${pairs.length === 1 ? '' : 's'}</span></div>
              </div>
