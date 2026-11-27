@@ -187,7 +187,7 @@
       "Full backup and one-tap restore to a single file",
       "Automatic post-update backup written to the public Downloads folder",
       "Share a set as a link whose entire payload lives in the URL fragment, so no server ever sees it",
-      "Works fully offline with no account and no cloud sync"
+      "Works fully offline with no account; optional end-to-end encrypted sync between your own devices"
     ]
   }
   </script>
@@ -709,7 +709,7 @@
   <section class="section fband fband--teal" id="data">
     <div class="wrap">
       <div class="eyebrow">08 · Data, backup &amp; privacy</div>
-      <h2>Your words never leave your phone.</h2>
+      <h2>Your words stay yours.</h2>
       <p class="lede">There is no account system to leak, because there is no account system.</p>
 
       <div class="fpriv bento-vis" aria-hidden="true">
@@ -735,8 +735,8 @@
         <div class="fitem">
           <div class="fitem__ico" style="background:var(--cat-teal)"><span class="sym">cloud_off</span></div>
           <div>
-            <h3>No account. No cloud. No copy of your words anywhere.</h3>
-            <p>Sets, folders, words, progress and settings live in one local SQLite database. <b>No sign-up, no sync, no server-side copy</b> — not a setting, an architecture.</p>
+            <h3>No account. No readable copy of your words anywhere.</h3>
+            <p>Sets, folders, words, progress and settings live in one local SQLite database. <b>No sign-up and no readable server-side copy</b> — not a setting, an architecture. Want the same words on your tablet or computer? <b>Optional Sync</b> links your devices with a 6-digit code and encrypts everything on the device first, so the server only ever holds data it cannot read. It is off unless you turn it on.</p>
           </div>
         </div>
         <div class="fitem">
@@ -847,7 +847,7 @@
             <tr><th>AI</th><td>Google Gemini for Story mode only, via the user’s own free Google AI Studio key. Opt-in, and the only outbound path for user content.</td></tr>
             <tr><th>Gamification</th><td>Streaks, daily goal, XP and levels, 11 achievements, gems, hearts, spin wheel, reward chests, haptics, sound, local reminders, statistics.</td></tr>
             <tr><th>Personalisation</th><td>8 accent colours; light, dark and system themes; per-mode defaults; colour-coded folders.</td></tr>
-            <tr><th>Data model</th><td>Local SQLite (Drift). No account, no sync, no server-side copy. Additive-only migrations with pre-migration snapshots and an automatic post-update backup to Downloads.</td></tr>
+            <tr><th>Data model</th><td>Local SQLite (Drift). No account and no readable server-side copy; optional device sync is end-to-end encrypted (XChaCha20-Poly1305, key held only on the user's devices). Additive-only migrations with pre-migration snapshots and an automatic post-update backup to Downloads.</td></tr>
             <tr><th>Works offline</th><td>Everything except Story-mode generation — including translation, spell check, pronunciation and OCR.</td></tr>
           </tbody>
         </table>
@@ -891,7 +891,7 @@
       <div class="cta__trust">
         <span><span class="sym">person_off</span>No account</span>
         <span><span class="sym">cloud_off</span>Works offline</span>
-        <span><span class="sym">lock</span>Nothing leaves your phone</span>
+        <span><span class="sym">lock</span>Your words stay yours</span>
       </div>
     </div>
   </section>

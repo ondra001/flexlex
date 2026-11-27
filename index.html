@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FlexLex — Learn words. Remember them.</title>
-  <meta name="description" content="A free vocabulary app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, and spreadsheet import. Every feature is free, no account needed, and your words never leave your phone.">
+  <meta name="description" content="A free vocabulary app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, and spreadsheet import. Every feature is free, no account needed, and your words stay on your phone — or end-to-end encrypted if you sync your devices.">
   <link rel="canonical" href="https://flexlex.app/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="keywords" content="free flashcard app, vocabulary app, spaced repetition, SM-2, SRS, offline flashcards, OCR flashcards, handwriting OCR, Anki alternative, Android vocabulary app, no account language app">
@@ -105,7 +105,7 @@
       "Streaks, XP, levels, achievements, gems and hearts",
       "Full backup and one-tap restore, plus automatic post-update backup to Downloads",
       "Share a set as a link whose payload lives in the URL fragment, so no server sees it",
-      "Works fully offline with no account and no cloud sync"
+      "Works fully offline with no account; optional end-to-end encrypted sync between your own devices"
     ]
   }
   </script>
@@ -136,7 +136,7 @@
       {
         "@type": "Question",
         "name": "Does it work without internet?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlexLex stores everything locally on your device — no cloud sync, no server, no account. Your words are available on a plane or a mountain. The one exception is Story mode, which needs a connection to write the story; everything else, including tapping a word for a translation, runs on the phone." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlexLex stores everything locally on your device — no account, and no server that can read your words. Your words are available on a plane or a mountain. Story mode needs a connection to write the story, and optional Sync between your own devices needs one to sync — it is off by default and end-to-end encrypted, so the server only ever holds data it cannot read. Everything else, including tapping a word for a translation, runs on the phone." }
       },
       {
         "@type": "Question",
@@ -219,7 +219,7 @@
         <!-- The swash is a drawn stroke, not a border: it sits under the
              second line only, and draws itself in once on load. -->
         <h1 class="fx-words"><span class="wd" style="--w:0">Learn</span> <span class="wd" style="--w:1">words.</span><br><span class="hero__nb"><span class="wd" style="--w:2">Remember</span> <span class="wd" style="--w:3"><span class="swash">them.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></span></span></h1>
-        <p class="hero__sub">Nine study modes and spaced repetition that brings each word back on the day you’re about to forget it. Everything stays on your phone.</p>
+        <p class="hero__sub">Nine study modes and spaced repetition that brings each word back on the day you’re about to forget it. Everything lives on your phone.</p>
         <div class="hero__actions">
           <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg></a>
           <a href="/create/" class="btn btn--quiet">Build a set in your browser<svg class="btn--quiet__arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -236,7 +236,7 @@
         <p class="hero__assure">
           <span><span class="sym">person_off</span>No account</span>
           <span><span class="sym">cloud_off</span><em class="t-long">Works offline</em><em class="t-short">Offline</em></span>
-          <span><span class="sym">lock</span><em class="t-long">Nothing leaves your phone</em><em class="t-short">Private by design</em></span>
+          <span><span class="sym">lock</span><em class="t-long">Your words stay yours</em><em class="t-short">Private by design</em></span>
         </p>
       </div>
 
@@ -593,7 +593,7 @@
         <div class="fcard bento-card">
           <div class="fcard__ico" style="background:var(--cat-teal)"><span class="sym">cloud_off</span></div>
           <h3>Yours, on your device</h3>
-          <p>No account, no sync, no cloud. Back up to a file whenever you like — and it restores in one tap.</p>
+          <p>No account, no readable cloud copy. Back up to a file whenever you like — it restores in one tap — or turn on encrypted sync to keep your phone, tablet and computer in step.</p>
         </div>
       </div>
       <p class="note"><span class="sym">list_alt</span>That’s the short version — <a href="/features/">see every feature FlexLex has</a>, from the SM-2 scheduler to handwriting OCR.</p>
@@ -690,7 +690,7 @@
         <details class="faq__item">
           <summary class="faq__q"><span>Does it work without internet?</span><span class="sym">expand_more</span></summary>
           <div class="faq__a">
-            <p>Yes. FlexLex stores everything locally on your device — no cloud sync, no server, no account. Your words are available on a plane or a mountain. The one exception is Story mode, which needs a connection to write the story; everything else, including tapping a word for a translation, runs on the phone.</p>
+            <p>Yes. FlexLex stores everything locally on your device — no account, and no server that can read your words. Your words are available on a plane or a mountain. Story mode needs a connection to write the story, and optional Sync between your own devices needs one to sync — it is off by default and end-to-end encrypted, so the server only ever holds data it cannot read. Everything else, including tapping a word for a translation, runs on the phone.</p>
           </div>
         </details>
         <details class="faq__item">
@@ -775,7 +775,7 @@
       <div class="cta__trust">
         <span><span class="sym">person_off</span>No account</span>
         <span><span class="sym">cloud_off</span>Works offline</span>
-        <span><span class="sym">lock</span>Nothing leaves your phone</span>
+        <span><span class="sym">lock</span>Your words stay yours</span>
       </div>
     </div>
   </section>
