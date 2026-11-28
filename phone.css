@@ -2,16 +2,20 @@
    progress ring, the set name, "terms · learned · DE → EN", and the
    New / Learning / Know chips on a navy-blue glass card. A new file (own
    ?v= token) so the cached style.css / fx.css stay valid. */
-.pa__hero.pa__hero--ring {
+/* :root + .phone lift it over style.css's theme rules for .pa__hero. */
+:root .phone .pa__hero.pa__hero--ring {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 18px 18px 18px 16px;
   border-radius: 26px;
+  /* Sampled from the app: teal-navy on the left (behind the ring), deep
+     navy in the middle, a soft blue glow top right. */
   background:
-    radial-gradient(120% 140% at 85% 0%, rgba(120, 150, 230, .28), transparent 60%),
-    linear-gradient(135deg, #253463, #1B2547);
-  border: 1px solid rgba(160, 185, 255, .22);
+    radial-gradient(70% 120% at 92% 10%, rgba(64, 84, 140, .85), transparent 70%),
+    radial-gradient(60% 130% at 4% 70%, rgba(30, 72, 96, .95), transparent 72%),
+    #17213D;
+  border: 1px solid rgba(110, 128, 180, .45);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
   color: #fff;
 }
