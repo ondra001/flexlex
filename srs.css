@@ -134,3 +134,10 @@
    reaches the line. */
 .sx-jump { stroke: url(#sxStroke); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .3s ease; }
 .srs-curve.is-on .sx-jump { opacity: .85; transition: opacity .35s ease calc(var(--w, 1s) + 150ms); }
+/* One smooth sweep, left to right: every piece runs at the same speed and
+   starts where the previous one ended (--s); the markers are all there
+   from the start. */
+.srs-curve.is-on .sx-seg { transition: stroke-dashoffset var(--d) linear var(--s); }
+.srs-curve.is-on .sx-jump { opacity: .85; transition: opacity .12s linear var(--s); }
+.srs-curve.is-on .sx-tail { transition: opacity .5s ease var(--s); }
+.srs-curve.is-on .sx-area, .srs-curve.is-on .sx-next { transition-delay: 3.3s; }
