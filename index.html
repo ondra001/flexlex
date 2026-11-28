@@ -40,7 +40,7 @@
   <!-- Nunito + Inter: the exact pairing the app bundles (app_typography.dart) -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
   <!-- The app's own icon set, at its FILL/weight -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,devices,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,lock_open,mail,menu,notifications_active,palette,person_off,phone_iphone,photo_camera,pin,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,timer,toggle_off,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,lock_open,mail,menu,notifications_active,palette,person_off,phone_iphone,photo_camera,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,tablet_android,timer,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
   <!-- ?v= on every local css/js: Cloudflare hands visitors a 4-hour browser
        cache TTL for static assets, so a fix to a stylesheet would not reach
        anyone who had already loaded the old one. The HTML itself is only
@@ -603,9 +603,9 @@
 
   <!-- SYNC — optional, end-to-end encrypted, phone ⇄ tablet (2026-11-28).
        sync.js draws the stage: the two devices link with a one-time code
-       (first view only), then each dot is a set leaving one device, sealed
-       into ciphertext at the device's edge, held for a beat by a relay that
-       can only see the scramble, and read back on the other device. The
+       (first view only), then each dot is a set leaving one device, locked
+       into ciphertext on the device's bezel, held for a beat by a relay that
+       can only see the bytes, and unlocked on the other device's bezel. The
        activity log under it says the same in words; .sync__sr says it all
        for screen readers. The motion is decoration. -->
   <section class="section sync sec--stage" id="sync">
@@ -615,13 +615,13 @@
       <p class="lede">Turn on Sync and your sets, progress and streak follow you between your Android phone and tablet. Everything is locked on the device before it leaves, so the relay in the middle only ever carries scrambled data.</p>
 
       <div class="sync__stage" data-sync-stage>
-        <p class="sync__sr">Illustration: an Android phone shows a six-digit code, which is typed on an Android tablet to link the two. Both then show the same list of sets. When a set changes on one device, it is encrypted on that device, passes through a relay that only ever sees scrambled data, and is decrypted on the other device, which then shows the same progress. A log underneath lists each change as encrypted, relaying, then synced. The animation is sped up; in the app, changes go out within about 30 seconds.</p>
+        <p class="sync__sr">Illustration: an Android phone shows a six-digit code, which is typed on an Android tablet to link the two. Both then show the same list of sets. When a set changes on one device, it is encrypted on that device, passes through a relay that only ever sees scrambled data, and is decrypted on the other device, which then shows the same progress. A log underneath lists each change as encrypted, relaying, then synced. The animation is sped up; in the app, changes go out within about 30 seconds while you study and right away when you leave the app, and your other devices pick them up in the background every few minutes and whenever they open.</p>
         <div class="sync__sky" aria-hidden="true"></div>
         <svg class="sync__lines" aria-hidden="true" focusable="false"></svg>
 
         <div class="sync__dev sync__dev--phone" data-dev="phone" aria-hidden="true">
           <div class="sync__screen">
-            <div class="sync__status"><b>9:41</b><i></i></div>
+            <div class="sync__status"><b>14:27</b><i></i></div>
             <div class="sync__bar">
               <span class="sync__title">Your sets</span>
               <span class="sync__streak"><span class="sym">local_fire_department</span><b data-streak>12</b></span>
@@ -651,14 +651,14 @@
               <span class="sync__hex" data-hex>9f c2 7a e1<br>04 b8 3d a9<br>f0 5c e6 21</span>
             </span>
           </div>
-          <span class="sync__pill"><span class="sym">lock</span>Relay <i>·</i> sees only ciphertext</span>
+          <span class="sync__pill"><span class="sym">lock</span>Relay <i>·</i> sees only scrambled data</span>
         </div>
 
         <div class="sync__dev sync__dev--tablet" data-dev="tablet" aria-hidden="true">
           <div class="sync__screen">
             <div class="sync__rail"><i class="on"></i><i></i><i></i><i></i></div>
             <div class="sync__main">
-              <div class="sync__status"><b>9:41</b><i></i></div>
+              <div class="sync__status"><b>14:27</b><i></i></div>
               <div class="sync__bar">
                 <span class="sync__title">Your sets</span>
                 <i class="sync__brk"></i>
@@ -683,7 +683,7 @@
           <div class="sync__log-h">
             <span class="sync__log-t"><i class="sync__live"></i>Sync activity</span>
             <span class="sync__log-c">What the relay sees</span>
-            <span class="sync__log-n"><span class="sym">devices</span>2 of 5 devices linked</span>
+            <span class="sync__log-n"><span class="sym">tablet_android</span><span data-linked>2 of 5 devices linked</span></span>
           </div>
           <ol class="sync__feed"></ol>
           <p class="sync__cap"><span class="sym">timer</span><span><b>Sped up for the demo.</b> In the app, changes go out within about 30 seconds while you study, and right away when you leave the app. Your other devices pick them up in the background every few minutes, and whenever they open.</span></p>
@@ -691,10 +691,10 @@
       </div>
 
       <ol class="sync__facts">
-        <li><span class="sync__fn">01</span><span class="sync__fi"><span class="sym">toggle_off</span></span><div><h3>Off until you turn it on</h3><p>No account and no email. Without Sync, nothing leaves your device.</p></div></li>
-        <li><span class="sync__fn">02</span><span class="sync__fi"><span class="sym">pin</span></span><div><h3>Linked with a 6-digit code</h3><p>Type a one-time code on the new device. Up to five devices.</p></div></li>
-        <li><span class="sync__fn">03</span><span class="sync__fi"><span class="sym">lock</span></span><div><h3>Encrypted on the device</h3><p>XChaCha20-Poly1305. The key never leaves your devices; the relay can’t read a word.</p></div></li>
-        <li><span class="sync__fn">04</span><span class="sync__fi"><span class="sym">key</span></span><div><h3>Recovery words</h3><p>Lose every device and a short list of words brings your sync back.</p></div></li>
+        <li><h3><span class="sync__fn" aria-hidden="true">01</span>Off until you turn it on</h3><p>No account and no email. Without Sync, your sets and progress stay on this device.</p></li>
+        <li><h3><span class="sync__fn" aria-hidden="true">02</span>Linked with a 6-digit code</h3><p>Type a one-time code on the new device. Up to five devices.</p></li>
+        <li><h3><span class="sync__fn" aria-hidden="true">03</span>Encrypted on the device</h3><p>XChaCha20-Poly1305. The key never leaves your devices; the relay can’t read a word.</p></li>
+        <li><h3><span class="sync__fn" aria-hidden="true">04</span>Recovery words</h3><p>Lose every device and a short list of words brings your sync back.</p></li>
       </ol>
       <p class="note sync__note"><span class="sym">sync</span><span>Sets, folders, words, study progress, your streak and daily stats, and settings sync. Pictures don’t sync yet, and gems, hearts and Pro are never synced.</span></p>
     </div>
