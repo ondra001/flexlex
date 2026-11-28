@@ -65,6 +65,7 @@
   <link rel="stylesheet" href="/system.css?v=2026112202">
   <link rel="stylesheet" href="/sync.css?v=2026112801">
   <link rel="stylesheet" href="/chap.css?v=2026112801">
+  <link rel="stylesheet" href="/phone.css?v=2026112801">
 
   <!-- ── Structured data ────────────────────────────────────────────────
        The app itself, the site, and the FAQ below — so search engines and
@@ -286,11 +287,16 @@
             </div>
 
             <div class="pa__page">
-              <div class="pa__hero">
-                <div class="pa__hero-name">German — B1</div>
-                <div class="pa__hero-meta">128 terms · 79 learned</div>
-                <div class="pa__prog"><i></i></div>
-                <div class="pa__hero-pct">62% learned</div>
+              <div class="pa__hero pa__hero--ring">
+                <div class="pa__ring" style="--p:.62">
+                  <svg viewBox="0 0 78 78"><defs><linearGradient id="pa-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7EE8D8"/><stop offset="1" stop-color="#3FBFAE"/></linearGradient></defs><circle class="trk" cx="39" cy="39" r="32"/><circle class="val" cx="39" cy="39" r="32"/></svg>
+                  <b>62%</b>
+                </div>
+                <div class="pa__hero-body">
+                  <div class="pa__hero-name">German — B1</div>
+                  <div class="pa__hero-meta">128 terms · 79 learned · DE → EN</div>
+                  <div class="pa__chips"><span>New 12</span><span>Learning 37</span><span>Know 79</span></div>
+                </div>
               </div>
 
               <div class="pa__review"><span>Review due cards</span><b>8</b></div>
@@ -304,7 +310,7 @@
                 <span class="pa__pill">AI</span>
               </div>
 
-              <div class="pa__section">Study modes</div>
+              <div class="pa__section pa__section--caps">Study modes</div>
 
               <div class="pa__grid">
                 <div class="tile pa__tile c-green" data-mode="flashcards"><div class="tile-ico"><span class="sym">style</span></div><div class="tile-l">Flashcards</div></div>

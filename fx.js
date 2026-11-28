@@ -581,7 +581,7 @@
   // Also exposed as window.FlexLexIcons(root) for markup drawn later (/s
   // renders its set only after decoding the link).
   function chipify(scope) {
-  (scope || document).querySelectorAll('.modes .tile-ico > .sym, .fcard__ico > .sym, .fitem__ico > .sym, .fw__ico > .sym, .ss-ico > .sym').forEach(function (s) {
+  (scope || document).querySelectorAll('.modes .tile-ico > .sym, .pa__tile .tile-ico > .sym, .fcard__ico > .sym, .fitem__ico > .sym, .fw__ico > .sym, .ss-ico > .sym').forEach(function (s) {
     var chip = s.parentNode;
     var key = chip.getAttribute('data-ic') || s.textContent.trim(), d = ICONS[key];
     if (!d) return;
