@@ -33,7 +33,9 @@
     radial-gradient(closest-side at 30% 60%, rgba(18, 182, 243, .06), transparent 70%);
   pointer-events: none;
 }
-.sync > .wrap { position: relative; }
+/* A size container, so the log inside the (wider) stage can line its
+   edges up with the text column (see .sync__log). */
+.sync > .wrap { position: relative; container-type: inline-size; }
 .sync > .wrap > .lede { margin-bottom: clamp(30px, 3.6vw, 48px); text-wrap: balance; }
 
 .sync__sr {
@@ -53,7 +55,9 @@
      (the tablet is the wider of the two). */
   grid-template-columns: var(--sy-ph) minmax(var(--sy-rl), 1fr) var(--sy-tb);
   grid-template-areas: "phone relay tablet" "log log log";
-  align-items: center;        /* phone, relay core and tablet share one centre line */
+  align-items: center;
+  /* Phone and tablet stand on one floor (their bottoms align); the relay
+     core keeps the middle. */
   gap: 44px clamp(12px, 1.6vw, 24px);
   padding: 50px var(--sy-pi) 26px;
   border-radius: 32px;
@@ -166,6 +170,8 @@
   position: absolute; inset: 0;
   pointer-events: none;
   z-index: 6;
+  /* Text swaps in the tags never invalidate layout outside this layer. */
+  contain: layout paint;
 }
 
 /* ── Devices ───────────────────────────────────────────────────────── */
@@ -190,12 +196,12 @@
   background: linear-gradient(115deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, 0) 32%);
   pointer-events: none;
 }
-.sync__dev--phone { grid-area: phone; width: 208px; height: var(--sy-phh); justify-self: center; }
+.sync__dev--phone { grid-area: phone; width: 208px; height: var(--sy-phh); justify-self: center; align-self: end; }
 .sync__dev--tablet {
   grid-area: tablet;
   width: 540px; height: 356px;
   border-radius: 26px; padding: 11px;
-  justify-self: center;
+  justify-self: center; align-self: end;
 }
 .sync__dev--tablet::after { inset: 11px; border-radius: 16px; }
 .sync__screen {
@@ -237,9 +243,9 @@
 .sync__dev--tablet .sync__cam { top: 50%; left: 4px; margin: -3px 0 0; width: 6px; height: 6px; }
 .sync__label {
   position: absolute;
-  /* Both devices are centred on one line, so the labels share one
-     baseline: just under the phone, the taller of the two. */
-  left: 50%; top: calc(50% + var(--sy-phh) / 2 + 14px);
+  /* Each label hangs from its own device; both devices share one floor,
+     so the labels share one baseline too. */
+  left: 50%; top: calc(100% + 16px);
   transform: translateX(-50%);
   font: 600 .66rem/1 'Inter', system-ui, sans-serif;
   letter-spacing: .18em; text-transform: uppercase;
@@ -298,6 +304,23 @@
   pointer-events: none;
 }
 .sync__streak.is-hit::after { animation: sy-ring 1s ease-out; }
+/* Its own +1, floating up off the chip as the new day lands. */
+.sync__streak::before {
+  content: '+1';
+  position: absolute; left: 50%; top: 0;
+  font: 900 10px/1 'Nunito', system-ui, sans-serif;
+  color: #FFB054;
+  opacity: 0;
+  transform: translate(-50%, -2px);
+  pointer-events: none;
+}
+.sync__streak.is-hit::before { animation: sy-plus1 1.1s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sy-plus1 {
+  0%   { opacity: 0; transform: translate(-50%, 0); }
+  20%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -14px); }
+}
 @keyframes sy-ring {
   0%   { opacity: 0; transform: scale(.9); }
   20%  { opacity: 1; transform: scale(1.08); }
@@ -501,9 +524,14 @@
   background: linear-gradient(180deg, #1A202B, #141922);
   box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .16), inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 30px -12px rgba(0, 0, 0, .85);
 }
-.sync__dev--tablet .sync__pair-card { width: auto; padding: 14px 20px 13px; gap: 10px; }
-.sync__list { transition: opacity .45s ease .26s; }
-.sync__stage.is-pairing .sync__list { opacity: .25; transition: none; }
+.sync__dev--tablet .sync__pair-card { width: 100%; padding: 14px 20px 13px; gap: 10px; }
+/* The sheet starts right under the state chip, so it covers the first
+   rows outright (no row edge peeks out above it); the sets behind it dim
+   and sink a little. */
+.sync__pair.sync__pair--show { top: var(--list-top, 92px); bottom: auto; padding: 0 10px; align-items: flex-start; }
+.sync__pair.sync__pair--enter { top: var(--list-top, 60px); bottom: auto; padding: 0 14px; align-items: flex-start; }
+.sync__list { transition: opacity .45s ease .26s, transform .45s ease .26s; }
+.sync__stage.is-pairing .sync__list { opacity: .18; transform: translateY(6px); transition: none; }
 .sync__stage.is-pairing .sync__pair {
   opacity: 1; visibility: visible; transform: none;
   transition: none;
@@ -517,6 +545,7 @@
 .sync__pair-s {
   display: inline-flex; align-items: center; gap: 5px;
   max-width: 22ch;
+  text-wrap: balance;
   font: 500 10px/1.4 'Inter', system-ui, sans-serif;
   color: #8D94A8;
 }
@@ -729,9 +758,11 @@
    its set's colour outside the glass. */
 .sp.is-lock .sp__dot::before, .sp.is-lock .sp__lock, .sp.is-lock .sp__lbl { transition-duration: 0s; }
 .sp.is-open .sp__dot { animation: sy-dpop .32s cubic-bezier(.3, 1.6, .5, 1); }
+/* Passing the relay: the dot shrinks while it is near the core. */
+.sp.is-dot.is-near .sp__dot { transform: scale(.6); }
 @keyframes sy-dpop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
 /* In the relay: the dot sinks into the core, which shows its bytes. */
-.sp.is-rest .sp__dot { opacity: 0; transform: scale(.3); transition: opacity .2s ease, transform .26s ease; }
+.sp.is-dot.is-rest .sp__dot { opacity: 0; transform: scale(.3); transition: opacity .2s ease, transform .26s ease; }
 .sp__ring {
   width: 44px; height: 44px;
   border-radius: 50%;
@@ -758,12 +789,30 @@
 .sp.is-tl .sp__seal { transform: translate(calc(-100% + 13px), -100%) translateY(-8px) scale(.6); }
 .sp.is-tr .sp__seal { transform: translate(-13px, -100%) translateY(-8px) scale(.6); }
 /* ...and rides up on the row's top edge, clear of the set's name. */
-.sp.is-seal.is-tl .sp__seal { transform: translate(calc(-100% + 13px), -100%) translateY(-21px); }
-.sp.is-seal.is-tr .sp__seal { transform: translate(-13px, -100%) translateY(-21px); }
+.sp.is-seal.is-tl .sp__seal { transform: translate(calc(-100% + 13px), -100%) translateY(calc(-21px - var(--ty, 0px))); }
+.sp.is-seal.is-tr .sp__seal { transform: translate(-13px, -100%) translateY(calc(-21px - var(--ty, 0px))); }
+/* Read back on arrival (wide): beside the dot, on the side that faces
+   away from the receiver, so it never covers the screen's UI. */
+.sp.is-ol .sp__seal { transform: translate(calc(-100% - 10px), -50%) scale(.6); transform-origin: 100% 50%; }
+.sp.is-or .sp__seal { transform: translate(10px, -50%) scale(.6); transform-origin: 0 50%; }
+.sp.is-seal.is-ol .sp__seal { transform: translate(calc(-100% - 19px), -50%); }
+.sp.is-seal.is-or .sp__seal { transform: translate(19px, -50%); }
+/* No room beside it (the relay is close): under the dot instead. */
+.sp.is-bl .sp__seal { transform: translate(calc(-100% + 13px), 8px) scale(.6); transform-origin: 100% 0; }
+.sp.is-br .sp__seal { transform: translate(-13px, 8px) scale(.6); transform-origin: 0 0; }
+.sp.is-seal.is-bl .sp__seal { transform: translate(calc(-100% + 13px), calc(21px + var(--ty, 0px))); }
+.sp.is-seal.is-br .sp__seal { transform: translate(-13px, calc(21px + var(--ty, 0px))); }
 .sp.is-seal.is-in .sp__seal { opacity: 0; transform: translate(-50%, -100%) translateY(-8px) scale(.6); }
 /* Plaintext (still on a device): the set's colour and white type. */
 .sp.is-plain .sp__seal { background: rgba(14, 17, 24, .94); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent), 0 8px 16px -8px #000; }
 .sp.is-plain .sp__txt { color: #fff; }
+/* The wipe colours as it goes: while sealing, what has been converted is
+   ciphertext teal; while it is read back, what has been converted is
+   white and the rest is still teal. The noise band is dim teal. */
+.sp.is-plain .m-to { color: var(--sy-cipher); }
+.sp.is-open.is-plain .sp__txt { color: var(--sy-cipher); }
+.sp.is-open .m-to { color: #fff; }
+.sp .m-n { color: rgba(94, 234, 212, .6); }
 .sp__txt {
   display: block;
   overflow: hidden;
@@ -773,6 +822,7 @@
 }
 .sp__trail {
   position: absolute; left: 0; top: 0;
+  will-change: transform, opacity;
   width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
   background: var(--c);
@@ -784,6 +834,9 @@
 .sync__log {
   grid-area: log;
   position: relative;
+  /* The stage breaks out of the text column; the log's card comes back to
+     the column's edges, the same as the facts' hairlines below it. */
+  margin-inline: max(0px, calc((min(1240px, 100vw - 64px) - 100cqw) / 2 - var(--sy-pi)));
   z-index: 3;
   align-self: stretch;
   padding: 16px 16px 14px;
@@ -890,6 +943,18 @@
 .sync__ev-st[data-st="relay"] { color: #6FD3FF; background: rgba(18, 182, 243, .12); box-shadow: inset 0 0 0 1px rgba(18, 182, 243, .3); }
 .sync__ev-st[data-st="relay"] .sym { animation: sy-spin 1.1s linear infinite; }
 .sync__ev-st[data-st="done"]  { color: #7FD483; background: rgba(67, 160, 71, .13); box-shadow: inset 0 0 0 1px rgba(67, 160, 71, .3); }
+.sync__ev-st[data-st="on"], .sync__ev-st[data-st="step"] { color: #A9DCD5; background: rgba(94, 234, 212, .07); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .2); }
+.sync__ev-st[data-st="linked"] { color: var(--sy-cipher); background: rgba(94, 234, 212, .1); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .28); }
+/* An empty slot: a quiet skeleton row, so the log always reads as three. */
+.sync__ev.is-skel .sync__ev-tile { background: rgba(255, 255, 255, .04); }
+.sync__ev.is-skel .sync__ev-main b, .sync__ev.is-skel .sync__ev-main span {
+  display: block; height: 8px; border-radius: 4px;
+  background: rgba(255, 255, 255, .06);
+}
+.sync__ev.is-skel .sync__ev-main b { width: 46%; max-width: 150px; }
+.sync__ev.is-skel .sync__ev-main span { width: 72%; max-width: 230px; height: 6px; background: rgba(255, 255, 255, .045); }
+.sync__ev.is-skel .sync__ev-relay { height: 6px; width: 60%; border-radius: 3px; background: rgba(255, 255, 255, .035); }
+.sync__ev.is-skel .sync__ev-st { width: 74px; height: 24px; padding: 0; border: 1px dashed rgba(255, 255, 255, .4); opacity: .4; box-sizing: border-box; }
 .sync__ev-st.is-new { animation: sy-pop .4s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes sy-pop { 0% { transform: scale(.82); opacity: .4; } 100% { transform: none; opacity: 1; } }
 .sync__cap {
@@ -982,18 +1047,32 @@
 }
 
 /* Side by side, compact (the arch layout below 960 sizes its own). */
+/* 1100–1179: the full-size tablet would crowd the stage; trim it. */
+@media (max-width: 1179px) and (min-width: 960px) {
+  /* A smaller relay leaves room beside it for a tag read at a bezel. */
+  .sync { --sy-core: 84px; }
+}
+@media (max-width: 1179px) and (min-width: 1100px) {
+  .sync__stage { --sy-ph: 220px; --sy-tb: 470px; --sy-rl: 200px; }
+  .sync__dev--phone { width: 220px; }
+  .sync__dev--tablet { width: 470px; height: 320px; }
+  .sync__dev--tablet .sync__list { gap: 5px; }
+  .sync__dev--tablet .sync__row { grid-template-columns: 34px minmax(0, 1fr) 120px auto; padding: 8px 14px 8px 10px; }
+}
 @media (max-width: 1099px) and (min-width: 960px) {
-  .sync__dev--phone { width: 190px; }
+  /* A phone wide enough for "Das Wetter", the tablet a little narrower. */
+  .sync__stage { --sy-ph: 220px; --sy-tb: 460px; --sy-rl: 200px; column-gap: 12px; }
+  .sync__dev--phone { width: 220px; }
   .sync__dev--phone .sync__list { gap: 4px; }
   .sync__dev--phone .sync__row { padding: 7px 9px 7px 8px; }
-  .sync__dev--tablet { width: 440px; height: 300px; }
+  .sync__dev--tablet { width: 460px; height: 304px; }
   .sync__dev--tablet .sync__list { gap: 5px; }
   .sync__dev--tablet .sync__row { grid-template-columns: 30px minmax(0, 1fr) 96px auto; padding: 7px 12px 7px 9px; }
   .sync__dev--tablet .sync__tile { width: 30px; height: 30px; border-radius: 9px; font-size: 10.5px; }
 }
 @media (max-width: 1023px) and (min-width: 960px) {
-  .sync__stage { --sy-tb: 410px; column-gap: 12px; }
-  .sync__dev--tablet { width: 410px; height: 294px; }
+  .sync__stage { --sy-tb: 430px; column-gap: 12px; }
+  .sync__dev--tablet { width: 430px; height: 294px; }
   .sync__dev--tablet .sync__row { grid-template-columns: 30px minmax(0, 1fr) 80px auto; }
 }
 
@@ -1037,10 +1116,10 @@
   .sync__dev--tablet .sync__streak--bar { display: inline-flex; }
   .sync__dev--tablet .sync__streak--rail { display: none; }
   .sync__streak .sym { font-size: 11px; }
-  .sync__state, .sync__dev--tablet .sync__bar .sync__state { margin: 0 8px 6px; padding: 3px 6px 3px 4px; font-size: 7.5px; gap: 3px; }
+  .sync__state, .sync__dev--tablet .sync__bar .sync__state { margin: 0 8px 6px; padding: 3px 6px 3px 4px; font-size: 8.5px; gap: 3px; }
   .sync__dev--tablet .sync__bar .sync__state { order: 3; margin: 2px 0 2px; }
   .sync__brk { display: block; order: 2; flex-basis: 100%; height: 0; }
-  .sync__state .sym { font-size: 10px; }
+  .sync__state .sym { font-size: 11px; }
 
   .sync__list, .sync__dev--tablet .sync__list { padding: 0 6px; gap: 4px; }
   .sync__row, .sync__dev--tablet .sync__row {
@@ -1068,6 +1147,8 @@
 
   .sync__pair { padding: 20px 4px 22px; }
   .sync__dev--tablet .sync__pair { padding: 20px 5px 6px; }
+  .sync__pair.sync__pair--show { padding: 0 6px; }
+  .sync__pair.sync__pair--enter { padding: 0 6px; }
   .sync__pair-card, .sync__dev--tablet .sync__pair-card { width: 100%; gap: 7px; padding: 9px 5px 8px; border-radius: 11px; }
   .sync__pair-h { font-size: 10.5px; gap: 4px; }
   .sync__pair-h .sym { font-size: 12px; }
@@ -1084,6 +1165,10 @@
   .sp__lbl { font-size: 7.5px; }
   .sp__seal { padding: 3px 5px; border-radius: 6px; }
   .sp__txt { font-size: 9px; }
+  /* On the arch the tag lies over its own row (it names it), just under
+     the device's state chip, never on it. */
+  .sync__stage.is-arch .sp.is-tl .sp__seal { transform: translate(calc(-100% + 11px), -100%) translateY(0) scale(.6); }
+  .sync__stage.is-arch .sp.is-seal.is-tl .sp__seal { transform: translate(calc(-100% + 11px), -100%) translateY(-3px); }
 
   .sync__log { padding: 12px 8px 10px; border-radius: 16px; }
   .sync__log-h { padding: 0 6px 10px; }
@@ -1114,7 +1199,8 @@
   /* A real tablet viewport: a bigger relay, and type you can read at 1x. */
   .sync { --sy-core: 96px; --sy-pi: max(12px, calc((100% - 620px) / 2)); }
   .sync__orbit b { font-size: 8.5px; }
-  .sync__dev--phone { aspect-ratio: 1 / 1.5; }
+  .sync__stage { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); }
+  .sync__dev--phone { aspect-ratio: 1 / 1.9; }
   .sync__row, .sync__dev--tablet .sync__row {
     grid-template-columns: 28px minmax(0, 1fr) auto;
     padding: 8px 9px 9px 8px;
@@ -1138,6 +1224,8 @@
   .sync__facts { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; }
   .sync__facts li { padding-top: 16px; }
   .sync__note { max-width: none; }
+  /* "Sending · Receiving": no counts when both happen on a small phone. */
+  .sync__k { display: none; }
   /* The phone mock shows no count line here, so a set that just arrived
      keeps a steady ring while "Synced" is held. */
   .sync__dev--phone .sync__row.is-from::after { opacity: .75; transition: opacity .4s ease; }
