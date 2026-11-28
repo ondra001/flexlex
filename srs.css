@@ -1,0 +1,108 @@
+/* Spaced-repetition chart (home, Nov 2026). Memory fades after each review
+   toward the "you'd forget" line; each review lands just before it and the
+   gaps grow. fx.js §29 clones it from <template id="srs-curve"> and adds
+   .is-on when it scrolls into view (and lights the review cards in step,
+   460 ms apart — the same beat as --i below). */
+.srs-curve.sx {
+  padding: 18px 18px 10px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(18, 182, 243, .08), transparent 60%),
+    radial-gradient(70% 100% at 0% 100%, rgba(88, 204, 2, .07), transparent 60%),
+    var(--card);
+}
+.sx-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.sx-y { font: 800 9.5px 'Nunito', system-ui, sans-serif; letter-spacing: .14em; fill: #7C869B; }
+.sx-full { stroke: rgba(255, 255, 255, .08); stroke-dasharray: 2 5; }
+.sx-base { stroke: rgba(255, 255, 255, .12); }
+.sx-zone { fill: url(#sxZone); }
+.sx-forget { stroke: #FF6B81; stroke-opacity: .55; stroke-width: 1.3; stroke-dasharray: 5 5; }
+.sx-forget__t { font: 700 10px 'Inter', system-ui, sans-serif; fill: #FF8FA0; opacity: .85; }
+.sx-day { font: 700 10.5px 'Nunito', system-ui, sans-serif; fill: #AEB6C8; }
+.sx-day--next { fill: #6E7891; }
+
+/* The curve: drawn review by review. */
+.sx-seg {
+  fill: none; stroke: url(#sxStroke); stroke-width: 3.2;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 6px rgba(18, 205, 176, .35));
+  transition: stroke-dashoffset .35s ease;
+}
+.srs-curve.is-on .sx-seg {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .62s cubic-bezier(.45, .05, .35, 1) calc(var(--i) * 460ms);
+}
+/* A spark that keeps running along the line once it is drawn. */
+.sx-glint {
+  fill: none; stroke: #E9FFFB; stroke-width: 3.4; stroke-linecap: round;
+  stroke-dasharray: .05 .95; stroke-dashoffset: .05;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #5EEAD4);
+}
+.srs-curve.is-on .sx-glint {
+  animation: sx-glint 2.4s linear calc(2000ms + var(--i) * 600ms) infinite;
+}
+@keyframes sx-glint {
+  0% { stroke-dashoffset: .05; opacity: 0; }
+  8% { opacity: .9; }
+  85% { opacity: .9; }
+  100% { stroke-dashoffset: -.95; opacity: 0; }
+}
+.sx-area { fill: url(#sxFill); opacity: 0; transition: opacity .4s ease; }
+.srs-curve.is-on .sx-area { opacity: 1; transition: opacity .9s ease 1500ms; }
+
+/* What happens without the review: the curve keeps falling, dashed, red. */
+.sx-tail {
+  fill: none; stroke: #FF6B81; stroke-width: 1.6; stroke-linecap: round;
+  stroke-dasharray: 3 4; opacity: 0;
+  transition: opacity .3s ease;
+}
+.srs-curve.is-on .sx-tail { opacity: .55; transition: opacity .5s ease calc(var(--i) * 460ms + 520ms); }
+
+/* Review markers: a ✕ for the first try, ✓ after. */
+.sx-mark .sx-dot { fill: #43A047; stroke: #0F1218; stroke-width: 2.5; }
+.sx-mark--miss .sx-dot { fill: #F2994A; }
+.sx-mark .sx-halo { fill: none; stroke: #5BD17A; stroke-width: 2; opacity: 0; }
+.sx-mark--miss .sx-halo { stroke: #F2994A; }
+.sx-ic { fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.sx-ic--dim { stroke: #8E98AE; stroke-width: 1.8; }
+.sx-mark > * { transform-box: view-box; }
+.sx-mark { opacity: 0; transition: opacity .3s ease; }
+.sx-mark .sx-dot, .sx-mark .sx-ic { transform: scale(.4); transform-origin: 0 0; transition: transform .3s ease; }
+.srs-curve.is-on .sx-mark { opacity: 1; transition: opacity .15s ease calc(var(--i) * 460ms); }
+.srs-curve.is-on .sx-mark .sx-dot, .srs-curve.is-on .sx-mark .sx-ic {
+  transform: none;
+  transition: transform .5s cubic-bezier(.3, 1.8, .5, 1) calc(var(--i) * 460ms);
+}
+.srs-curve.is-on .sx-mark .sx-halo { animation: sx-halo 1s ease-out calc(var(--i) * 460ms) 1 both; }
+@keyframes sx-halo {
+  0% { opacity: .9; transform: scale(.6); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+.sx-mark .sx-halo { transform-origin: 0 0; }
+
+/* The next review: a hollow clock, breathing. */
+.sx-next { opacity: 0; transition: opacity .3s ease; }
+.sx-next__ring { fill: #141821; stroke: #5D6880; stroke-width: 1.8; stroke-dasharray: 3 3; }
+.srs-curve.is-on .sx-next { opacity: 1; transition: opacity .5s ease 1900ms; }
+.srs-curve.is-on .sx-next__ring { animation: sx-spin 9s linear 2s infinite; transform-origin: 0 0; }
+@keyframes sx-spin { to { transform: rotate(360deg); } }
+
+/* The growing gaps under the axis. */
+.sx-gap__line { stroke: rgba(255, 255, 255, .16); stroke-width: 1.4; stroke-linecap: round; }
+.sx-gap__pill { fill: #1B2130; stroke: rgba(255, 255, 255, .12); }
+.sx-gap__t { font: 800 9.5px 'Nunito', system-ui, sans-serif; fill: #C9D0DF; }
+.sx-gap:nth-child(n) { opacity: 0; transition: opacity .3s ease; }
+.srs-curve.is-on .sx-gap { opacity: 1; transition: opacity .4s ease calc(var(--i) * 460ms + 300ms); }
+.sx-gap:last-of-type .sx-gap__pill { stroke: rgba(18, 182, 243, .45); }
+
+@media (max-width: 560px) {
+  .srs-curve.sx { padding: 12px 10px 6px; }
+  .sx-day { font-size: 12px; }
+  .sx-gap__t { font-size: 11px; }
+  .sx-forget__t { font-size: 11.5px; }
+}
+.sx-tail { stroke-width: 1.8; }
+.srs-curve.is-on .sx-tail { opacity: .8; }
+.sx-tail__x { fill: #FF6B81; stroke: none; }
