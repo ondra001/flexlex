@@ -45,15 +45,18 @@
   // A wipe from one text to another, left to right: what has been passed is
   // the target, a short band of hex noise is the scrambling edge, the rest
   // is still the source. q runs 0 → 1; both texts are the same width.
+  // Returned as HTML: the converted run is wrapped in .m-to and the noise
+  // band in .m-n, so each part takes its own colour (ciphertext teal while
+  // sealing, white while it is read back).
   var BAND = 3;
   function morph(from, to, q) {
-    var n = to.length, k = Math.floor(q * (n + BAND)), out = '';
+    var n = to.length, k = Math.floor(q * (n + BAND)), a = '', b = '', c = '';
     for (var i = 0; i < n; i++) {
-      if (i < k - BAND) out += to[i];
-      else if (i < k) out += from[i] === ' ' && to[i] === ' ' ? ' ' : HEX[(Math.random() * 16) | 0];
-      else out += from[i];
+      if (i < k - BAND) a += to[i];
+      else if (i < k) b += from[i] === ' ' && to[i] === ' ' ? ' ' : HEX[(Math.random() * 16) | 0];
+      else c += from[i];
     }
-    return out;
+    return (a ? '<span class="m-to">' + a + '</span>' : '') + (b ? '<span class="m-n">' + b + '</span>' : '') + c;
   }
   // Restart a one-shot CSS animation without a forced reflow: drop the class
   // now, add it back next frame (the style recalc in between restarts it).
@@ -99,7 +102,7 @@
       };
     });
     devs[k] = {
-      key: k, el: el, rows: rows,
+      key: k, el: el, rows: rows, screen: el.querySelector('.sync__screen'), list: list,
       state: el.querySelector('[data-state]'),
       stateText: el.querySelector('[data-state-text]'),
       stateIco: el.querySelector('[data-state] .sym'),
@@ -130,8 +133,8 @@
     if (key === d.mode) return;
     d.mode = key;
     var busy = mode !== 'idle';
-    d.stateText.textContent = mode === 'link' ? 'Linking…' :
-      mode === 'both' ? 'Sending ' + d.sending + ' · Receiving ' + d.receiving :
+    d.stateText.innerHTML = mode === 'link' ? 'Linking…' :
+      mode === 'both' ? 'Sending<span class="sync__k"> ' + d.sending + '</span> · Receiving<span class="sync__k"> ' + d.receiving + '</span>' :
       mode === 'send' ? 'Sending ' + changes(d.sending) :
       mode === 'recv' ? 'Receiving ' + changes(d.receiving) : 'Up to date';
     d.stateIco.textContent = mode === 'link' ? 'link' : busy ? 'sync' : 'check_circle';
@@ -167,9 +170,16 @@
     link:  { ico: 'link',         txt: 'Linking' },
     enc:   { ico: 'lock',         txt: 'Encrypted' },
     relay: { ico: 'sync',         txt: 'Relaying' },
-    done:  { ico: 'check_circle', txt: 'Synced' }
+    done:  { ico: 'check_circle', txt: 'Synced' },        // a change has arrived
+    on:    { ico: 'check_circle', txt: 'On' },            // Sync itself, not a change
+    linked:{ ico: 'link',         txt: 'Linked' },
+    step:  { ico: 'check_circle', txt: 'In step' }
   };
+  // An empty slot in the log still reads as a row (a quiet skeleton).
+  var SKEL = '<li class="sync__ev is-skel"><span class="sync__ev-tile"></span><span class="sync__ev-main"><b></b><span></span></span>' +
+    '<span class="sync__ev-relay"></span><span class="sync__ev-st"></span></li>';
   function evHtml(e) {
+    if (e.skel) return SKEL;
     var st = ST[e.st], tile, name, sub, c, cs;
     if (e.sys) {
       c = 'var(--sy-cipher)'; cs = 'rgba(94,234,212,.12)';
@@ -187,7 +197,7 @@
     }
     // The relay column is only ever bytes: the relay never sees a name.
     // It runs to the column's edge and fades out there.
-    var relay = e.hex ? '<span class="sym">lock</span><code>' + e.hex + '</code>' : '<code class="is-none">nothing to relay</code>';
+    var relay = e.hex ? '<span class="sym">lock</span><code>' + e.hex + '</code>' : '<code class="is-none">' + (e.none || 'nothing to relay') + '</code>';
     return '<li class="sync__ev" style="--c:' + c + ';--cs:' + cs + '">' +
       '<span class="sync__ev-tile">' + tile + '</span>' +
       '<span class="sync__ev-main"><b>' + name + '</b><span>' + sub + '</span></span>' +
@@ -257,13 +267,16 @@
     function rel(r) {
       return { l: (r.left - sr.left) / k, t: (r.top - sr.top) / k, r: (r.right - sr.left) / k, b: (r.bottom - sr.top) / k };
     }
-    var g = { w: stage.offsetWidth, h: stage.offsetHeight, rows: {}, tiles: {}, streak: {}, rel: rel, lanes: {} };
+    var g = { w: stage.offsetWidth, h: stage.offsetHeight, rows: {}, tiles: {}, streak: {}, scr: {}, rel: rel, lanes: {} };
     var nr = rel(relayNode.getBoundingClientRect());
     g.R = { x: (nr.l + nr.r) / 2, y: (nr.t + nr.b) / 2 };
     g.nodeR = (nr.r - nr.l) / 2;
     g.coreR = core.offsetWidth / 2;
+    // The outer dashed ring (inset 17% of the node).
+    g.ringR = g.nodeR * .66;
     ['phone', 'tablet'].forEach(function (k2) {
       g[k2] = rel(devs[k2].el.getBoundingClientRect());
+      g.scr[k2] = rel(devs[k2].screen.getBoundingClientRect());
       g.rows[k2] = devs[k2].rows.map(function (r) { return rel(r.li.getBoundingClientRect()); });
       g.tiles[k2] = devs[k2].rows.map(function (r) { return rel(r.tile.getBoundingClientRect()); });
       var boxes = devs[k2].streakBoxes, box = boxes[0];
@@ -273,11 +286,23 @@
     // Narrow screens: the relay sits on top and the devices side by side
     // under it, so the lanes arch up out of one and down into the other.
     g.arch = g.R.y < g.phone.t;
+    // The link sheet sits right under each device's state chip, over the
+    // sets (written after every read above).
+    var lt = [devs.phone.list.offsetTop, devs.tablet.list.offsetTop];
+    devs.phone.screen.style.setProperty('--list-top', lt[0] + 'px');
+    devs.tablet.screen.style.setProperty('--list-top', lt[1] + 'px');
     return g;
   }
 
   // Where a lane starts/ends on a device, and the direction it leaves in.
-  // Set lanes start just inside the row card, so the dot emerges from it.
+  // Set lanes start just inside the row card, so the dot emerges from it;
+  // they end in the receiver's bezel (outside its glass), level with the
+  // row or flame chip they change, so a docking dot never paints over the
+  // screen's own UI. The row itself shows the arrival.
+  function bezel(g, dev) {
+    var d = g[dev], sc = g.scr[dev];
+    return dev === 'phone' ? (sc.r + d.r) / 2 : (d.l + sc.l) / 2;
+  }
   function anchor(g, dev, i, outgoing, streak) {
     if (g.arch) {
       var d = g[dev], cx = (d.l + d.r) / 2;
@@ -285,14 +310,11 @@
       var side = (dev === 'phone') === outgoing ? 1 : -1;
       return { x: cx + side * 10, y: d.t + 3, dx: 0, dy: -1 };
     }
-    if (streak) {
-      var s = g.streak[dev];
-      // Both flame chips sit by the bezel that faces the relay (the phone's
-      // at the end of its app bar, the tablet's at the top of its rail), so
-      // the streak docks sideways like a set does, just clear of the number
-      // (never on top of the chip it is about to bump).
-      return dev === 'phone' ? { x: s.r + 12, y: (s.t + s.b) / 2, dx: 1, dy: 0 } :
-        { x: s.l - 8, y: (s.t + s.b) / 2, dx: -1, dy: 0 };
+    // The streak leaves from, and docks at, the bezel beside its flame chip
+    // (never on the chip, which bumps its own +1).
+    if (!outgoing || streak) {
+      var rr = streak ? g.streak[dev] : g.rows[dev][i];
+      return { x: bezel(g, dev), y: (rr.t + rr.b) / 2, dx: dev === 'phone' ? 1 : -1, dy: 0 };
     }
     var r = g.rows[dev][i], y = (r.t + r.b) / 2;
     // Docked at the row's outer edge, clear of its percentage (phone) or
@@ -302,9 +324,12 @@
   // Narrow screens: where a packet really starts and ends, inside the
   // screen (its row, or the flame chip). The dot hops between this and the
   // lane's end on the device's top edge.
+  // A set packet sits at its row's right end, so its tag (leaning left)
+  // lies over its own row, under the device's state chip.
   function home(g, dev, i, streak) {
     var r = streak ? g.streak[dev] : g.rows[dev][i];
-    return [(r.l + r.r) / 2, (r.t + r.b) / 2];
+    // (The streak stops just left of its flame chip, never on it.)
+    return streak ? [r.l - 14, (r.t + r.b) / 2] : [r.r - 12, (r.t + r.b) / 2];
   }
   function lanePath(g, from, i, streak) {
     var to = from === 'phone' ? 'tablet' : 'phone';
@@ -315,9 +340,12 @@
     var d1 = Math.hypot(M.x - S.x, M.y - S.y), d2 = Math.hypot(E.x - M.x, E.y - M.y);
     var k1 = d1 * (g.arch ? .62 : .5), k2 = d1 * (g.arch ? .5 : .42);
     var k3 = d2 * (g.arch ? .5 : .42), k4 = d2 * (g.arch ? .62 : .5);
-    return 'M' + f(S.x) + ' ' + f(S.y) +
-      'C' + f(S.x + S.dx * k1) + ' ' + f(S.y + S.dy * k1) + ' ' + f(M.x - T.x * k2) + ' ' + f(M.y) + ' ' + f(M.x) + ' ' + f(M.y) +
-      'C' + f(M.x + T.x * k3) + ' ' + f(M.y) + ' ' + f(E.x + E.dx * k4) + ' ' + f(E.y + E.dy * k4) + ' ' + f(E.x) + ' ' + f(E.y);
+    var mid = f(M.x) + ' ' + f(M.y);
+    var a = 'M' + f(S.x) + ' ' + f(S.y) +
+      'C' + f(S.x + S.dx * k1) + ' ' + f(S.y + S.dy * k1) + ' ' + f(M.x - T.x * k2) + ' ' + f(M.y) + ' ' + mid;
+    var b = 'C' + f(M.x + T.x * k3) + ' ' + f(M.y) + ' ' + f(E.x + E.dx * k4) + ' ' + f(E.y + E.dy * k4) + ' ' + f(E.x) + ' ' + f(E.y);
+    // The whole lane, plus its two halves (sender → relay, relay → receiver).
+    return { d: a + b, a: a, b: 'M' + mid + b };
   }
 
   // ── Path sampling (only when the geometry changes) ──
@@ -352,26 +380,36 @@
     var key = from + (g.arch ? '' : streak ? 's' : i);
     if (g.lanes[key]) return g.lanes[key];
     var to = from === 'phone' ? 'tablet' : 'phone';
-    var d = lanePath(g, from, i, streak), lut = sample(d);
+    var lp = lanePath(g, from, i, streak), d = lp.d, lut = sample(d);
     var best = 0, bd = 1e9, ringIn = -1, ringOut = -1, rr = g.nodeR * g.nodeR;
-    // The tag folds away at the core's edge, so it never covers it; the
-    // dot itself sinks a hair later, at the rim, and never draws inside.
-    var cIn = -1, cOut = -1, cr = g.coreR + (g.arch ? 8 : 10);
+    // Near the relay the hand-off stays clean: the tag fades out within
+    // core + 28px on the way in (the dot shrinks there too) and only comes
+    // back 40px past the outer dashed ring on the way out, so the centre
+    // only ever shows the core's own lock and bytes. The dot itself sinks
+    // at the core's rim and never draws inside it.
+    var cIn = -1, cOut = -1, cr = g.coreR + 28, co = g.ringR + 40;
     var kIn = -1, kOut = -1, kr = g.coreR + 4;
-    cr *= cr; kr *= kr;
+    cr *= cr; kr *= kr; co *= co;
+    var nIn = -1, nOut = -1;
     for (var n = 0; n <= lut.N; n++) {
       var dx = lut.pts[n * 2] - g.R.x, dy = lut.pts[n * 2 + 1] - g.R.y, dd = dx * dx + dy * dy;
       if (dd < bd) { bd = dd; best = n; }
       if (dd < rr) { if (ringIn < 0) ringIn = n; ringOut = n; }
-      if (dd < cr) { if (cIn < 0) cIn = n; cOut = n; }
+      if (dd < cr) { if (nIn < 0) nIn = n; nOut = n; }
+      if (dd < co) cOut = n;
       if (dd < kr) { if (kIn < 0) kIn = n; kOut = n; }
     }
+    cIn = nIn;
     var tR = best / lut.N;
+    var eIn = edgeT(lut, g[to], true);
     var ln = {
-      d: d, lut: lut, tRelay: tR,
-      eOut: edgeT(lut, g[from], false), eIn: edgeT(lut, g[to], true),
+      d: d, dA: lp.a, dB: lp.b, lut: lut, tRelay: tR,
+      eOut: edgeT(lut, g[from], false), eIn: eIn,
       ringIn: ringIn / lut.N, ringOut: ringOut / lut.N,
-      cIn: cIn < 0 ? tR - .02 : cIn / lut.N, cOut: cOut < 0 ? tR + .02 : cOut / lut.N,
+      nIn: nIn < 0 ? tR - .02 : nIn / lut.N, nOut: nOut < 0 ? tR + .02 : nOut / lut.N,
+      cIn: cIn < 0 ? tR - .02 : cIn / lut.N,
+      // never later than just before the receiver's edge
+      cOut: Math.min(cOut < 0 ? tR + .02 : cOut / lut.N, Math.max(tR + .02, eIn - .04)),
       tCore: kIn < 0 ? tR - .01 : Math.min(tR, kIn / lut.N), tCoreOut: kOut < 0 ? tR + .01 : Math.max(tR, kOut / lut.N)
     };
     g.lanes[key] = ln;
@@ -451,7 +489,7 @@
   // tile). Narrow screens hold a little longer on the row, because the dot
   // first hops up to the lane.
   var HOLD = 900, HOLD_ARCH = 1000, F1 = 1700, REST = 640, F2 = 1700;
-  var MORPH = 600, UNMORPH = 450, READ = 160, DROP = 340;
+  var MORPH = 600, UNMORPH = 450, READ = 700, DROP = 420;
   var NTRAIL = 4;
   var packets = [];
   var uid = 0;
@@ -461,6 +499,27 @@
   function timeAt(p, tt) {
     if (tt <= p.tRelay) return p.hold + Math.acos(clamp(1 - 2 * tt / p.tRelay, -1, 1)) / Math.PI * F1;
     return p.hold + F1 + REST + Math.acos(clamp(1 - 2 * (tt - p.tRelay) / (1 - p.tRelay), -1, 1)) / Math.PI * F2;
+  }
+  // A tag read beside a bezel extends away from that device: straight out
+  // to the side when that clears the relay's dashed ring, otherwise above
+  // or below the dot (whichever keeps farther from the relay's core).
+  // The tag's size is estimated from its character count (monospace).
+  function outLean(g, dev, pt, nch) {
+    var s = dev === 'phone' ? 1 : -1, W = nch * 6.3 + 14, H = 19;
+    function clear(x0, x1, y0, y1) {
+      var ax = pt[0] + Math.min(s * x0, s * x1), bx = pt[0] + Math.max(s * x0, s * x1);
+      var cx = clamp(g.R.x, ax, bx), cy = clamp(g.R.y, pt[1] + y0, pt[1] + y1);
+      return Math.hypot(g.R.x - cx, g.R.y - cy);
+    }
+    if (clear(19, 19 + W, -H / 2, H / 2) >= g.ringR + 6) return { cls: s > 0 ? 'is-or' : 'is-ol', ty: 0 };
+    // Above or below: whichever needs the smaller extra offset (up to
+    // 24px) to clear the core by 10px.
+    var need = g.coreR + 10, best = null;
+    for (var ty = 0; ty <= 24 && !best; ty += 3) {
+      if (clear(-13, W - 13, -21 - ty - H, -21 - ty) >= need) best = { cls: s > 0 ? 'is-tr' : 'is-tl', ty: ty };
+      else if (clear(-13, W - 13, 21 + ty, 21 + ty + H) >= need) best = { cls: s > 0 ? 'is-br' : 'is-bl', ty: ty };
+    }
+    return best || { cls: s > 0 ? 'is-tr' : 'is-tl', ty: 24 };
   }
   function tileC(g, dev, i) { var r = g.tiles[dev][i]; return [(r.l + r.r) / 2, (r.t + r.b) / 2]; }
 
@@ -474,31 +533,37 @@
     var color = ev.streak ? 'var(--streak, #FF8A00)' : 'var(--cat-' + s.c + ')';
     // The tag says the change in plain words while it is on a device, and
     // is the same width of bytes in the air.
-    var label = ev.streak ? 'Streak ' + ev.streak : s.name + ' +' + ev.n;
+    var label = ev.streak ? 'Streak ' + ev.streak : s.name + (ev.kind === 'review' ? ' ✓' : ' +') + ev.n;
     var hx = bytes(24);
     var hexL = 3 * Math.ceil(label.length / 3) - 1;
     var wTag = Math.max(label.length, hexL);
     var plain = padC(label, wTag), sealTxt = padC(hx.join(' ').slice(0, hexL), wTag);
 
-    // The lit lane, in its own composited layer so it fades without
-    // repainting the base lanes: a soft wide underlay plus the bright
-    // dotted lane, coloured set → cipher teal → set (the streak stays teal).
+    // The lit lane, in two halves (sender → relay, relay → receiver), each
+    // its own small composited svg so it fades without repainting the base
+    // lanes: a soft wide underlay plus the bright dotted lane, coloured
+    // set → cipher teal → set (the streak stays teal). A half is only lit
+    // while the dot is on it.
     var id = 'syg' + (++uid);
     var S0 = at(lut, 0), E0 = at(lut, 1);
     // On the arch the lane's ends sit on the devices' tops, so the whole
     // visible lane is ciphertext: all teal.
     var c0 = g.arch || ev.streak ? TEAL : resolve(color);
-    var grad = 'url(#' + id + ')';
-    var lit = document.createElementNS(NS, 'svg');
-    lit.setAttribute('class', 'sync__lit');
-    lit.setAttribute('aria-hidden', 'true');
-    lit.setAttribute('focusable', 'false');
-    lit.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-    lit.innerHTML = '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + f(S0[0]) + '" y1="' + f(S0[1]) +
+    var defs = '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + f(S0[0]) + '" y1="' + f(S0[1]) +
       '" x2="' + f(E0[0] + .01) + '" y2="' + f(E0[1] + .01) + '"><stop offset="0" stop-color="' + c0 +
-      '"/><stop offset=".12" stop-color="' + TEAL + '"/><stop offset=".88" stop-color="' + TEAL + '"/><stop offset="1" stop-color="' + c0 + '"/></linearGradient></defs>' +
-      '<path class="glow" d="' + ln.d + '" stroke="' + grad + '"/><path class="lit" d="' + ln.d + '" stroke="' + grad + '"/>';
-    svg.parentNode.insertBefore(lit, ports);
+      '"/><stop offset=".12" stop-color="' + TEAL + '"/><stop offset=".88" stop-color="' + TEAL + '"/><stop offset="1" stop-color="' + c0 + '"/></linearGradient></defs>';
+    var halves = [ln.dA, ln.dB].map(function (d, h) {
+      var lit = document.createElementNS(NS, 'svg');
+      lit.setAttribute('class', 'sync__lit');
+      lit.setAttribute('aria-hidden', 'true');
+      lit.setAttribute('focusable', 'false');
+      lit.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
+      // Each svg has its own copy of the gradient (ids stay unique).
+      lit.innerHTML = defs.replace('id="' + id + '"', 'id="' + id + h + '"') +
+        '<path class="glow" d="' + d + '" stroke="url(#' + id + h + ')"/><path class="lit" d="' + d + '" stroke="url(#' + id + h + ')"/>';
+      svg.parentNode.insertBefore(lit, ports);
+      return lit;
+    });
 
     var el = document.createElement('div');
     el.className = 'sp' + (ev.streak ? ' sp--streak' : '');
@@ -537,36 +602,44 @@
 
     var entry = {
       set: i, streak: ev.streak, from: ev.from, hex: hx.join(' '), st: 'enc',
-      text: ev.streak ? 'Now ' + ev.streak + ' days' : ev.kind === 'add' ? ev.n + ' words added' : ev.n + ' words learned'
+      text: ev.streak ? 'Now ' + ev.streak + ' days' : ev.kind === 'add' ? ev.n + ' words added' :
+        ev.kind === 'review' ? ev.n + ' words reviewed' : ev.n + ' words learned'
     };
-    // On a device the tag leans over its screen (wide layout); in the air,
-    // and on the narrow arch, it centres on the dot.
-    var lean = function (dev) { return g.arch ? '' : dev === 'phone' ? 'is-tl' : 'is-tr'; };
+    // On the sending device the tag leans over its screen (wide layout) or
+    // over its own row (narrow arch); in the air it centres on the dot. On
+    // arrival (wide) it is read back on the side of the dot that faces away
+    // from the receiver, out in the open air beside the bezel, so it never
+    // covers the screen's UI; on the arch it is read back over its row.
+    var leanOut = function (dev) { return g.arch ? 'is-tl' : dev === 'phone' ? 'is-tl' : 'is-tr'; };
+    var tys = [0, 0];
+    var leanIn = function (dev, pt, n) {
+      if (g.arch) return 'is-tl';
+      var o = outLean(g, dev, pt, wTag);
+      tys[n] = o.ty;
+      return o.cls;
+    };
     var p = {
-      ev: ev, el: el, trails: trails, trailVis: [], txt: txt, lane: lit,
+      ev: ev, el: el, trails: trails, trailVis: [], txt: txt, laneA: halves[0], laneB: halves[1],
       ring: el.querySelector('.sp__ring'),
       from: from, to: to, i: i, plain: plain, sealTxt: sealTxt, lut: lut, color: color, entry: entry,
-      leanA: lean(ev.from), leanB: lean(to.key),
+      // (The streak sits in the bezel on both ends, so its tag faces away
+      // from the device on both.)
+      leanA: ev.streak && !g.arch ? leanIn(ev.from, S0, 0) : leanOut(ev.from), leanB: leanIn(to.key, E0, 1), tys: tys,
       tRelay: ln.tRelay, t0: now,
-      cIn: ln.cIn, cOut: ln.cOut, tCore: ln.tCore, tCoreOut: ln.tCoreOut,
+      cIn: ln.cIn, cOut: ln.cOut, nIn: ln.nIn, nOut: ln.nOut, tCore: ln.tCore, tCoreOut: ln.tCoreOut,
       hold: g.arch ? HOLD_ARCH : HOLD,
       // Where the dot starts and ends inside the screen: narrow screens hop
       // between the row and the lane on the device's top edge; on wide
-      // ones the tablet's dot leaves from, and lands in, the set's tile
-      // (the phone's tile is at the far end of its row, so its dot docks
-      // at the row's edge and sinks in there).
+      // ones the tablet's dot leaves from the set's tile, and every dot
+      // docks in the receiver's bezel (it never lands on the screen).
       hopA: g.arch ? home(g, ev.from, i, !!ev.streak) : ev.from === 'tablet' && !ev.streak ? tileC(g, 'tablet', i) : null,
-      hopB: g.arch ? home(g, to.key, i, !!ev.streak) : to.key === 'tablet' && !ev.streak ? tileC(g, 'tablet', i) : null,
+      hopB: g.arch ? home(g, to.key, i, !!ev.streak) : null,
       // Locked the instant it crosses the sender's bezel, unlocked on the
       // receiver's bezel and never before.
       eOut: ln.eOut,
       eIn: Math.max(ln.eIn, ln.tRelay + .06),
       stage: 0, lastScr: 0, lastT: 0,
-      // On the narrow arch the lane ends on the device's top edge, outside
-      // the screen, so there the tag folds before it reaches the glass and
-      // is never read back in the open air.
-      arch: g.arch,
-      tTagOff: g.arch ? Math.max(Math.max(ln.eIn, ln.tRelay + .06) - 18 / lut.L, ln.cOut) : 2
+      arch: g.arch
     };
     p.end = p.hold + F1 + REST + F2;
     // The tag is scrambled while the dot is still on the row, and the last
@@ -577,6 +650,7 @@
     return p;
   }
   function applyChange(r, ev) {
+    if (ev.kind === 'review') return;          // progress synced, no new numbers
     if (ev.kind === 'add') r.total += ev.n;
     else r.known = Math.min(r.total, r.known + ev.n);
   }
@@ -598,15 +672,18 @@
   }
   function lerp(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
 
+  // The arch's hop from the device's top edge down into the row it
+  // changes, before the tag is read back there.
+  var HOPB = 300;
   function place(p, t, e) {
     var pt = at(p.lut, t), sc = 1;
     // Out of the tile (or up from the row) onto the lane...
     if (p.hopA && e < p.hold) pt = lerp(p.hopA, pt, ease(clamp01((e - p.hold * .3) / (p.hold * .7))));
-    // ...and, at the far end, down into the row it changes.
-    else if (p.tFold && e > p.tFold) {
-      var u = ease(clamp01((e - p.tFold) / DROP));
-      if (p.hopB) pt = lerp(pt, p.hopB, u);
-      sc = 1 - .6 * u;
+    else {
+      // ...on the arch, down into its row once it is unlocked...
+      if (p.hopB && p.t6 !== undefined) pt = lerp(pt, p.hopB, ease(clamp01((e - p.t6) / HOPB)));
+      // ...and, at the end, it shrinks into the bezel (or the row).
+      if (p.tFold && e > p.tFold) sc = 1 - .6 * ease(clamp01((e - p.tFold) / DROP));
     }
     p.el.style.transform = 'translate3d(' + pt[0].toFixed(1) + 'px,' + pt[1].toFixed(1) + 'px,0)' + (sc < 1 ? ' scale(' + sc.toFixed(3) + ')' : '');
     var moving = e > p.hold && e < p.end && !(e > p.hold + F1 && e < p.hold + F1 + REST) && !p.inCore;
@@ -633,13 +710,15 @@
       p.stage = 1;
       p.el.classList.add('is-dot', 'is-seal', 'is-plain');
       if (p.leanA) p.el.classList.add(p.leanA);
+      if (p.tys[0]) p.el.style.setProperty('--ty', p.tys[0] + 'px');
     }
     // ...scrambled into bytes, character by character, on the device
     if (p.stage === 1 && e >= p.mA && now - p.lastScr > 40) {
       p.lastScr = now;
-      p.txt.textContent = morph(p.plain, p.sealTxt, clamp01((e - p.mA) / (p.mB - p.mA)));
+      p.txt.innerHTML = morph(p.plain, p.sealTxt, clamp01((e - p.mA) / (p.mB - p.mA)));
     }
-    // 2 · locked on the bezel: from here on it is ciphertext
+    // 2 · locked on the bezel: from here on it is ciphertext, and the
+    // sender's half of the lane lights up
     if (p.stage === 1 && e >= p.hold && t >= p.eOut - .003) {
       p.stage = 2;
       p.sealed = true;
@@ -648,7 +727,7 @@
       if (p.leanA) p.el.classList.remove(p.leanA);
       p.el.classList.add('is-lock');
       snap(p.ring, TEAL);
-      p.lane.classList.add('on');
+      p.laneA.classList.add('on');
       pushFeed(p.entry);
     }
     // 4 · sinks into the relay at the core's rim (never drawn inside it);
@@ -657,6 +736,7 @@
     if (p.stage === 2 && e >= p.hold && t >= p.tCore - .003) {
       p.stage = 4;
       p.el.classList.add('is-rest');
+      p.laneA.classList.remove('on');
       bump();
       setHex([bytes(4).join(' '), p.entry.hex.split(' ').slice(0, 4).join(' '), bytes(4).join(' ')]);
       retrigger(hexEl, 'is-new');
@@ -664,35 +744,42 @@
       p.from.sending = Math.max(0, p.from.sending - 1); paintState(p.from);
       p.to.receiving++; paintState(p.to);
     }
-    // 5 · back out, still locked, on its way to the other device; it only
-    // shows again once it is past the core's rim
-    if (p.stage === 4 && e >= p.hold + F1 + REST) p.stage = 5;
+    // 5 · back out, still locked, on its way to the other device; the
+    // receiver's half of the lane lights up. The dot shows again once it
+    // is past the core's rim, its tag only well clear of the outer ring.
+    if (p.stage === 4 && e >= p.hold + F1 + REST) { p.stage = 5; p.laneB.classList.add('on'); }
     if (p.stage === 5 && p.el.classList.contains('is-rest') && t > p.tCoreOut) p.el.classList.remove('is-rest');
-    if (p.stage === 5 && t >= p.tTagOff && !p.tagOff) { p.tagOff = true; p.el.classList.remove('is-seal'); }
     // 6 · only on the receiver's bezel is it unlocked, and its tag is read
-    // back into words inside the glass
+    // back into words: beside the bezel (wide), or over its row once it
+    // has hopped down into it (arch)
     if (p.stage === 5 && t >= p.eIn - .003) {
       p.stage = 6;
       p.sealed = false;
+      p.t6 = e;
       p.el.classList.remove('is-lock', 'is-rest');
       p.el.classList.add('is-open');
       snap(p.ring, resolve(p.color));
-      p.uA = e;
-      if (p.arch) p.tFold = p.end;               // straight down into the row
-      else {
-        p.el.classList.add('is-plain');
-        if (p.leanB) p.el.classList.add(p.leanB);
-        p.tFold = Math.max(p.end, e + UNMORPH + READ);
-      }
+      p.uA = e + (p.arch ? HOPB : 0);
+      p.tFold = Math.max(p.end, p.uA + UNMORPH + READ);
     }
-    if (p.stage === 6 && !p.arch && now - p.lastScr > 40) {
+    if (p.stage === 6 && e >= p.uA && !p.reading) {
+      p.reading = true;
+      p.el.classList.add('is-seal', 'is-plain');
+      if (p.leanB) p.el.classList.add(p.leanB);
+      p.el.style.setProperty('--ty', p.tys[1] + 'px');
+    }
+    if (p.stage === 6 && p.reading && now - p.lastScr > 40) {
       p.lastScr = now;
-      p.txt.textContent = morph(p.sealTxt, p.plain, clamp01((e - p.uA) / UNMORPH));
+      p.txt.innerHTML = morph(p.sealTxt, p.plain, clamp01((e - p.uA) / UNMORPH));
     }
+    // Near the core: the tag is hidden (in from core + 28px, out until 40px
+    // past the outer ring) and the dot shrinks a little.
     var inCore = p.stage >= 2 && p.stage < 6 && t > p.cIn && t < p.cOut;
     if (inCore !== !!p.inCore) { p.inCore = inCore; p.el.classList.toggle('is-in', inCore); }
-    // 7 · the tag folds and the dot drops into the set's tile (or sinks
-    // in by the flame), which takes the change as it is absorbed
+    var near = p.stage >= 2 && p.stage < 6 && t > p.nIn && t < p.nOut;
+    if (near !== !!p.near) { p.near = near; p.el.classList.toggle('is-near', near); }
+    // 7 · the tag folds and the dot sinks into the bezel (or its row),
+    // and the row takes the change as it is absorbed
     if (p.stage === 6 && e >= p.tFold) {
       p.stage = 7;
       p.txt.textContent = p.plain;
@@ -701,9 +788,9 @@
     place(p, t, e);
     if (p.stage === 7) {
       var u = clamp01((e - p.tFold) / DROP);
-      // A set fades only in the last stretch, as it reaches the tile; the
-      // streak is gone before its number bumps.
-      var o = p.ev.streak ? 1 - u : 1 - clamp01((u - .6) / .4);
+      // A set fades in the last stretch; the streak is gone before its
+      // number bumps.
+      var o = p.ev.streak ? 1 - u : 1 - clamp01((u - .45) / .55);
       p.el.style.opacity = o.toFixed(2);
       if (u >= 1) {
         if (!p.arrived) arrive(p, now);
@@ -734,14 +821,15 @@
     }
     p.to.receiving = Math.max(0, p.to.receiving - 1); paintState(p.to);
     if (p.entry.st !== 'done') setStatus(p.entry, 'done');
-    p.lane.classList.remove('on');
+    p.laneB.classList.remove('on');
   }
   function retire(p) {
     p.el.remove();
     p.trails.forEach(function (t) { t.remove(); });
-    var lit = p.lane;
-    lit.classList.remove('on');
-    setTimeout(function () { lit.remove(); }, 700);
+    [p.laneA, p.laneB].forEach(function (lit) {
+      lit.classList.remove('on');
+      setTimeout(function () { lit.remove(); }, 700);
+    });
   }
 
   // ── The script: alternating devices, every set in turn ──
@@ -775,7 +863,12 @@
       // Keep every set in a band (about 45–90 % known): a set that is
       // nearly done gets new words instead of more study.
       if (r.known / r.total > .85) ev = { from: ev.from, set: ev.set, kind: 'add', n: 4 + ((Math.random() * 3) | 0) };
-      if (ev.kind === 'add' && r.total + ev.n > SETS[ev.set].total + 12) rebase[ev.set] = 1;
+      // A set that has already grown by a dozen words gets no more: it is
+      // reviewed instead (its numbers hold; only the row shows the sync).
+      if (ev.kind === 'add' && r.total + ev.n > SETS[ev.set].total + 12) {
+        ev = { from: ev.from, set: ev.set, kind: 'review', n: 6 + ((Math.random() * 5) | 0) };
+        rebase[ev.set] = 1;
+      }
     }
     return ev;
   }
@@ -840,22 +933,27 @@
         p.txt.textContent = p.sealTxt;
         p.el.classList.add('is-dot', 'is-lock', 'is-seal');
       });
-      [c, a, b].forEach(function (p) { p.lane.classList.add('on'); });
-      a.el.classList.add('is-in', 'is-rest');
-      // b has just crossed the phone's bezel: unlocked and readable again
+      // Only the half of a lane a dot is on is lit: c's way out, b's way
+      // in; a is inside the relay (the core shows its bytes).
+      c.laneA.classList.add('on');
+      b.laneB.classList.add('on');
+      a.el.classList.add('is-in', 'is-near', 'is-rest');
+      // b has just docked in the phone's bezel: unlocked and readable again
       // (its language, FR, and its tag back in words), in its own colour.
-      // (On the arch it sits on the phone's top edge, outside the glass, so
-      // it shows no tag there.)
-      b.el.classList.add('is-dot', 'is-open');
-      if (!b.arch) b.el.classList.add('is-seal', 'is-plain', b.leanB);
+      // On the arch it has hopped down into its row.
+      b.el.classList.add('is-dot', 'is-open', 'is-seal', 'is-plain', b.leanB);
+      b.el.style.setProperty('--ty', b.tys[1] + 'px');
+      b.txt.innerHTML = '<span class="m-to">' + b.plain + '</span>';
       place(c, c.eOut + (c.cIn - c.eOut) * .55, c.hold + F1 / 2);
       place(a, a.tRelay, a.hold + F1 + REST / 2);
-      place(b, b.eIn + (1 - b.eIn) * .4, b.end - 1);
+      if (b.arch) b.t6 = -1e6;
+      place(b, b.eIn + (1 - b.eIn) * .15, b.end - 1);
       [c, a, b].forEach(function (p) { p.trails.forEach(function (tr) { tr.style.opacity = 0; }); });
       setHex([bytes(4).join(' '), a.entry.hex.split(' ').slice(0, 4).join(' '), bytes(4).join(' ')]);
       hexEl.classList.add('is-held');
       feed = [
-        { set: 0, text: '3 words learned', from: 'tablet', hex: c.entry.hex, st: 'enc' },
+        // Still on its way to the relay: the relay holds none of it yet.
+        { set: 0, text: '3 words learned', from: 'tablet', none: 'not sent yet', st: 'enc' },
         { set: 3, text: '6 words added', from: 'tablet', hex: a.entry.hex, st: 'relay' },
         { set: 2, text: '2 words learned', from: 'tablet', hex: b.entry.hex, st: 'done' }
       ];
@@ -884,7 +982,8 @@
   paintState(devs.phone); paintState(devs.tablet);
   setLinked(1);
   var waiting = { sys: 1, ico: 'link', name: 'Waiting for a device…', sub: 'Phone <i>·</i> Sync is on', st: 'link' };
-  feed = [waiting];
+  // The log always reads as three rows: empty slots are quiet skeletons.
+  feed = [waiting, { skel: 1 }, { skel: 1 }];
   renderFeed();
 
   var codeDigits = stage.querySelectorAll('[data-code] b');
@@ -979,10 +1078,10 @@
       svg.classList.add('is-link');
       if (typeArc) typeArc.classList.remove('on');
       // The waiting row becomes what it was, and the link goes on top.
-      waiting.name = 'Sync turned on'; waiting.ico = 'sync'; waiting.sub = 'Phone <i>·</i> 1 of 5 devices'; waiting.st = 'done';
+      waiting.name = 'Sync turned on'; waiting.ico = 'sync'; waiting.sub = 'Phone <i>·</i> 1 of 5 devices'; waiting.st = 'on';
       var old = waiting.el;
       feedEl.replaceChild(makeRow(waiting), old);
-      pushFeed({ sys: 1, ico: 'link', name: 'Tablet linked', sub: '2 of 5 devices <i>·</i> one-time code', hex: bytes(24).join(' '), st: 'done' });
+      pushFeed({ sys: 1, ico: 'link', name: 'Tablet linked', sub: '2 of 5 devices <i>·</i> one-time code', hex: bytes(24).join(' '), st: 'linked' });
       setLinked(2);
     }
     if (intro.phase === 1 && e >= OPEN) {
@@ -1043,12 +1142,19 @@
       var free = geo && geo.arch ? packets.every(function (p) { return p.stage >= 5; }) && packets.length < 2 : packets.length < 3;
       if (now >= nextAt && free) {
         var ev = nextEvent();
-        if (ev) {
+        // On the arch both lanes end either side of a device's top centre,
+        // so a device never sends while a change is still coming down
+        // onto it (the two tags would stack there).
+        if (ev && geo && geo.arch && packets.some(function (p) { return p.to.key === ev.from && !p.arrived; })) {
+          queued.unshift(ev);
+          ev = null;
+          nextAt = now + 200;
+        } else if (ev) {
           launch(ev, now);
           // Phrased in fours: after every fourth change the stage waits for
           // everything to land, then rests briefly with both devices in step.
           nextAt = ++burst % 4 === 0 ? Infinity : now + GAPS[gapI++ % GAPS.length];
-        } else nextAt = now + 300;
+        } else if (nextAt <= now) nextAt = now + 300;
       }
     }
     packets = packets.filter(function (p) {
@@ -1064,7 +1170,7 @@
     if (dock !== devs.tablet.docked) { devs.tablet.docked = dock; devs.tablet.el.classList.toggle('is-dock', dock); }
     if (intro.done && nextAt === Infinity && !packets.length) {
       nextAt = now + REST_ALL;
-      pushFeed({ sys: 1, ico: 'check_circle', name: 'All devices in step', sub: '2 of 5 devices', st: 'done' });
+      pushFeed({ sys: 1, ico: 'check_circle', name: 'All devices in step', sub: '2 of 5 devices', st: 'step' });
     }
     // Both screens show "Up to date": one sheen sweeps across them together.
     var idle = intro.done && !packets.length;

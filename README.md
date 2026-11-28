@@ -50,7 +50,7 @@ ads and unlimited hearts. It unlocks nothing, because there is nothing left to u
 | **Price** | Free — every feature, no account. Pro $15/year = no ads + unlimited hearts |
 | **Spaced repetition** | SM-2 (SuperMemo 2), per word, fed by every study mode |
 | **Works offline** | Everything except Story-mode generation |
-| **Your data** | Local SQLite on the device. No sync, no cloud, no account |
+| **Your data** | Local SQLite on the device. No account; optional end-to-end-encrypted Sync (off by default) |
 | **Languages** | Any pair you write. ~27 for speech, 50+ for offline translation, ~23 for spell check |
 
 ## Nine study modes
@@ -176,7 +176,7 @@ onboarding walkthrough and an in-app Tips & Help screen.
 
 ## Data ownership, backup and privacy
 
-- **No account, no sign-up, no cloud sync, no server-side copy of your words.** Sets,
+- **No account, no sign-up, no readable cloud copy of your words** (optional Sync stores only ciphertext). Sets,
   folders, words, progress and settings live in one local SQLite (Drift) database.
 - **Backup and one-tap restore** to a single `.flexlex.backup` file holding every set,
   folder, image and bit of progress. Tapping that file in a chat app or file manager
