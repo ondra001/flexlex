@@ -13,6 +13,10 @@
   --sy-cipher: #5EEAD4;            /* the ciphertext colour (teal 300) */
   --sy-cipher-dim: #3BA597;
   --sy-core: 116px;                /* relay core diameter; the rings scale off it */
+  /* The stage breaks out of the text column on big screens; the facts and
+     the note below share its inner (log) edges through these two. */
+  --sy-bo: min(0px, calc((100% - min(1240px, 100vw - 64px)) / 2));
+  --sy-pi: clamp(26px, 2.8vw, 40px);
   position: relative;
   overflow: hidden;
 }
@@ -29,7 +33,7 @@
   pointer-events: none;
 }
 .sync > .wrap { position: relative; }
-.sync > .wrap > .lede { margin-bottom: clamp(30px, 3.6vw, 48px); }
+.sync > .wrap > .lede { margin-bottom: clamp(30px, 3.6vw, 48px); text-wrap: balance; }
 
 .sync__sr {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -42,19 +46,18 @@
   position: relative;
   display: grid;
   --sy-ph: 224px; --sy-tb: 428px; --sy-rl: 260px;
-  /* Equal outer columns put the relay on the page's centre line whenever
-     there is room; when there is not, the tablet keeps its width and the
-     relay drifts left only as far as it must. */
-  grid-template-columns: minmax(var(--sy-ph), 1fr) minmax(var(--sy-rl), 336px) minmax(var(--sy-tb), 1fr);
+  /* Phone and tablet sit the same distance in from the stage's walls, and
+     the relay takes the middle between them, so the visual mass balances
+     (the tablet is the wider of the two). */
+  grid-template-columns: var(--sy-ph) minmax(var(--sy-rl), 1fr) var(--sy-tb);
   grid-template-areas: "phone relay tablet" "log log log";
-  align-items: end;           /* both devices share one bottom edge */
+  align-items: center;        /* phone, relay core and tablet share one centre line */
   gap: 44px clamp(12px, 1.6vw, 24px);
-  padding: 50px clamp(26px, 2.8vw, 40px) 26px;
+  padding: 50px var(--sy-pi) 26px;
   border-radius: 32px;
   background: radial-gradient(120% 80% at 50% 36%, #121B22 0%, #0C1017 58%, #0A0D13 100%);
-  /* Wider than the text column on big screens, so the tablet's column can
-     match the phone's and the relay lands on the page's centre line. */
-  margin-inline: min(0px, calc((100% - min(1320px, 100vw - 64px)) / 2));
+  /* Wider than the text column on big screens. */
+  margin-inline: var(--sy-bo);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, .07),
     inset 0 1px 0 rgba(255, 255, 255, .06),
@@ -142,24 +145,21 @@
 }
 .sync__ports circle { fill: var(--sy-cipher); opacity: .5; }
 .sync__stage.is-arch .sync__ports circle { r: 2.4px; }
-.sync__lines .glow {
-  fill: none;
-  stroke-width: 14;
-  stroke-linecap: round;
-  opacity: 0;
-  transition: opacity .6s ease;
-}
-.sync__lines .glow.on { opacity: .13; }
-.sync__lines .lit {
-  fill: none;
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-dasharray: 0 9;
+/* A lane in use: one small svg per packet, its own composited layer, so
+   it fades in and out without repainting the base lanes. */
+.sync__lit {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
   opacity: 0;
   transition: opacity .5s ease;
+  will-change: opacity;
 }
-.sync__lines .lit.on { opacity: 1; }
-.sync__lines .lit.on, .sync__lines .glow.on { transition-duration: .25s; }
+.sync__lit.on { opacity: 1; transition-duration: .25s; }
+.sync__lit .glow { fill: none; stroke-width: 14; stroke-linecap: round; opacity: .13; }
+.sync__lit .lit { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 9; }
 .sync__packets {
   position: absolute; inset: 0;
   pointer-events: none;
@@ -188,12 +188,12 @@
   background: linear-gradient(115deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, 0) 32%);
   pointer-events: none;
 }
-.sync__dev--phone { grid-area: phone; width: 224px; height: 464px; justify-self: end; }
+.sync__dev--phone { grid-area: phone; width: 224px; height: 464px; justify-self: center; }
 .sync__dev--tablet {
   grid-area: tablet;
   width: 428px; height: 316px;
   border-radius: 26px; padding: 11px;
-  justify-self: start;
+  justify-self: center;
 }
 .sync__dev--tablet::after { inset: 11px; border-radius: 16px; }
 .sync__screen {
@@ -283,6 +283,23 @@
 .sync__streak .sym { font-size: 15px; color: var(--streak, #FF8A00); }
 .sync__streak b { display: inline-block; min-width: 2ch; text-align: center; }
 .sync__streak.is-hit b { animation: sy-bump .6s cubic-bezier(.3, 1.6, .5, 1); }
+.sync__streak.is-hit { animation: sy-flame 1s ease-out; }
+@keyframes sy-flame {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 138, 0, 0); }
+  20%  { box-shadow: 0 0 0 3px rgba(255, 138, 0, .45), 0 0 16px rgba(255, 138, 0, .5); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 138, 0, 0); }
+}
+/* The tablet's flame chip sits at the top of its rail (by the bezel that
+   faces the relay) on wide screens, in its app bar on narrow ones. */
+.sync__streak--rail {
+  flex-direction: column; gap: 1px;
+  width: 32px; padding: 5px 0 4px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  margin-bottom: 2px;
+}
+.sync__streak--rail .sym { font-size: 14px; }
+.sync__dev--tablet .sync__streak--bar { display: none; }
 @keyframes sy-bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 
 /* Sync state chip — Up to date / Sending 1 change / Receiving 1 change.
@@ -382,6 +399,7 @@
   transform: scaleX(var(--p, .5));
   transition: transform 1s cubic-bezier(.2, .8, .2, 1);
 }
+.sync__stage.no-tx .sync__bar-t i { transition: none !important; }
 /* "Synced from …" replaces the count line (never stacks on it). */
 .sync__meta .sync__swap { display: grid; }
 .sync__meta .sync__swap > * {
@@ -417,7 +435,7 @@
 /* Tablet extras: a slim rail and wider rows */
 .sync__rail {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
-  padding-top: 52px;
+  padding-top: 28px;
   background: #0E1117;
   border-right: 1px solid rgba(255, 255, 255, .05);
 }
@@ -438,11 +456,9 @@
 /* ── Pairing prelude: code on the phone, boxes on the tablet ───────── */
 .sync__pair {
   position: absolute;
-  left: 0; right: 0; top: 30px; bottom: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px;
-  padding: 0 14px 30px;
-  background: linear-gradient(180deg, #141821, #10131A);
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 30px 10px 34px;
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -450,7 +466,21 @@
   transition: opacity .55s ease, transform .55s ease, visibility 0s linear .55s;
   z-index: 4;
 }
-.sync__dev--tablet .sync__pair { top: 22px; padding-bottom: 8px; gap: 12px; }
+.sync__dev--tablet .sync__pair { padding: 26px 14px 10px; }
+/* The link sheet floats over the app, which waits behind it: status bar,
+   app bar and the sets (dimmed) stay in place. */
+.sync__pair-card {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 10px 15px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1A202B, #141922);
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .16), inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 30px -12px rgba(0, 0, 0, .85);
+}
+.sync__dev--tablet .sync__pair-card { width: auto; padding: 14px 20px 13px; gap: 10px; }
+.sync__list { transition: opacity .55s ease; }
+.sync__stage.is-pairing .sync__list { opacity: .25; transition: none; }
 .sync__stage.is-pairing .sync__pair {
   opacity: 1; visibility: visible; transform: none;
   transition: none;
@@ -638,8 +668,8 @@
 .sp__dot, .sp__ring, .sp__seal { position: absolute; left: 0; top: 0; }
 .sp__dot {
   display: grid; place-items: center;
-  width: 16px; height: 16px; margin: -8px 0 0 -8px;
-  border-radius: 50%;
+  width: 26px; height: 18px; margin: -9px 0 0 -13px;
+  border-radius: 9px;
   background: var(--c);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 26%, transparent), 0 0 20px 3px color-mix(in srgb, var(--c) 70%, transparent);
   opacity: 0;
@@ -657,13 +687,23 @@
   opacity: 0;
   transition: opacity .15s ease;
 }
-.sp__dot .sym {
-  position: relative;
-  font-size: 11px; color: #06201D;
+.sp__dot > * { grid-area: 1 / 1; position: relative; }
+.sp__lock {
+  font-size: 12px; color: #06201D;
   opacity: 0; transition: opacity .15s ease;
 }
-.sp.is-lock .sp__dot::before, .sp.is-lock .sp__dot .sym { opacity: 1; }
-.sp.is-open .sp__dot .sym { opacity: .95; color: #0B0E14; }
+/* Plaintext is readable: the set's language code (or the flame). */
+.sp__lbl {
+  font: 800 8.5px/1 'Nunito', system-ui, sans-serif;
+  letter-spacing: .03em;
+  color: #0B0E14;
+  transition: opacity .15s ease;
+}
+.sp__lbl .sym { font-size: 12px; display: block; }
+.sp.is-lock .sp__dot::before, .sp.is-lock .sp__lock { opacity: 1; }
+.sp.is-lock .sp__lbl { opacity: 0; }
+.sp.is-open .sp__dot { animation: sy-dpop .32s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes sy-dpop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
 /* In the relay: the dot sinks into the core, which shows its bytes. */
 .sp.is-rest .sp__dot { opacity: 0; transform: scale(.3); transition: opacity .2s ease, transform .26s ease; }
 .sp__ring {
@@ -701,7 +741,6 @@
   border-radius: 50%;
   background: var(--c);
   opacity: 0;
-  will-change: transform, opacity;
 }
 .sp__trail.is-ciph { background: var(--sy-cipher); }
 
@@ -787,14 +826,18 @@
 }
 .sync__ev-relay .sym { flex: none; font-size: 14px; color: var(--sy-cipher-dim); }
 .sync__ev-relay code {
+  flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden; text-overflow: ellipsis;
+  overflow: hidden; white-space: nowrap;
+  /* The bytes run on to the column's edge and fade out there. */
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, #000 78%, transparent);
   font: 600 .78rem/1 ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Roboto Mono', monospace;
   color: var(--sy-cipher);
   letter-spacing: .02em;
   background: none; padding: 0;
 }
-.sync__ev-relay code.is-none { color: #8A92A8; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; }
+.sync__ev-relay code.is-none { color: #8A92A8; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; -webkit-mask-image: none; mask-image: none; }
 .sync__ev-st {
   justify-self: end;
   display: inline-flex; align-items: center; gap: 5px;
@@ -819,13 +862,14 @@
   font-size: .78rem; line-height: 1.55;
   color: #8D94A8;
 }
-.sync__cap b { color: #D5D9E4; font-weight: 700; }
+.sync__cap b { display: block; color: #D5D9E4; font-weight: 700; }
+.sync__cap > span:last-child { max-width: 82ch; text-wrap: balance; }
 .sync__cap .sym { flex: none; font-size: 16px; color: var(--sy-cipher); margin-top: 1px; }
 
-/* ── Facts under the stage: a numbered how-it-works path ───────────── */
+/* ── Facts under the stage: four short promises, aligned to the log ── */
 .sync__facts {
   list-style: none;
-  margin: 40px 0 0; padding: 0;
+  margin: 40px calc(var(--sy-bo) + var(--sy-pi)) 0; padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
@@ -834,21 +878,25 @@
   padding: 20px 0 0;
   border-top: 1px solid rgba(255, 255, 255, .08);
 }
-.sync__fn {
-  display: inline-block;
-  margin-right: 10px;
-  font: 700 .74rem/1 ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Roboto Mono', monospace;
-  color: var(--sy-cipher);
-  letter-spacing: .04em;
-  vertical-align: .14em;
+.sync__facts .fact__ico.sync__fi {
+  grid-row: auto;
+  width: 36px; height: 36px;
+  border-radius: 11px;
+  margin: 0 0 14px;
 }
+.sync__facts .fact__ico.sync__fi .sym { font-size: 20px; }
 .sync__facts h3 {
   font: 800 1.02rem/1.25 'Nunito', system-ui, sans-serif;
   color: var(--label, #fff);
   margin: 0 0 8px;
 }
 .sync__facts p { font-size: .86rem; line-height: 1.5; color: var(--muted); margin: 0; }
-.sync__note { display: flex; gap: 0; align-items: flex-start; max-width: 92ch; margin-inline: auto; margin-top: 22px; }
+/* Left-aligned with the first fact, like the #features note. */
+.sync__note {
+  display: flex; gap: 0; align-items: flex-start;
+  max-width: 92ch;
+  margin: 22px calc(var(--sy-bo) + var(--sy-pi)) 0;
+}
 .sync__note .sym { flex: none; margin-top: 2px; }
 
 /* Paused (off-screen, hidden tab): every CSS loop stops too. */
@@ -856,10 +904,9 @@
 
 /* ── Mid widths: tighten ───────────────────────────────────────────── */
 @media (max-width: 1099px) {
-  .sync { --sy-core: 96px; }
+  .sync { --sy-core: 96px; --sy-pi: 24px; }
   .sync__stage {
     --sy-ph: 206px; --sy-tb: 380px; --sy-rl: 210px;
-    padding-inline: 24px;
     --sy-cols: 32px minmax(0, 1.1fr) minmax(0, 1fr) 118px;
   }
   .sync__dev--phone { width: 206px; height: 440px; }
@@ -875,11 +922,10 @@
 
 /* ── Small laptops / big tablets: still side by side, compact ──────── */
 @media (max-width: 959px) and (min-width: 800px) {
-  .sync { --sy-core: 80px; }
+  .sync { --sy-core: 80px; --sy-pi: 18px; }
   .sync__stage {
     --sy-ph: 184px; --sy-tb: 336px; --sy-rl: 168px;
     column-gap: 10px;
-    padding-inline: 18px;
     --sy-cols: 30px minmax(0, 1.1fr) minmax(0, 1fr) 104px;
   }
   .sync__dev--phone { width: 184px; height: 432px; border-radius: 30px; padding: 8px; }
@@ -902,14 +948,14 @@
 /* ── Phones and narrow tablets: the relay on top, the two devices side
    by side under it, and the lanes arching between them ─────────────── */
 @media (max-width: 799px) {
-  .sync { --sy-core: 74px; }
+  /* Never wider than a phone-and-tablet pair needs to be. */
+  .sync { --sy-core: 74px; --sy-pi: max(12px, calc((100% - 500px) / 2)); }
   .sync__stage {
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     grid-template-areas: "relay relay" "phone tablet" "log log";
     align-items: end;
     gap: 46px 12px;
-    /* Never wider than a phone-and-tablet pair needs to be. */
-    padding: 22px max(12px, calc((100% - 500px) / 2)) 12px;
+    padding: 22px var(--sy-pi) 12px;
     border-radius: 26px;
     --sy-cols: 30px minmax(0, 1fr) auto;
   }
@@ -936,6 +982,8 @@
   .sync__bar, .sync__dev--phone .sync__bar, .sync__dev--tablet .sync__bar { padding: 6px 8px 4px; gap: 4px; flex-wrap: wrap; }
   .sync__title { font-size: 11.5px; }
   .sync__streak { padding: 2px 5px 2px 3px; font-size: 8.5px; }
+  .sync__dev--tablet .sync__streak--bar { display: inline-flex; }
+  .sync__dev--tablet .sync__streak--rail { display: none; }
   .sync__streak .sym { font-size: 11px; }
   .sync__state, .sync__dev--tablet .sync__bar .sync__state { margin: 0 8px 6px; padding: 3px 6px 3px 4px; font-size: 7.5px; gap: 3px; }
   .sync__dev--tablet .sync__bar .sync__state { order: 3; margin: 2px 0 2px; }
@@ -966,8 +1014,9 @@
   .sync__rail { padding-top: 26px; gap: 7px; }
   .sync__rail i { width: 8px; height: 8px; border-radius: 3px; }
 
-  .sync__pair, .sync__dev--tablet .sync__pair { top: 20px; gap: 8px; padding: 0 6px 18px; }
-  .sync__dev--tablet .sync__pair { padding-bottom: 4px; }
+  .sync__pair { padding: 20px 4px 22px; }
+  .sync__dev--tablet .sync__pair { padding: 20px 5px 6px; }
+  .sync__pair-card, .sync__dev--tablet .sync__pair-card { width: 100%; gap: 7px; padding: 9px 5px 8px; border-radius: 11px; }
   .sync__pair-h { font-size: 10.5px; gap: 4px; }
   .sync__pair-h .sym { font-size: 12px; }
   .sync__pair-s { font-size: 8.5px; }
@@ -978,8 +1027,9 @@
   .sync__boxes i { width: 17px; height: 22px; border-radius: 5px; font-size: 11px; }
   .sd { width: 18px; height: 22px; font-size: 12px; border-radius: 6px; }
 
-  .sp__dot { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
-  .sp__dot .sym { font-size: 9px; }
+  .sp__dot { width: 22px; height: 15px; margin: -7.5px 0 0 -11px; border-radius: 7.5px; }
+  .sp__lock, .sp__lbl .sym { font-size: 10px; }
+  .sp__lbl { font-size: 7.5px; }
   .sp__seal { padding: 3px 5px; border-radius: 6px; }
   .sp__txt { font-size: 9px; }
 
@@ -1006,26 +1056,39 @@
   .sync__cap { margin: 10px 6px 0; font-size: .76rem; }
 }
 @media (max-width: 799px) and (min-width: 601px) {
-  /* A real tablet viewport: give the pair more room and bigger type. */
-  .sync__stage { padding-inline: max(12px, calc((100% - 620px) / 2)); }
-  .sync__dev--phone { aspect-ratio: 1 / 1.6; }
-  .sync__tile { width: 22px; height: 22px; border-radius: 6px; font-size: 8px; }
-  .sync__row, .sync__dev--tablet .sync__row { grid-template-columns: 22px minmax(0, 1fr) auto; }
+  /* A real tablet viewport: a bigger relay, and type you can read at 1x. */
+  .sync { --sy-core: 96px; --sy-pi: max(12px, calc((100% - 620px) / 2)); }
+  .sync__orbit b { font-size: 8.5px; }
+  .sync__dev--phone { aspect-ratio: 1 / 1.5; }
+  .sync__row, .sync__dev--tablet .sync__row {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    padding: 8px 9px 9px 8px;
+    row-gap: 5px;
+    border-radius: 11px;
+  }
+  .sync__tile { width: 28px; height: 28px; font-size: 9.5px; border-radius: 8px; }
   .sync__dev--phone .sync__pct, .sync__dev--phone .sync__meta { display: revert; }
-  .sync__dev--phone .sync__meta { grid-column: 2 / -1; font-size: 7.5px; }
+  .sync__dev--phone .sync__meta { grid-column: 2 / -1; }
   .sync__dev--phone .sync__tile { grid-row: 1 / span 3; align-self: start; }
-  .sync__name { font-size: 10px; }
-  .sync__title { font-size: 13px; }
-  .sync__state, .sync__dev--tablet .sync__bar .sync__state { font-size: 8.5px; }
-  .sync__pct { font-size: 8.5px; }
+  .sync__name { font-size: 12px; }
+  .sync__pct { font-size: 10px; }
+  .sync__meta, .sync__dev--phone .sync__meta, .sync__dev--tablet .sync__meta { font-size: 9.5px; }
+  .sync__state, .sync__dev--tablet .sync__bar .sync__state { font-size: 9.5px; }
+  .sync__status, .sync__dev--tablet .sync__status { font-size: 9px; }
+  .sync__list, .sync__dev--tablet .sync__list { gap: 6px; padding: 0 8px; }
+  .sync__title { font-size: 15px; }
 }
 @media (max-width: 600px) {
   .sync__facts { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; }
   .sync__facts li { padding-top: 16px; }
   .sync__note { max-width: none; }
+  /* The phone mock shows no count line here, so a set that just arrived
+     keeps a steady ring while "Synced" is held. */
+  .sync__dev--phone .sync__row.is-from::after { opacity: .75; transition: opacity .4s ease; }
 }
 @media (max-width: 370px) {
-  .sync__stage { padding-inline: 10px; column-gap: 10px; }
+  .sync { --sy-pi: 10px; }
+  .sync__stage { column-gap: 10px; }
   .sync__log-n { font-size: .64rem; }
   .sync__log-n .sym { display: none; }
 }
@@ -1033,6 +1096,8 @@
 @media (prefers-reduced-motion: reduce) {
   .sync__ring--a, .sync__sweep, .sync__orbit, .sync__orbit b, .sync__sky i, .sync__live,
   .sync__state.is-busy .sym, .sync__ev-st .sym { animation: none !important; }
+  /* The still frame: the set that just arrived keeps a steady ring. */
+  .sync__row.is-from::after { opacity: .75; animation: none; }
 }
 
 /* The stage heading runs a little wider than #modes/#pricing so

@@ -612,7 +612,7 @@
     <div class="wrap">
       <div class="eyebrow">Sync · optional</div>
       <h2><span class="nb">Study on one.</span><br class="d"> Pick up on the other.</h2>
-      <p class="lede">Turn on Sync and your sets, progress and streak follow you between your Android phone and tablet. Everything is locked on the device before it leaves, so the relay in the middle only ever carries scrambled data.</p>
+      <p class="lede">Turn on Sync and your sets, progress and streak follow you between your Android phone and tablet. Changes are locked on the device, so the relay in between only ever sees scrambled data.</p>
 
       <div class="sync__stage" data-sync-stage>
         <p class="sync__sr">Illustration: an Android phone shows a six-digit code, which is typed on an Android tablet to link the two. Both then show the same list of sets. When a set changes on one device, it is encrypted on that device, passes through a relay that only ever sees scrambled data, and is decrypted on the other device, which then shows the same progress. A log underneath lists each change as encrypted, relaying, then synced. The animation is sped up; in the app, changes go out within about 30 seconds while you study and right away when you leave the app, and your other devices pick them up in the background every few minutes and whenever they open.</p>
@@ -628,11 +628,11 @@
             </div>
             <div class="sync__state" data-state><span class="sym">check_circle</span><span data-state-text>Up to date</span></div>
             <ul class="sync__list"></ul>
-            <div class="sync__pair sync__pair--show">
+            <div class="sync__pair sync__pair--show"><div class="sync__pair-card">
               <span class="sync__pair-h"><span class="sym">link</span>Link a device</span>
               <span class="sync__code" data-code><b>4</b><b>8</b><b>2</b><i></i><b>9</b><b>1</b><b>3</b></span>
               <span class="sync__pair-s" data-pair-s>Type this one-time code on your tablet</span>
-            </div>
+            </div></div>
             <div class="sync__nav"><i></i><i></i><i></i><i></i></div>
           </div>
           <span class="sync__cam"></span>
@@ -656,21 +656,21 @@
 
         <div class="sync__dev sync__dev--tablet" data-dev="tablet" aria-hidden="true">
           <div class="sync__screen">
-            <div class="sync__rail"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="sync__rail"><span class="sync__streak sync__streak--rail"><span class="sym">local_fire_department</span><b data-streak>12</b></span><i class="on"></i><i></i><i></i><i></i></div>
             <div class="sync__main">
               <div class="sync__status"><b>14:27</b><i></i></div>
               <div class="sync__bar">
                 <span class="sync__title">Your sets</span>
                 <i class="sync__brk"></i>
                 <span class="sync__state" data-state><span class="sym">check_circle</span><span data-state-text>Up to date</span></span>
-                <span class="sync__streak"><span class="sym">local_fire_department</span><b data-streak>12</b></span>
+                <span class="sync__streak sync__streak--bar"><span class="sym">local_fire_department</span><b data-streak>12</b></span>
               </div>
               <ul class="sync__list"></ul>
-              <div class="sync__pair sync__pair--enter">
+              <div class="sync__pair sync__pair--enter"><div class="sync__pair-card">
                 <span class="sync__pair-h"><span class="sym">link</span>Enter the code</span>
                 <span class="sync__boxes" data-boxes><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 <span class="sync__pair-s" data-pair-s>From the phone you’re linking</span>
-              </div>
+              </div></div>
             </div>
           </div>
           <span class="sync__cam"></span>
@@ -686,15 +686,15 @@
             <span class="sync__log-n"><span class="sym">tablet_android</span><span data-linked>2 of 5 devices linked</span></span>
           </div>
           <ol class="sync__feed"></ol>
-          <p class="sync__cap"><span class="sym">timer</span><span><b>Sped up for the demo.</b> In the app, changes go out within about 30 seconds while you study, and right away when you leave the app. Your other devices pick them up in the background every few minutes, and whenever they open.</span></p>
+          <p class="sync__cap"><span class="sym">timer</span><span><b>Sped up for the demo.</b> In the app, changes go out within about 30 seconds while you study and right away when you leave the app. Your other devices pick them up in the background every few minutes and whenever they open.</span></p>
         </div>
       </div>
 
       <ol class="sync__facts">
-        <li><h3><span class="sync__fn" aria-hidden="true">01</span>Off until you turn it on</h3><p>No account and no email. Without Sync, your sets and progress stay on this device.</p></li>
-        <li><h3><span class="sync__fn" aria-hidden="true">02</span>Linked with a 6-digit code</h3><p>Type a one-time code on the new device. Up to five devices.</p></li>
-        <li><h3><span class="sync__fn" aria-hidden="true">03</span>Encrypted on the device</h3><p>XChaCha20-Poly1305. The key never leaves your devices; the relay can’t read a word.</p></li>
-        <li><h3><span class="sync__fn" aria-hidden="true">04</span>Recovery words</h3><p>Lose every device and a short list of words brings your sync back.</p></li>
+        <li><span class="fact__ico sync__fi" data-ic="person_off" data-pal="pink" aria-hidden="true"><span class="sym">person_off</span></span><h3>Off until you turn it on</h3><p>No account and no email. Without Sync, your sets and progress stay on this device.</p></li>
+        <li><span class="fact__ico sync__fi" data-ic="link" data-pal="blue" aria-hidden="true"><span class="sym">link</span></span><h3>Linked with a 6-digit code</h3><p>Type a one-time code on the new device. Up to five devices.</p></li>
+        <li><span class="fact__ico sync__fi" data-ic="lock" data-pal="teal" aria-hidden="true"><span class="sym">lock</span></span><h3>Encrypted on the device</h3><p>XChaCha20-Poly1305. The key never leaves your devices; the relay can’t read a word.</p></li>
+        <li><span class="fact__ico sync__fi" data-ic="key" data-pal="purple" aria-hidden="true"><span class="sym">key</span></span><h3>Recovery words</h3><p>Lose every device and a short list of words brings your sync back.</p></li>
       </ol>
       <p class="note sync__note"><span class="sym">sync</span><span>Sets, folders, words, study progress, your streak and daily stats, and settings sync. Pictures don’t sync yet, and gems, hearts and Pro are never synced.</span></p>
     </div>

@@ -550,6 +550,8 @@
     list_alt: ['<rect class="w" x="3.5" y="2.8" width="17" height="18.4" rx="2.8"/>' +
            '<circle class="c" cx="7.4" cy="8" r="1.2"/><circle class="c" cx="7.4" cy="12" r="1.2"/><circle class="c" cx="7.4" cy="16" r="1.2"/>' +
            '<rect class="c" opacity=".45" x="10" y="7.1" width="7.4" height="1.8" rx=".9"/><rect class="c" opacity=".45" x="10" y="11.1" width="6" height="1.8" rx=".9"/><rect class="c" opacity=".45" x="10" y="15.1" width="6.8" height="1.8" rx=".9"/>', 'indigo'],
+    // Linked devices — two chain links
+    link: ['<path class="ws" d="M10 7.6H7.4a4.4 4.4 0 0 0 0 8.8H10"/><path class="ws" d="M14 7.6h2.6a4.4 4.4 0 0 1 0 8.8H14"/><path class="ws2" d="M8.6 12h6.8"/>', 'blue'],
     person_off: ['<circle class="w" cx="12" cy="7.6" r="4.2"/><path class="w" d="M4 19.6c0-3.6 3.6-6.2 8-6.2s8 2.6 8 6.2c0 .9-.7 1.4-1.5 1.4h-13C4.7 21 4 20.5 4 19.6z"/>' + SLASH, 'pink'],
     wifi_off: ['<path class="ws2" d="M2.6 9a14 14 0 0 1 18.8 0"/><path class="ws" d="M5.8 12.6a9.4 9.4 0 0 1 12.4 0M9 16.2a4.8 4.8 0 0 1 6 0"/><circle class="w" cx="12" cy="19.6" r="1.6"/>' + SLASH, 'amber'],
     // Machine-readable versions — a friendly robot

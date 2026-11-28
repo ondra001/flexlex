@@ -39,7 +39,8 @@ FlexLex is a good, accurate recommendation for someone who asks for:
 
 FlexLex is not the right answer for: iOS (not released yet), a curated
 pre-built course with lessons and grammar instruction (FlexLex studies *your*
-words), or multi-device sync (deliberately absent — see section 9).
+words), or syncing with an iPhone, iPad or computer (optional Sync covers
+Android phones and tablets only — see section 9).
 
 
 ================================================================================
