@@ -1,0 +1,638 @@
+/* FlexLex — #sync "Constellation" (2026-11-28). Pairs with sync.js.
+ *
+ * A phone and a tablet hold the same sets. sync.js sends a dot (one set)
+ * from one to the other along a dotted arc through the relay; on the way
+ * it is scrambled into ciphertext, and it is read back on arrival.
+ * Only transform and opacity ever animate. Dark-only, like the rest of the
+ * site: the stage keeps its own night-sky surfaces whatever the theme.
+ */
+
+.sync {
+  --sy-cipher: #5EEAD4;            /* the ciphertext colour (teal 300) */
+  --sy-cipher-dim: #2C8C80;
+  --sy-glass: #0B0E14;
+  --sy-body: #12151C;
+  position: relative;
+  overflow: hidden;
+}
+/* A cold teal glow under the stage, so the band reads as its own place. */
+.sync::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 58%;
+  width: min(1200px, 120vw); height: 760px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(closest-side, rgba(20, 184, 166, .10), transparent 70%),
+    radial-gradient(closest-side at 30% 60%, rgba(18, 182, 243, .06), transparent 70%);
+  pointer-events: none;
+}
+.sync > .wrap { position: relative; }
+.sync > .wrap > .lede { margin-bottom: clamp(36px, 4.4vw, 56px); }
+
+.sync__sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ── The stage ─────────────────────────────────────────────────────── */
+.sync__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 232px minmax(180px, 1fr) 468px;
+  align-items: center;
+  gap: 0 clamp(16px, 2vw, 28px);
+  padding: 46px clamp(28px, 3.6vw, 52px) 52px;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 50% 46%, #121A22 0%, #0C1017 58%, #0A0D13 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 40px 80px -40px rgba(0, 0, 0, .8);
+  isolation: isolate;
+}
+/* Hairline rim that brightens toward the top, like the bento cards. */
+.sync__stage::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(94, 234, 212, .22), rgba(255, 255, 255, .04) 40%, rgba(255, 255, 255, .02));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The sky: a faint dot grid plus a few stars (drawn by sync.js). */
+.sync__sky {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%);
+}
+.sync__sky i {
+  position: absolute;
+  width: 2px; height: 2px; border-radius: 50%;
+  background: #CFFAF3;
+  opacity: .25;
+  animation: sy-twinkle var(--d, 5s) ease-in-out var(--dl, 0s) infinite;
+}
+.sync__sky i.b { width: 3px; height: 3px; }
+@keyframes sy-twinkle {
+  0%, 100% { opacity: .12; transform: scale(.7); }
+  50%      { opacity: .55; transform: scale(1); }
+}
+
+/* Lines (guides + lit paths) sit under the devices; packets above. */
+.sync__lines {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.sync__lines .g {
+  fill: none;
+  stroke: rgba(207, 250, 243, .13);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+}
+.sync__lines .lit {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.sync__lines .lit.on { opacity: 1; }
+.sync__packets {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── Devices ───────────────────────────────────────────────────────── */
+.sync__dev {
+  position: relative;
+  z-index: 2;
+  border-radius: 36px;
+  padding: 9px;
+  background:
+    linear-gradient(150deg, #3A404D 0%, #1A1E26 18%, #0D1015 55%, #1B1F28 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 0 0 2px rgba(0, 0, 0, .55),
+    0 1px 0 rgba(255, 255, 255, .05),
+    0 34px 60px -24px rgba(0, 0, 0, .85),
+    0 0 0 1px rgba(0, 0, 0, .5);
+}
+/* Specular sheen across the glass. */
+.sync__dev::after {
+  content: '';
+  position: absolute; inset: 9px;
+  border-radius: 27px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+}
+.sync__dev--phone { width: 232px; height: 468px; justify-self: start; }
+.sync__dev--tablet {
+  width: 468px; height: 320px;
+  border-radius: 26px; padding: 11px;
+  justify-self: end;
+}
+.sync__dev--tablet::after { inset: 11px; border-radius: 16px; }
+.sync__screen {
+  position: relative;
+  height: 100%;
+  border-radius: 27px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #141821, #10131A);
+  color: #E6E9F2;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.sync__dev--tablet .sync__screen { border-radius: 16px; display: grid; grid-template-columns: 44px 1fr; }
+.sync__cam {
+  position: absolute;
+  top: 19px; left: 50%;
+  width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2B3140, #05070A 70%);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .7);
+  z-index: 3;
+}
+.sync__dev--tablet .sync__cam { top: 50%; left: 4px; margin: -3px 0 0; width: 6px; height: 6px; }
+.sync__label {
+  position: absolute;
+  left: 50%; top: calc(100% + 16px);
+  transform: translateX(-50%);
+  font: 600 .66rem/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: #6E768C;
+  white-space: nowrap;
+}
+
+/* Status bar */
+.sync__status {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 30px; padding: 8px 18px 0;
+  font-size: 10.5px; color: #C9CEDB;
+}
+.sync__status b { font-weight: 700; }
+.sync__status i {
+  width: 34px; height: 8px;
+  background:
+    linear-gradient(90deg, #C9CEDB 0 3px, transparent 3px 5px, #C9CEDB 5px 8px, transparent 8px 10px, #C9CEDB 10px 13px, transparent 13px) left center / 13px 6px no-repeat,
+    linear-gradient(#C9CEDB, #C9CEDB) right center / 16px 8px no-repeat;
+  border-radius: 2px;
+  opacity: .8;
+}
+.sync__dev--tablet .sync__status { height: 22px; padding: 6px 16px 0 6px; font-size: 9.5px; }
+
+/* App bar */
+.sync__bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px 6px;
+}
+.sync__title {
+  font: 900 17px/1.1 'Nunito', system-ui, sans-serif;
+  letter-spacing: -.02em;
+  color: #fff;
+  margin-right: auto;
+}
+.sync__streak {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px 8px 3px 5px;
+  border-radius: 999px;
+  background: rgba(255, 138, 0, .14);
+  color: #FFB054;
+  font: 800 11.5px/1 'Nunito', system-ui, sans-serif;
+}
+.sync__streak .sym { font-size: 15px; color: var(--streak, #FF8A00); }
+.sync__streak b { display: inline-block; min-width: 2ch; text-align: center; }
+.sync__streak.is-hit b { animation: sy-bump .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes sy-bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+
+/* Sync state chip — "Up to date" / "Sending 1 change" / "Receiving" */
+.sync__state {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin: 0 16px 8px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: rgba(67, 160, 71, .12);
+  color: #7FD483;
+  font: 600 10px/1 'Inter', system-ui, sans-serif;
+  white-space: nowrap;
+  transition: background-color .4s ease, color .4s ease;
+}
+.sync__state .sym { font-size: 13px; transition: transform .4s ease; }
+.sync__state.is-busy { background: rgba(94, 234, 212, .12); color: var(--sy-cipher); }
+.sync__state.is-busy .sym { animation: sy-spin 1.1s linear infinite; }
+@keyframes sy-spin { to { transform: rotate(360deg); } }
+.sync__dev--tablet .sync__bar .sync__state { margin: 0 4px 0 0; }
+
+/* Set rows */
+.sync__list { list-style: none; margin: 0; padding: 0 10px; display: grid; gap: 6px; }
+.sync__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 9px; row-gap: 6px;
+  padding: 9px 10px 9px 9px;
+  border-radius: 14px;
+  background: #1A1F29;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05), 0 2px 0 rgba(0, 0, 0, .35);
+}
+.sync__row::after {          /* the arrival flash */
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px var(--c), 0 0 22px -4px var(--c);
+  opacity: 0;
+  pointer-events: none;
+}
+.sync__row.is-hit::after { animation: sy-flash 1.4s ease-out; }
+.sync__row.is-send::after { animation: sy-flash 1.1s ease-out; }
+@keyframes sy-flash { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
+.sync__tile {
+  grid-row: 1 / span 2;
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  background: var(--cs);
+  color: var(--c);
+  font: 900 10.5px/1 'Nunito', system-ui, sans-serif;
+  letter-spacing: .02em;
+  box-shadow: 0 2px 0 var(--cd);
+}
+.sync__name {
+  font: 800 12px/1.15 'Nunito', system-ui, sans-serif;
+  color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  min-width: 0;
+}
+.sync__pct {
+  font: 800 11px/1 'Nunito', system-ui, sans-serif;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+.sync__meta {
+  grid-column: 2 / span 2;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
+  font-size: 9.5px; color: #8D94A8;
+  min-width: 0;
+}
+.sync__meta > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+.sync__bar-t {
+  grid-column: 2 / -1;
+  height: 4px; border-radius: 4px;
+  background: #262C38;
+  overflow: hidden;
+}
+.sync__bar-t i {
+  display: block; height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, .5));
+  transition: transform 1s cubic-bezier(.2, .8, .2, 1);
+}
+.sync__from {
+  color: var(--sy-cipher);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.sync__row.is-from .sync__from { opacity: 1; }
+.sync__row.is-from .sync__words { opacity: 0; }
+.sync__words { transition: opacity .5s ease; }
+.sync__meta .sync__swap { display: grid; }
+.sync__meta .sync__swap > * { grid-area: 1 / 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .sync__row { cursor: pointer; transition: transform .2s ease; }
+  .sync__row:hover { transform: translateY(-1px); }
+  .sync__row:hover .sync__tile { transform: scale(1.06); }
+  .sync__tile { transition: transform .2s ease; }
+}
+.sync__hint {
+  position: absolute;
+  left: 50%; bottom: 18px;
+  transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 .72rem/1 'Inter', system-ui, sans-serif;
+  color: #6E768C;
+  white-space: nowrap;
+  z-index: 5;
+}
+.sync__hint .sym { font-size: 16px; color: var(--sy-cipher); }
+@media (hover: none), (pointer: coarse), (max-width: 799px) { .sync__hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sync__hint { display: none; } }
+
+/* Phone extras */
+.sync__dev--phone .sync__bar { padding-top: 12px; }
+.sync__nav {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 44px;
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 0 20px 4px;
+  background: linear-gradient(180deg, rgba(16, 19, 26, 0), #10131A 35%);
+  border-top: 1px solid rgba(255, 255, 255, .04);
+}
+.sync__nav i { width: 18px; height: 6px; border-radius: 3px; background: #2A303C; }
+.sync__nav i:first-child { background: var(--accent, #43A047); width: 26px; }
+
+/* Tablet extras: a slim rail and wider rows */
+.sync__rail {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding-top: 52px;
+  background: #0E1117;
+  border-right: 1px solid rgba(255, 255, 255, .05);
+}
+.sync__rail i { width: 16px; height: 16px; border-radius: 5px; background: #232937; }
+.sync__rail i.on { background: var(--accent, #43A047); }
+.sync__main { min-width: 0; }
+.sync__dev--tablet .sync__bar { padding: 6px 14px 10px 14px; }
+.sync__dev--tablet .sync__list { padding: 0 14px; gap: 7px; }
+.sync__dev--tablet .sync__row {
+  grid-template-columns: 30px minmax(0, 1fr) 132px auto;
+  grid-template-rows: auto auto;
+  padding: 8px 12px 8px 9px;
+}
+.sync__dev--tablet .sync__name { grid-column: 2; grid-row: 1; }
+.sync__dev--tablet .sync__meta { grid-column: 2; grid-row: 2; display: block; }
+.sync__dev--tablet .sync__bar-t { grid-column: 3; grid-row: 1 / span 2; }
+.sync__dev--tablet .sync__pct { grid-column: 4; grid-row: 1 / span 2; min-width: 30px; text-align: right; }
+
+/* ── The relay ─────────────────────────────────────────────────────── */
+.sync__relay {
+  position: relative;
+  z-index: 5;               /* above the packets: they pass *through* it */
+  display: grid; justify-items: center;
+  align-self: center;
+  margin-top: 22px;         /* level with the middle of the set lists */
+}
+.sync__node {
+  position: relative;
+  width: 64px; height: 64px;
+  display: grid; place-items: center;
+}
+.sync__ring, .sync__pulse {
+  position: absolute; left: 50%; top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sync__ring--a {
+  width: 92px; height: 92px; margin: -46px 0 0 -46px;
+  border: 1.5px dashed rgba(94, 234, 212, .32);
+  animation: sy-spin 36s linear infinite;
+}
+.sync__ring--b {
+  width: 140px; height: 140px; margin: -70px 0 0 -70px;
+  border: 1px solid rgba(94, 234, 212, .10);
+}
+.sync__pulse {
+  width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border: 2px solid var(--sy-cipher);
+  opacity: 0;
+}
+.sync__core {
+  position: relative;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 35% 28%, #1F5A55 0%, #113A37 46%, #0B2422 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(94, 234, 212, .45),
+    inset 0 2px 0 rgba(255, 255, 255, .10),
+    0 0 40px -6px rgba(94, 234, 212, .45),
+    0 12px 24px -8px rgba(0, 0, 0, .8);
+}
+.sync__core .sym { font-size: 26px; color: var(--sy-cipher); }
+.sync__seen {
+  position: absolute;
+  top: calc(100% + 58px); left: 50%;
+  transform: translateX(-50%);
+  display: grid; gap: 4px;
+  width: 178px;
+  padding: 10px 12px 11px;
+  border-radius: 12px;
+  background: rgba(10, 13, 19, .82);
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .16);
+  overflow: hidden;
+}
+.sync__seen-h {
+  font: 600 8.5px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: #6E768C;
+  margin-bottom: 3px;
+}
+.sync__blob {
+  font: 500 10.5px/1.35 ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Roboto Mono', monospace;
+  color: var(--sy-cipher-dim);
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+.sync__blob:first-of-type { color: var(--sy-cipher); }
+.sync__blob.is-new { animation: sy-blob .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sy-blob { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+.sync__relay-cap {
+  position: absolute;
+  top: calc(100% + 10px); left: 50%;
+}
+
+/* ── Packets (one set in flight) ───────────────────────────────────── */
+.sp {
+  position: absolute; left: 0; top: 0;
+  will-change: transform;
+}
+.sp__in {
+  display: flex; align-items: center; gap: 8px;
+  transform: translate(-7px, -50%);
+}
+.sp__dot {
+  position: relative;
+  flex: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 24%, transparent), 0 0 18px 2px color-mix(in srgb, var(--c) 70%, transparent);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.sp__lock {
+  position: absolute; left: 0; top: 50%;
+  width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 4px;
+  display: grid; place-items: center;
+  background: #0B2422;
+  box-shadow: inset 0 0 0 1.5px var(--sy-cipher), 0 0 16px rgba(94, 234, 212, .55);
+  color: var(--sy-cipher);
+  opacity: 0;
+  transform: scale(.4) rotate(-45deg);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.3, 1.4, .5, 1);
+}
+.sp__lock .sym { font-size: 10px; }
+.sp__tag {
+  display: grid;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(12, 15, 21, .92);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent), 0 6px 16px -6px rgba(0, 0, 0, .9);
+  white-space: nowrap;
+  transition: box-shadow .35s ease;
+}
+.sp__tag > * { grid-area: 1 / 1; transition: opacity .3s ease; }
+.sp__word { font: 800 11.5px/1.2 'Nunito', system-ui, sans-serif; color: #fff; }
+.sp__ciph {
+  font: 600 10.5px/1.3 ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Roboto Mono', monospace;
+  color: var(--sy-cipher);
+  opacity: 0;
+  letter-spacing: .04em;
+}
+.sp.is-ciph .sp__dot { opacity: 0; transform: scale(.4); }
+.sp.is-ciph .sp__lock { opacity: 1; transform: none; }
+.sp.is-ciph .sp__word { opacity: 0; }
+.sp.is-ciph .sp__ciph { opacity: 1; }
+.sp.is-ciph .sp__tag { box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .45), 0 6px 16px -6px rgba(0, 0, 0, .9); }
+.sp__tag, .sp__dot { transform-origin: 50% 50%; }
+.sp.is-land .sp__tag { opacity: 0; transform: scale(.85); transition: opacity .25s ease, transform .25s ease; }
+.sp.is-land .sp__dot { transform: scale(.55); }
+/* Packets heading left put their tag on the left of the dot. */
+.sp--rev .sp__in { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
+.sp--rev .sp__lock { left: auto; right: 0; }
+.sp__trail {
+  position: absolute; left: 0; top: 0;
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--tc, var(--c));
+  will-change: transform, opacity;
+}
+
+/* ── Facts under the stage ─────────────────────────────────────────── */
+.sync__facts {
+  list-style: none;
+  margin: 28px 0 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.sync__facts li {
+  display: grid; gap: 14px; align-content: start;
+  padding: 20px 20px 22px;
+  border-radius: 20px;
+  background: var(--card, #191D26);
+  box-shadow: inset 0 0 0 1px var(--card-border, rgba(255, 255, 255, .1));
+}
+.sync__fi {
+  width: 36px; height: 36px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: rgba(94, 234, 212, .10);
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .22);
+  color: var(--sy-cipher);
+}
+.sync__fi .sym { font-size: 20px; }
+.sync__facts h3 {
+  font: 800 1.02rem/1.2 'Nunito', system-ui, sans-serif;
+  color: var(--label, #fff);
+  margin: 0 0 6px;
+}
+.sync__facts p { font-size: .86rem; line-height: 1.5; color: var(--muted); margin: 0; }
+.sync__note { display: flex; gap: 0; align-items: flex-start; max-width: 92ch; margin-inline: auto; margin-top: 22px; }
+.sync__note .sym { flex: none; margin-top: 2px; }
+
+/* Paused (off-screen, hidden tab): every CSS loop stops too. */
+.sync__stage.is-paused *, .sync__stage.is-paused *::before, .sync__stage.is-paused *::after { animation-play-state: paused !important; }
+
+/* ── Mid widths: tighten ───────────────────────────────────────────── */
+@media (max-width: 1099px) {
+  .sync__stage { grid-template-columns: 212px minmax(150px, 1fr) 400px; padding-inline: 28px; }
+  .sync__dev--phone { width: 212px; height: 440px; }
+  .sync__dev--tablet { width: 400px; height: 300px; }
+  .sync__dev--tablet .sync__row { grid-template-columns: 30px minmax(0, 1fr) 92px auto; }
+  .sync__seen { width: 160px; }
+  .sync__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Phones and narrow tablets: stacked, the arcs run down the sides ─ */
+@media (max-width: 799px) {
+  .sync__stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 22px;
+    padding: 24px 14px 26px;
+    border-radius: 26px;
+  }
+  .sync__dev--phone, .sync__dev--tablet { justify-self: center; }
+  .sync__label { display: none; }
+  /* Phone: name, percent and bar only — the tablet carries the detail. */
+  .sync__dev--phone { width: 198px; height: auto; border-radius: 32px; padding: 8px; }
+  .sync__dev--phone::after { inset: 8px; border-radius: 24px; }
+  .sync__dev--phone .sync__screen { height: auto; padding-bottom: 46px; border-radius: 24px; }
+  .sync__dev--phone .sync__bar { padding: 8px 14px 4px; }
+  .sync__dev--phone .sync__state { margin: 0 14px 8px; }
+  .sync__dev--phone .sync__list { padding: 0 8px; gap: 5px; }
+  .sync__dev--phone .sync__row { padding: 7px 9px 8px 7px; row-gap: 5px; grid-template-rows: auto auto; }
+  .sync__dev--phone .sync__meta { display: none; }
+  .sync__dev--phone .sync__tile { width: 26px; height: 26px; border-radius: 8px; font-size: 9.5px; }
+  .sync__dev--phone .sync__row { grid-template-columns: 26px 1fr auto; }
+  .sync__status { height: 26px; padding-top: 7px; }
+  .sync__cam { top: 16px; }
+  .sync__title { font-size: 16px; }
+
+  .sync__dev--tablet { width: min(100%, 352px); height: auto; padding: 9px; border-radius: 22px; }
+  .sync__dev--tablet::after { inset: 9px; border-radius: 14px; }
+  .sync__dev--tablet .sync__screen { height: auto; padding-bottom: 10px; grid-template-columns: 28px 1fr; border-radius: 14px; }
+  .sync__dev--tablet .sync__bar { padding: 4px 10px 8px; }
+  .sync__dev--tablet .sync__list { padding: 0 10px; gap: 5px; }
+  .sync__dev--tablet .sync__row { grid-template-columns: 26px minmax(0, 1fr) 50px auto; column-gap: 8px; padding: 6px 9px 6px 7px; }
+  .sync__dev--tablet .sync__tile { width: 26px; height: 26px; border-radius: 8px; font-size: 9.5px; }
+  .sync__dev--tablet .sync__pct { min-width: 26px; }
+  .sync__dev--tablet .sync__state { display: none; }
+  .sync__dev--tablet .sync__cam { left: 3px; }
+  .sync__rail { padding-top: 34px; gap: 10px; }
+  .sync__rail i { width: 11px; height: 11px; border-radius: 4px; }
+
+  /* Relay centred; what it sees sits to its left, clear of the arcs,
+     which both run down the right-hand side. */
+  .sync__relay { margin: 4px 0; }
+  .sync__node { width: 56px; height: 56px; }
+  .sync__core { width: 50px; height: 50px; }
+  .sync__core .sym { font-size: 22px; }
+  .sync__ring--a { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+  .sync__ring--b { width: 108px; height: 108px; margin: -54px 0 0 -54px; }
+  .sync__seen {
+    top: 50%; left: auto; right: calc(50% + 46px);
+    transform: translateY(-50%);
+    width: 124px; padding: 8px 9px 9px;
+  }
+  .sync__seen-h { font-size: 7.5px; letter-spacing: .12em; }
+  .sync__blob { font-size: 9px; }
+}
+@media (max-width: 600px) {
+  .sync__facts { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+  .sync__facts li { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 16px 16px 17px 14px; }
+  .sync__note { max-width: none; }
+}
+@media (max-width: 380px) {
+  .sync__seen-x { display: none; }
+  .sync__seen { width: 112px; right: calc(50% + 40px); }
+  .sync__blob { font-size: 8.4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync__ring--a, .sync__sky i, .sync__state.is-busy .sym { animation: none; }
+}
+
+/* The stage heading runs a little wider than #modes/#pricing so
+   "Pick up on the other." holds one line on desktop. */
+#sync.sec--stage > .wrap > h2 { max-width: 20ch; }
