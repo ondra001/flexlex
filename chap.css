@@ -14,6 +14,10 @@
   text-transform: none;
   letter-spacing: 0;
   margin-bottom: 22px;
+  /* Always on the left, even over a centred heading (stage bands, pricing,
+     the download finale): it reads as the chapter's margin note. */
+  margin-left: 0 !important;
+  margin-right: auto !important;
 }
 .eyebrow.chap::before { display: none; }
 .eyebrow.chap > b {
