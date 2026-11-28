@@ -1237,7 +1237,9 @@
   .sync__log-n .sym { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Reduced motion no longer stills the stage (sync.js: the pause button
+   covers it), so this block is switched off. */
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px) {
   .sync__ring--a, .sync__sweep, .sync__orbit, .sync__orbit b, .sync__sky i, .sync__live,
   .sync__state.is-busy .sym, .sync__ev-st .sym { animation: none !important; }
   /* The still frame: the set that just arrived keeps a steady ring. */

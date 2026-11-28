@@ -21,7 +21,10 @@
   'use strict';
   var stage = document.querySelector('[data-sync-stage]');
   if (!stage) return;
-  var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // The moving demo IS the explanation, so it plays even when the system
+  // asks for reduced motion (Windows "Animation effects" off is common);
+  // the pause button (WCAG 2.2.2) stops all of it with one click.
+  var calm = false;
 
   var SETS = [
     { name: 'Das Wetter', lang: 'DE', c: 'blue',   known: 14, total: 24 },
