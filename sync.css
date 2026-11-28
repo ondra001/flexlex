@@ -1247,3 +1247,157 @@
 /* The stage heading runs a little wider than #modes/#pricing so
    "Pick up on the other." holds one line on desktop. */
 #sync.sec--stage > .wrap > h2 { max-width: 20ch; }
+
+/* ═══ Real devices (Nov 28 pass) ═══════════════════════════════════════
+   Thin bezels, real proportions, and screens that look like FlexLex:
+   set cards with progress rings, and the tablet in the app's two-pane
+   big-screen layout (set list + the open set). */
+.sync__dev {
+  padding: 4px;
+  border-radius: 32px;
+  background: linear-gradient(160deg, #4A5060 0%, #23272F 14%, #0B0D11 50%, #262A33 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset 0 0 0 2.5px #05060A,
+    0 40px 70px -30px rgba(0, 0, 0, .9),
+    0 0 0 1px rgba(0, 0, 0, .6);
+}
+.sync__dev::after { inset: 4px; border-radius: 28px; }
+.sync__screen { border-radius: 28px; background: #0F1218; }
+.sync__dev--phone .sync__cam { top: 12px; width: 7px; height: 7px; margin-left: -3.5px; }
+.sync__dev--tablet { padding: 6px; border-radius: 22px; height: 338px; }
+.sync__dev--tablet::after { inset: 6px; border-radius: 16px; }
+.sync__dev--tablet .sync__cam { left: 1px; width: 4px; height: 4px; margin-top: -2px; }
+/* Side buttons: a hint of hardware. */
+.sync__dev--phone::before {
+  content: ''; position: absolute; right: -2.5px; top: 96px;
+  width: 2.5px; height: 46px; border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg, #2A2F39, #3E4452);
+}
+.sync__dev--tablet::before {
+  content: ''; position: absolute; top: -2.5px; left: 64px;
+  width: 40px; height: 2.5px; border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #3E4452, #2A2F39);
+}
+
+/* Set rows as the app's cards: tile · name + count · ring with %. */
+.sync__row {
+  grid-template-columns: 30px 1fr 34px;
+  column-gap: 10px; row-gap: 2px;
+  padding: 9px 9px 9px 9px;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 60%),
+    #181D28;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 2px 0 rgba(0, 0, 0, .35);
+}
+.sync__row .sync__bar-t { display: none; }
+.sync__row .sync__meta { grid-column: 2; grid-row: 2; }
+.sync__row .sync__name { grid-column: 2; grid-row: 1; }
+.sync__ringw, .sync__row .sync__pct { grid-column: 3; grid-row: 1 / span 2; }
+.sync__ringw { width: 34px; height: 34px; }
+.sync__ringw svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.sync__ringw .t { fill: none; stroke: rgba(255, 255, 255, .09); stroke-width: 3.4; }
+.sync__ringw .v {
+  fill: none; stroke: var(--c); stroke-width: 3.4; stroke-linecap: round;
+  stroke-dasharray: 88; stroke-dashoffset: calc(88 * (1 - var(--p, .5)));
+  transition: stroke-dashoffset 1s cubic-bezier(.2, .8, .2, 1);
+}
+.sync__stage.no-tx .sync__ringw .v { transition: none !important; }
+.sync__row .sync__pct {
+  justify-self: center; align-self: center;
+  font: 800 8.5px/1 'Nunito', system-ui, sans-serif;
+  color: #E6E9F2;
+}
+.sync__dev--tablet .sync__row {
+  grid-template-columns: 30px 1fr 34px;
+  padding: 8px 9px;
+}
+.sync__dev--tablet .sync__tile { width: 30px; height: 30px; border-radius: 9px; font-size: 10.5px; grid-column: 1; grid-row: 1 / span 2; }
+.sync__dev--tablet .sync__name { grid-column: 2; grid-row: 1; }
+.sync__dev--tablet .sync__meta { grid-column: 2; grid-row: 2; }
+.sync__dev--tablet .sync__pct { grid-column: 3; grid-row: 1 / span 2; min-width: 0; text-align: center; }
+
+/* Tablet: two panes under the app bar. */
+.sync__panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 10px; padding: 0 12px 0 12px; }
+.sync__dev--tablet .sync__panes .sync__list { padding: 0; gap: 6px; }
+.sync__detail { display: grid; gap: 7px; align-content: start; min-width: 0; }
+.sync__dcard {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(70% 120% at 92% 10%, rgba(64, 84, 140, .85), transparent 70%),
+    radial-gradient(60% 130% at 4% 70%, rgba(30, 72, 96, .95), transparent 72%),
+    #17213D;
+  border: 1px solid rgba(110, 128, 180, .42);
+}
+.sync__dring { position: relative; width: 40px; height: 40px; flex: none; }
+.sync__dring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+.sync__dring .t { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 4; }
+.sync__dring .v { fill: none; stroke: #5FD8C6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 101; stroke-dashoffset: calc(101 * (1 - var(--p, .5))); transition: stroke-dashoffset 1s cubic-bezier(.2, .8, .2, 1); }
+.sync__dring b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 10px/1 'Nunito', system-ui, sans-serif; color: #fff; }
+.sync__dcard > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.sync__dname { font: 800 12.5px/1.2 'Nunito', system-ui, sans-serif; color: #fff; }
+.sync__dmeta { font-size: 8.5px; color: #AEB7CC; margin-top: 2px; white-space: nowrap; }
+.sync__dchips { display: flex; gap: 3px; margin-top: 4px; }
+.sync__dchips i { font: 700 7.5px/1 'Nunito', system-ui, sans-serif; font-style: normal; padding: 2.5px 5px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #E6E9F2; white-space: nowrap; }
+.sync__drev {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px; border-radius: 11px;
+  background: linear-gradient(180deg, #5BBE5E, #43A047);
+  box-shadow: 0 2.5px 0 #2E7D32;
+  font: 800 9.5px/1 'Nunito', system-ui, sans-serif; color: #fff;
+}
+.sync__drev b { padding: 2px 6px; border-radius: 99px; background: rgba(255, 255, 255, .2); }
+.sync__dlabel { font: 800 7.5px/1 'Nunito', system-ui, sans-serif; letter-spacing: .12em; color: #8E98AE; margin: 2px 0 0 2px; }
+.sync__dmodes { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.sync__dmodes span {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 6px; border-radius: 10px;
+  background: color-mix(in srgb, var(--m) 22%, #141821);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--m) 45%, #0b0d12);
+  font: 800 8.5px/1 'Nunito', system-ui, sans-serif; color: #fff;
+}
+.sync__dmodes span i {
+  width: 16px; height: 16px; border-radius: 5px; flex: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--m) 70%, #fff), var(--m));
+  box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, .2);
+}
+@media (max-width: 1099px) {
+  /* Narrower tablets show just the list, as the app does in portrait. */
+  .sync__panes { grid-template-columns: 1fr; }
+  .sync__detail { display: none; }
+}
+
+/* Locks in flight: a glossy round chip with a real padlock, big enough
+   to read as "locked" at a glance. */
+.sp.is-lock .sp__dot {
+  width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+}
+.sp__dot::before {
+  background: radial-gradient(circle at 35% 28%, #CFFAF3 0%, #5EEAD4 38%, #19A794 100%);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, .2), 0 0 18px 3px rgba(94, 234, 212, .55), inset 0 -2px 0 rgba(0, 0, 0, .18);
+}
+.sp__lock { font-size: 14px; }
+
+.sync__drev--ph { margin: 10px 10px 0; padding: 9px; font-size: 10.5px; border-radius: 12px; box-shadow: 0 3px 0 #2E7D32; }
+.sync__stage.is-pairing .sync__drev--ph { opacity: .18; }
+@media (max-width: 600px) {
+  /* The small phone layout keeps the compact rows; the ring shrinks with them. */
+  .sync__row, .sync__dev--tablet .sync__row {
+    grid-template-columns: 18px minmax(0, 1fr) 20px;
+    column-gap: 5px; padding: 5px 5px 5px 5px; border-radius: 10px;
+  }
+  .sync__dev--tablet .sync__tile, .sync__row .sync__tile { width: 18px; height: 18px; border-radius: 5px; font-size: 6.5px; }
+  .sync__ringw { width: 20px; height: 20px; }
+  .sync__row .sync__pct, .sync__dev--tablet .sync__pct { font-size: 5.5px; }
+  .sync__drev--ph { display: none; }
+  .sync__dev { padding: 3px; border-radius: 20px; }
+  .sync__dev::after { inset: 3px; border-radius: 17px; }
+  .sync__screen { border-radius: 17px; }
+  .sync__dev--tablet { padding: 4px; border-radius: 14px; }
+  .sync__dev--tablet::after { inset: 4px; border-radius: 10px; }
+  .sync__dev--tablet .sync__screen { border-radius: 10px; }
+  .sync__dev--phone::before { top: 60px; height: 30px; }
+}

@@ -86,6 +86,7 @@
       li.innerHTML =
         '<span class="sync__tile">' + s.lang + '</span>' +
         '<span class="sync__name">' + s.name + '</span>' +
+        '<span class="sync__ringw"><svg viewBox="0 0 34 34"><circle class="t" cx="17" cy="17" r="14"/><circle class="v" cx="17" cy="17" r="14"/></svg></span>' +
         '<span class="sync__pct"></span>' +
         '<span class="sync__meta"><span class="sync__swap"><span class="sync__words"></span>' +
         '<span class="sync__from">Synced from ' + other + '</span></span></span>' +
@@ -113,6 +114,12 @@
       pairS: el.querySelector('[data-pair-s]'),
       sending: 0, receiving: 0
     };
+    var det = el.querySelector('[data-detail]');
+    if (det) rows[0].detail = {
+      ring: det.querySelector('[data-dring]'), pct: det.querySelector('[data-dpct]'),
+      meta: det.querySelector('[data-dmeta]'), know: det.querySelector('[data-dknow]'),
+      learn: det.querySelector('[data-dlearn]'), nw: det.querySelector('[data-dnew]')
+    };
     rows.forEach(paintRow);
   });
 
@@ -121,6 +128,17 @@
     r.pct.textContent = Math.round(p * 100) + '%';
     r.words.textContent = r.known + ' of ' + r.total + ' known';
     r.fill.style.setProperty('--p', p.toFixed(3));
+    r.li.style.setProperty('--p', p.toFixed(3));
+    // The tablet's open set (its second pane) is the first set.
+    if (r.detail) {
+      var d = r.detail, kn = r.known, tot = r.total, lr = Math.min(tot - kn, Math.round((tot - kn) * .6));
+      d.ring.style.setProperty('--p', p.toFixed(3));
+      d.pct.textContent = Math.round(p * 100) + '%';
+      d.meta.textContent = tot + ' terms · ' + kn + ' known · DE → EN';
+      d.know.textContent = 'Know ' + kn;
+      d.learn.textContent = 'Learning ' + lr;
+      d.nw.textContent = 'New ' + (tot - kn - lr);
+    }
   }
   // The chip only says Sending/Receiving while a packet really is on its
   // way out of, or in to, that device. A change counts as the sender's
@@ -1104,7 +1122,7 @@
   // Wide: a set leaves every 1.5–2.3 s, so two or three are in the air at
   // once (a dot lives about 5.6 s); both gaps are well over the relay's
   // rest plus the tag's fold, so two tags never share the core.
-  var GAPS = [1500, 2300], gapI = 0, burst = 0, REST_ALL = 1600;
+  var GAPS = [850, 1250, 1000], gapI = 0, burst = 0, REST_ALL = 1600;
   var heldAnims = [];
   var resized = false;
 
@@ -1139,7 +1157,7 @@
       if (!nextAt) nextAt = now + 300;
       // Narrow screens: the two arch lanes only meet at the relay, so the
       // next set may leave once the last one is on its way out of it.
-      var free = geo && geo.arch ? packets.every(function (p) { return p.stage >= 5; }) && packets.length < 2 : packets.length < 3;
+      var free = geo && geo.arch ? packets.every(function (p) { return p.stage >= 5; }) && packets.length < 2 : packets.length < 5;
       if (now >= nextAt && free) {
         var ev = nextEvent();
         // On the arch both lanes end either side of a device's top centre,
@@ -1153,7 +1171,7 @@
           launch(ev, now);
           // Phrased in fours: after every fourth change the stage waits for
           // everything to land, then rests briefly with both devices in step.
-          nextAt = ++burst % 4 === 0 ? Infinity : now + GAPS[gapI++ % GAPS.length];
+          nextAt = ++burst % 6 === 0 ? Infinity : now + GAPS[gapI++ % GAPS.length];
         } else if (nextAt <= now) nextAt = now + 300;
       }
     }
