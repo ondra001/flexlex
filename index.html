@@ -40,7 +40,7 @@
   <!-- Nunito + Inter: the exact pairing the app bundles (app_typography.dart) -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
   <!-- The app's own icon set, at its FILL/weight -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,mail,menu,notifications_active,palette,person_off,phone_iphone,photo_camera,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,timer,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,devices,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,hide_image,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,mail,menu,notifications_active,palette,person_off,phone_iphone,photo_camera,pin,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,timer,toggle_off,touch_app,translate,trending_up,tune,vibration,visibility_off,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
   <!-- ?v= on every local css/js: Cloudflare hands visitors a 4-hour browser
        cache TTL for static assets, so a fix to a stylesheet would not reach
        anyone who had already loaded the old one. The HTML itself is only
@@ -63,6 +63,7 @@
   <link rel="stylesheet" href="modes.css?v=2026112202">
   <link rel="stylesheet" href="/fx.css?v=2026112202">
   <link rel="stylesheet" href="/system.css?v=2026112202">
+  <link rel="stylesheet" href="/sync.css?v=2026112801">
 
   <!-- ── Structured data ────────────────────────────────────────────────
        The app itself, the site, and the FAQ below — so search engines and
@@ -593,10 +594,63 @@
         <div class="fcard bento-card">
           <div class="fcard__ico" style="background:var(--cat-teal)"><span class="sym">cloud_off</span></div>
           <h3>Yours, on your device</h3>
-          <p>No account, no readable cloud copy. Back up to a file whenever you like — it restores in one tap — or turn on encrypted sync to keep your phone, tablet and computer in step.</p>
+          <p>No account, no readable cloud copy. Back up to a file whenever you like — it restores in one tap — or turn on encrypted sync to keep your phone and tablet in step.</p>
         </div>
       </div>
       <p class="note"><span class="sym">list_alt</span>That’s the short version — <a href="/features/">see every feature FlexLex has</a>, from the SM-2 scheduler to handwriting OCR.</p>
+    </div>
+  </section>
+
+  <!-- SYNC — "orbit network": up to five of your Android devices circle an
+       encrypted relay. A change leaves one device as a dot in its set's
+       colour, is locked into ciphertext before it leaves, crosses the relay
+       (which only ever holds ciphertext) and unlocks on each other device.
+       Motion: sync.js + sync.css. -->
+  <section class="section sec--split sync" id="sync" aria-labelledby="sync-h">
+    <div class="wrap sync__wrap">
+      <div class="sync__head">
+        <div class="eyebrow"><span class="sym">sync</span>FlexLex Sync</div>
+        <h2 id="sync-h"><span class="nb">Study on one.</span> <span class="nb">It’s on all of them.</span></h2>
+        <p class="lede">Turn on Sync and your Android phones and tablets keep each other up to date in the background. Every change is locked on your device before it leaves, so the relay in the middle carries your words without ever being able to read them.</p>
+      </div>
+
+      <figure class="sync__fig">
+        <span class="sync__try" aria-hidden="true"><span class="sym">touch_app</span>Tap a device</span>
+        <div class="sync__stage" aria-hidden="true">
+          <div class="sync__ring sync__ring--outer"><i></i><i></i><i></i></div>
+          <div class="sync__ring sync__ring--inner"></div>
+          <div class="sync__spokes"></div>
+          <div class="sync__relay">
+            <span class="sync__halo"></span>
+            <span class="sync__store"><i><b>x9Qf</b></i><i><b>Ab7+</b></i><i><b>mK2/</b></i><i><b>e0Zr</b></i></span>
+            <span class="sync__pulse"></span>
+            <span class="sync__core">
+              <span class="sym">lock</span>
+              <span class="sync__hex"><b>9f 3a c1 7e</b><b>04 d2 b8 5c</b><b>e1 6f 2a 90</b></span>
+            </span>
+            <span class="sync__relay-l"><b>Relay</b><em>ciphertext only</em></span>
+          </div>
+          <div class="sync__devices"></div>
+          <div class="sync__fx"></div>
+        </div>
+        <figcaption class="sync__cap"><span class="sym">bolt</span><span><span class="sync__sr">Animation: five of your phones and tablets circle an encrypted relay. Each change is locked into unreadable ciphertext on the device that made it, passes through the relay, and is unlocked on each of the other devices. </span>Sped up for the demo. In the app, changes go out within about 30&nbsp;seconds while you study, and straight away when you leave the app. Your other devices pick them up when they open, and every few minutes.</span></figcaption>
+      </figure>
+
+      <div class="sync__log" aria-hidden="true">
+        <div class="sync__log-h">
+          <span class="sync__live"><i></i>Sync activity</span>
+          <span class="sync__count"><span class="sym">devices</span>5 of 5 devices</span>
+        </div>
+        <ol class="sync__feed"></ol>
+      </div>
+
+      <ul class="sync__facts">
+        <li><span class="sync__fi"><span class="sym">toggle_off</span></span><div><b>Off until you turn it on</b><span>No account and no email. FlexLex works fully on one device without it.</span></div></li>
+        <li><span class="sync__fi"><span class="sym">pin</span></span><div><b>A 6-digit code links a device</b><span>Up to five phones and tablets. Recovery words bring it all back if you lose every one.</span></div></li>
+        <li><span class="sync__fi"><span class="sym">visibility_off</span></span><div><b>The relay can’t read a word</b><span>Encrypted on the device with XChaCha20-Poly1305. The key never leaves your devices.</span></div></li>
+      </ul>
+
+      <p class="note sync__note"><span class="sym">hide_image</span><span><strong>What syncs:</strong> sets, folders, words, study progress, your streak and daily stats, and settings. Pictures don’t sync yet. Gems, hearts and Pro are never synced.</span></p>
     </div>
   </section>
 
@@ -886,5 +940,6 @@
   <script src="script.js?v=2026112202"></script>
   <script src="modes.js?v=2026112202"></script>
   <script src="/fx.js?v=2026112202"></script>
+  <script src="/sync.js?v=2026112801"></script>
 </body>
 </html>
