@@ -1733,7 +1733,7 @@
             '<div class="mx__foot">' +
               '<a class="btn btn--go btn--sm" target="_blank" rel="noopener" ' +
                 'href="https://play.google.com/store/apps/details?id=com.flexlex.app">' +
-                sym('android') + 'Get the app</a>' +
+                '<svg class="sym-bot" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1.25em;height:1.25em;flex:none;vertical-align:-.25em;margin-right:.35em"><path d="M7.6 6.4 6.2 4.2M16.4 6.4l1.4-2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M3.4 15.2a8.6 8.6 0 0 1 17.2 0v1.6a2.6 2.6 0 0 1-2.6 2.6H6a2.6 2.6 0 0 1-2.6-2.6zM7.05 13a1.55 1.55 0 1 0 3.1 0a1.55 1.55 0 1 0-3.1 0zM13.85 13a1.55 1.55 0 1 0 3.1 0a1.55 1.55 0 1 0-3.1 0zM9.9 15.7Q12 17.9 14.1 15.7Q12 16.9 9.9 15.7z"/></svg>' + 'Get the app</a>' +
               '<div class="mx__nav">' +
                 '<button class="mx__arrow" data-dir="-1" aria-label="Previous mode">' +
                   sym('chevron_left') + '</button>' +

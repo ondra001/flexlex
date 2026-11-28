@@ -150,7 +150,7 @@
     function iconFor(href) { return find(href)[1]; }
     // The Android robot, in Android green — the same one as the hero button.
     var DROID = '<svg class="nav__ico nav__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M16.61 15.15c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.84.36.84.82-.38.83-.84.83m-9.2 0c-.46 0-.84-.37-.84-.83s.38-.82.84-.82.83.36.83.82-.37.83-.83.83m9.5-5.01 1.67-2.88a.35.35 0 0 0-.13-.47.34.34 0 0 0-.45.13l-1.71 2.91A10.4 10.4 0 0 0 12 8.91c-1.53 0-3 .33-4.27.91L6.04 6.91a.35.35 0 0 0-.47-.13.35.35 0 0 0-.13.47l1.66 2.88C4.25 11.69 2.29 14.58 2 18h20c-.28-3.41-2.23-6.3-5.09-7.86z"/></svg>';
+      '<path d="M7.6 6.4 6.2 4.2M16.4 6.4l1.4-2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M3.4 15.2a8.6 8.6 0 0 1 17.2 0v1.6a2.6 2.6 0 0 1-2.6 2.6H6a2.6 2.6 0 0 1-2.6-2.6zM7.05 13a1.55 1.55 0 1 0 3.1 0a1.55 1.55 0 1 0-3.1 0zM13.85 13a1.55 1.55 0 1 0 3.1 0a1.55 1.55 0 1 0-3.1 0zM9.9 15.7Q12 17.9 14.1 15.7Q12 16.9 9.9 15.7z"/></svg>';
     function decorate(a, icon) {
       var label = document.createElement('span');
       label.className = 'nav__lbl';
@@ -1310,7 +1310,7 @@
     dock.innerHTML =
       '<img class="dock__logo" src="/flx-logo-144.png" alt="" width="44" height="44">' +
       '<div class="dock__txt"><b>FlexLex</b><span class="dock__sub">' +
-        sym('android') + 'Free on Google Play</span></div>' +
+        '<svg class="sym-bot" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1.25em;height:1.25em;flex:none;vertical-align:-.25em;margin-right:.35em"><path d="M7.6 6.4 6.2 4.2M16.4 6.4l1.4-2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M3.4 15.2a8.6 8.6 0 0 1 17.2 0v1.6a2.6 2.6 0 0 1-2.6 2.6H6a2.6 2.6 0 0 1-2.6-2.6zM7.05 13a1.55 1.55 0 1 0 3.1 0a1.55 1.55 0 1 0-3.1 0zM13.85 13a1.55 1.55 0 1 0 3.1 0a1.55 1.55 0 1 0-3.1 0zM9.9 15.7Q12 17.9 14.1 15.7Q12 16.9 9.9 15.7z"/></svg>' + 'Free on Google Play</span></div>' +
       '<a class="btn btn--go btn--sm dock__btn" href="' + PLAY + '" target="_blank" rel="noopener">Get it</a>' +
       '<button class="dock__x" type="button" aria-label="Dismiss">' + sym('close') + '</button>';
     document.body.appendChild(dock);
