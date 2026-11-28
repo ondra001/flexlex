@@ -40,7 +40,7 @@
   <!-- Nunito + Inter: the exact pairing the app bundles (app_typography.dart) -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
   <!-- The app's own icon set, at its FILL/weight -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,lock_open,mail,menu,notifications_active,palette,person_off,phone_iphone,photo_camera,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,tablet_android,timer,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600,1,0&icon_names=add,add_circle,android,apps,arrow_downward,arrow_upward,assignment,auto_stories,backup,bolt,bookmark_add,burst_mode,cancel,chat,check,check_circle,checklist,checklist_rtl,chevron_left,chevron_right,circle,close,cloud_off,dark_mode,delete_forever,diamond,draw,emoji_events,event_repeat,expand_more,extension,favorite,folder,format_paint,function,graphic_eq,grid_view,help,image,inbox,insights,ios_share,key,language,light_mode,lightbulb,link,list_alt,local_fire_department,lock,mail,menu,notifications_active,palette,pause,person_off,phone_iphone,photo_camera,play_arrow,public,quiz,school,search,sell,send,shield,shuffle,smart_toy,spellcheck,star,style,stylus_note,sync,table_chart,table_view,tablet_android,timer,touch_app,translate,trending_up,tune,vibration,volume_up,wifi_off,workspace_premium&display=block" rel="stylesheet">
   <!-- ?v= on every local css/js: Cloudflare hands visitors a 4-hour browser
        cache TTL for static assets, so a fix to a stylesheet would not reach
        anyone who had already loaded the old one. The HTML itself is only
@@ -615,7 +615,7 @@
       <p class="lede">Turn on Sync and your sets, progress and streak follow you between your Android phone and tablet. Changes are locked on the device, so the relay in between only ever sees scrambled data.</p>
 
       <div class="sync__stage" data-sync-stage>
-        <p class="sync__sr">Illustration: an Android phone shows a six-digit code, which is typed on an Android tablet to link the two. Both then show the same list of sets. When a set changes on one device, it is encrypted on that device, passes through a relay that only ever sees scrambled data, and is decrypted on the other device, which then shows the same progress. A log underneath lists each change as encrypted, relaying, then synced. The animation is sped up; in the app, changes go out within about 30 seconds while you study and right away when you leave the app, and your other devices pick them up in the background every few minutes and whenever they open.</p>
+        <p class="sync__sr">Illustration: an Android phone shows a six-digit code, which is typed on an Android tablet to link the two. Both then show the same list of sets. When a set changes on one device, it is encrypted on that device, passes through a relay that only ever sees scrambled data, and is decrypted on the other device, which then shows the same progress. A log underneath lists each change as encrypted, relaying, then synced. In the app, changes go out within about 30 seconds while you study and right away when you leave the app, and your other devices pick them up in the background every few minutes and whenever they open.</p>
         <div class="sync__sky" aria-hidden="true"></div>
         <svg class="sync__lines" aria-hidden="true" focusable="false"></svg>
 
@@ -690,12 +690,12 @@
         </div>
       </div>
 
-      <ol class="sync__facts">
+      <ul class="sync__facts">
         <li><span class="fact__ico sync__fi" data-ic="person_off" data-pal="pink" aria-hidden="true"><span class="sym">person_off</span></span><h3>Off until you turn it on</h3><p>No account and no email. Without Sync, your sets and progress stay on this device.</p></li>
         <li><span class="fact__ico sync__fi" data-ic="link" data-pal="blue" aria-hidden="true"><span class="sym">link</span></span><h3>Linked with a 6-digit code</h3><p>Type a one-time code on the new device. Up to five devices.</p></li>
         <li><span class="fact__ico sync__fi" data-ic="lock" data-pal="teal" aria-hidden="true"><span class="sym">lock</span></span><h3>Encrypted on the device</h3><p>XChaCha20-Poly1305. The key never leaves your devices; the relay can’t read a word.</p></li>
         <li><span class="fact__ico sync__fi" data-ic="key" data-pal="purple" aria-hidden="true"><span class="sym">key</span></span><h3>Recovery words</h3><p>Lose every device and a short list of words brings your sync back.</p></li>
-      </ol>
+      </ul>
       <p class="note sync__note"><span class="sym">sync</span><span>Sets, folders, words, study progress, your streak and daily stats, and settings sync. Pictures don’t sync yet, and gems, hearts and Pro are never synced.</span></p>
     </div>
   </section>

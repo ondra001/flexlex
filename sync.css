@@ -2,8 +2,9 @@
  *
  * A phone and a tablet hold the same sets. On first view they link with a
  * one-time code; then sync.js sends a dot (one set) from one to the other
- * through the relay: sealed into ciphertext at the device's edge, held a
- * beat inside the relay, read back on arrival. The log under the stage
+ * through the relay: its tag is scrambled into ciphertext on the sending
+ * device and locked at its edge, held a beat inside the relay, unlocked at
+ * the other device's edge and read back inside it, then absorbed by the set. The log under the stage
  * says the same in words. Only transform and opacity ever animate.
  * Dark-only, like the rest of the site: the stage keeps its own night-sky
  * surfaces whatever the theme.
@@ -45,7 +46,8 @@
   --sy-cols: 34px minmax(0, 1.05fr) minmax(0, 1fr) 150px;   /* log columns */
   position: relative;
   display: grid;
-  --sy-ph: 224px; --sy-tb: 428px; --sy-rl: 260px;
+  --sy-ph: 208px; --sy-tb: 540px; --sy-rl: 260px;
+  --sy-phh: 430px;            /* phone height: the device row's labels hang off it */
   /* Phone and tablet sit the same distance in from the stage's walls, and
      the relay takes the middle between them, so the visual mass balances
      (the tablet is the wider of the two). */
@@ -188,10 +190,10 @@
   background: linear-gradient(115deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, 0) 32%);
   pointer-events: none;
 }
-.sync__dev--phone { grid-area: phone; width: 224px; height: 464px; justify-self: center; }
+.sync__dev--phone { grid-area: phone; width: 208px; height: var(--sy-phh); justify-self: center; }
 .sync__dev--tablet {
   grid-area: tablet;
-  width: 428px; height: 316px;
+  width: 540px; height: 356px;
   border-radius: 26px; padding: 11px;
   justify-self: center;
 }
@@ -235,7 +237,9 @@
 .sync__dev--tablet .sync__cam { top: 50%; left: 4px; margin: -3px 0 0; width: 6px; height: 6px; }
 .sync__label {
   position: absolute;
-  left: 50%; top: calc(100% + 14px);
+  /* Both devices are centred on one line, so the labels share one
+     baseline: just under the phone, the taller of the two. */
+  left: 50%; top: calc(50% + var(--sy-phh) / 2 + 14px);
   transform: translateX(-50%);
   font: 600 .66rem/1 'Inter', system-ui, sans-serif;
   letter-spacing: .18em; text-transform: uppercase;
@@ -283,11 +287,21 @@
 .sync__streak .sym { font-size: 15px; color: var(--streak, #FF8A00); }
 .sync__streak b { display: inline-block; min-width: 2ch; text-align: center; }
 .sync__streak.is-hit b { animation: sy-bump .6s cubic-bezier(.3, 1.6, .5, 1); }
-.sync__streak.is-hit { animation: sy-flame 1s ease-out; }
-@keyframes sy-flame {
-  0%   { box-shadow: 0 0 0 0 rgba(255, 138, 0, 0); }
-  20%  { box-shadow: 0 0 0 3px rgba(255, 138, 0, .45), 0 0 16px rgba(255, 138, 0, .5); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 138, 0, 0); }
+.sync__streak { position: relative; }
+/* The hit glow is its own layer: only its opacity and scale animate. */
+.sync__streak::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px rgba(255, 138, 0, .45), 0 0 16px rgba(255, 138, 0, .5);
+  opacity: 0;
+  pointer-events: none;
+}
+.sync__streak.is-hit::after { animation: sy-ring 1s ease-out; }
+@keyframes sy-ring {
+  0%   { opacity: 0; transform: scale(.9); }
+  20%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.08); }
 }
 /* The tablet's flame chip sits at the top of its rail (by the bezel that
    faces the relay) on wide screens, in its app bar on narrow ones. */
@@ -405,11 +419,15 @@
 .sync__meta .sync__swap > * {
   grid-area: 1 / 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transition: opacity .4s ease;
+  transition: opacity .18s ease, transform .18s ease;
 }
-.sync__from { color: var(--sy-cipher); opacity: 0; font-weight: 600; }
-.sync__row.is-from .sync__from { opacity: 1; }
-.sync__row.is-from .sync__words { opacity: 0; }
+/* One line out, then the other in (a short slot motion): only one is
+   ever visible. */
+.sync__from { color: var(--sy-cipher); opacity: 0; font-weight: 600; transform: translateY(4px); }
+.sync__meta .sync__swap > .sync__words { transition-delay: .16s; }
+.sync__meta .sync__swap > .sync__from { transition-delay: 0s; }
+.sync__row.is-from .sync__swap > .sync__from { opacity: 1; transform: none; transition-delay: .16s; }
+.sync__row.is-from .sync__swap > .sync__words { opacity: 0; transform: translateY(-4px); transition-delay: 0s; }
 
 @media (hover: hover) and (pointer: fine) {
   .sync__row { cursor: pointer; transition: transform .2s ease; }
@@ -441,13 +459,17 @@
 }
 .sync__rail i { width: 16px; height: 16px; border-radius: 5px; background: #232937; }
 .sync__rail i.on { background: var(--accent, #43A047); }
+.sync__rail i { transition: opacity .2s ease; }
+/* A dot crossing the rail never stacks on a coloured rail square. */
+.sync__dev.is-dock .sync__rail i { opacity: .35; }
 .sync__main { position: relative; min-width: 0; }
 .sync__dev--tablet .sync__bar { padding: 6px 14px 10px 14px; }
 .sync__dev--tablet .sync__list { padding: 0 14px; gap: 7px; }
 .sync__dev--tablet .sync__row {
-  grid-template-columns: 30px minmax(0, 1fr) 106px auto;
-  padding: 8px 12px 8px 9px;
+  grid-template-columns: 34px minmax(0, 1fr) 150px auto;
+  padding: 10px 14px 10px 10px;
 }
+.sync__dev--tablet .sync__tile { width: 34px; height: 34px; border-radius: 10px; font-size: 11.5px; }
 .sync__dev--tablet .sync__name { grid-column: 2; grid-row: 1; }
 .sync__dev--tablet .sync__meta { grid-column: 2; grid-row: 2; }
 .sync__dev--tablet .sync__bar-t { grid-column: 3; grid-row: 1 / span 2; }
@@ -462,8 +484,9 @@
   text-align: center;
   opacity: 0;
   visibility: hidden;
-  transform: scale(.98);
-  transition: opacity .55s ease, transform .55s ease, visibility 0s linear .55s;
+  transform: translateY(6px) scale(.98);
+  /* Linked: the sheet sinks away first, then the sets come back. */
+  transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
   z-index: 4;
 }
 .sync__dev--tablet .sync__pair { padding: 26px 14px 10px; }
@@ -479,7 +502,7 @@
   box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .16), inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 30px -12px rgba(0, 0, 0, .85);
 }
 .sync__dev--tablet .sync__pair-card { width: auto; padding: 14px 20px 13px; gap: 10px; }
-.sync__list { transition: opacity .55s ease; }
+.sync__list { transition: opacity .45s ease .26s; }
 .sync__stage.is-pairing .sync__list { opacity: .25; transition: none; }
 .sync__stage.is-pairing .sync__pair {
   opacity: 1; visibility: visible; transform: none;
@@ -702,6 +725,9 @@
 .sp__lbl .sym { font-size: 12px; display: block; }
 .sp.is-lock .sp__dot::before, .sp.is-lock .sp__lock { opacity: 1; }
 .sp.is-lock .sp__lbl { opacity: 0; }
+/* Locking is a snap (the ring carries the moment), so the dot never shows
+   its set's colour outside the glass. */
+.sp.is-lock .sp__dot::before, .sp.is-lock .sp__lock, .sp.is-lock .sp__lbl { transition-duration: 0s; }
 .sp.is-open .sp__dot { animation: sy-dpop .32s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes sy-dpop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
 /* In the relay: the dot sinks into the core, which shows its bytes. */
@@ -727,7 +753,17 @@
   transition: opacity .18s ease, transform .3s cubic-bezier(.3, 1.45, .5, 1);
 }
 .sp.is-seal .sp__seal { opacity: 1; transform: translate(-50%, -100%) translateY(-14px); }
+/* On a device the tag leans over the screen, not off its edge; in the
+   open air it centres on the dot (the shift is a transform, so it glides). */
+.sp.is-tl .sp__seal { transform: translate(calc(-100% + 13px), -100%) translateY(-8px) scale(.6); }
+.sp.is-tr .sp__seal { transform: translate(-13px, -100%) translateY(-8px) scale(.6); }
+/* ...and rides up on the row's top edge, clear of the set's name. */
+.sp.is-seal.is-tl .sp__seal { transform: translate(calc(-100% + 13px), -100%) translateY(-21px); }
+.sp.is-seal.is-tr .sp__seal { transform: translate(-13px, -100%) translateY(-21px); }
 .sp.is-seal.is-in .sp__seal { opacity: 0; transform: translate(-50%, -100%) translateY(-8px) scale(.6); }
+/* Plaintext (still on a device): the set's colour and white type. */
+.sp.is-plain .sp__seal { background: rgba(14, 17, 24, .94); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent), 0 8px 16px -8px #000; }
+.sp.is-plain .sp__txt { color: #fff; }
 .sp__txt {
   display: block;
   overflow: hidden;
@@ -819,6 +855,7 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .sync__ev-main i { font-style: normal; opacity: .5; }
+.sync__ev-what { font-style: normal; }
 .sync__ev-relay {
   display: flex; align-items: center; gap: 6px;
   min-width: 0;
@@ -869,7 +906,7 @@
 /* ── Facts under the stage: four short promises, aligned to the log ── */
 .sync__facts {
   list-style: none;
-  margin: 40px calc(var(--sy-bo) + var(--sy-pi)) 0; padding: 0;
+  margin: 40px 0 0; padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
@@ -891,27 +928,51 @@
   margin: 0 0 8px;
 }
 .sync__facts p { font-size: .86rem; line-height: 1.5; color: var(--muted); margin: 0; }
-/* Left-aligned with the first fact, like the #features note. */
+/* In the page's text column, like the #features note and #srs. */
 .sync__note {
   display: flex; gap: 0; align-items: flex-start;
   max-width: 92ch;
-  margin: 22px calc(var(--sy-bo) + var(--sy-pi)) 0;
+  margin: 22px 0 0;
 }
 .sync__note .sym { flex: none; margin-top: 2px; }
 
-/* Paused (off-screen, hidden tab): every CSS loop stops too. */
+/* Pause / play (top-right of the stage): a 44px hit area around a 32px chip. */
+.sync__pp {
+  position: absolute; top: 6px; right: 6px;
+  z-index: 8;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  padding: 0; border: 0; background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sync__pp-c {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(10, 14, 20, .72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  color: #A9B0C2;
+  transition: color .2s ease, transform .2s ease;
+}
+.sync__pp-c .sym { font-size: 18px; }
+.sync__pp:hover .sync__pp-c { color: #fff; }
+.sync__pp:active .sync__pp-c { transform: scale(.94); }
+.sync__pp:focus { outline: none; }
+.sync__pp:focus-visible .sync__pp-c { outline: 2px solid var(--sy-cipher); outline-offset: 2px; color: #fff; }
+.sync__stage.is-held .sync__pp-c { color: var(--sy-cipher); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .35); }
+
+/* Paused (off-screen, hidden tab, or by the reader): every CSS loop stops too. */
 .sync__stage.is-paused *, .sync__stage.is-paused *::before, .sync__stage.is-paused *::after { animation-play-state: paused !important; }
 
 /* ── Mid widths: tighten ───────────────────────────────────────────── */
 @media (max-width: 1099px) {
   .sync { --sy-core: 96px; --sy-pi: 24px; }
   .sync__stage {
-    --sy-ph: 206px; --sy-tb: 380px; --sy-rl: 210px;
+    --sy-ph: 190px; --sy-tb: 440px; --sy-rl: 198px; --sy-phh: 410px;
     --sy-cols: 32px minmax(0, 1.1fr) minmax(0, 1fr) 118px;
   }
-  .sync__dev--phone { width: 206px; height: 440px; }
-  .sync__dev--tablet { width: 380px; height: 318px; }
-  .sync__dev--tablet .sync__row { grid-template-columns: 30px minmax(0, 1fr) 84px auto; }
   /* The device count moves up beside the title; the column caption goes. */
   .sync__log-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
   .sync__log-c { display: none; }
@@ -920,34 +981,25 @@
   .sync__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
 }
 
-/* ── Small laptops / big tablets: still side by side, compact ──────── */
-@media (max-width: 959px) and (min-width: 800px) {
-  .sync { --sy-core: 80px; --sy-pi: 18px; }
-  .sync__stage {
-    --sy-ph: 184px; --sy-tb: 336px; --sy-rl: 168px;
-    column-gap: 10px;
-    --sy-cols: 30px minmax(0, 1.1fr) minmax(0, 1fr) 104px;
-  }
-  .sync__dev--phone { width: 184px; height: 432px; border-radius: 30px; padding: 8px; }
-  .sync__dev--phone::after { inset: 8px; border-radius: 22px; }
-  .sync__dev--phone .sync__screen { border-radius: 22px; }
-  .sync__dev--phone .sync__meta { font-size: 9px; }
-  .sync__dev--phone .sync__name { font-size: 10.5px; }
-  .sync__dev--tablet { width: 336px; height: 318px; }
+/* Side by side, compact (the arch layout below 960 sizes its own). */
+@media (max-width: 1099px) and (min-width: 960px) {
+  .sync__dev--phone { width: 190px; }
+  .sync__dev--phone .sync__list { gap: 4px; }
+  .sync__dev--phone .sync__row { padding: 7px 9px 7px 8px; }
+  .sync__dev--tablet { width: 440px; height: 300px; }
   .sync__dev--tablet .sync__list { gap: 5px; }
-  .sync__dev--tablet .sync__screen { grid-template-columns: 34px 1fr; }
-  .sync__dev--tablet .sync__row { grid-template-columns: 28px minmax(0, 1fr) 56px auto; column-gap: 8px; }
-  .sync__rail i { width: 13px; height: 13px; }
-  .sync__code { font-size: 21px; padding: 10px 10px; }
-  .sync__boxes { gap: 4px; }
-  .sync__boxes i { width: 26px; height: 34px; font-size: 16px; }
-  .sync__pill { font-size: 10.5px; }
-  .sync__orbit b { font-size: 7.5px; }
+  .sync__dev--tablet .sync__row { grid-template-columns: 30px minmax(0, 1fr) 96px auto; padding: 7px 12px 7px 9px; }
+  .sync__dev--tablet .sync__tile { width: 30px; height: 30px; border-radius: 9px; font-size: 10.5px; }
+}
+@media (max-width: 1023px) and (min-width: 960px) {
+  .sync__stage { --sy-tb: 410px; column-gap: 12px; }
+  .sync__dev--tablet { width: 410px; height: 294px; }
+  .sync__dev--tablet .sync__row { grid-template-columns: 30px minmax(0, 1fr) 80px auto; }
 }
 
 /* ── Phones and narrow tablets: the relay on top, the two devices side
    by side under it, and the lanes arching between them ─────────────── */
-@media (max-width: 799px) {
+@media (max-width: 959px) {
   /* Never wider than a phone-and-tablet pair needs to be. */
   .sync { --sy-core: 74px; --sy-pi: max(12px, calc((100% - 500px) / 2)); }
   .sync__stage {
@@ -997,7 +1049,7 @@
     padding: 5px 6px 6px 5px;
     border-radius: 8px;
   }
-  .sync__tile { width: 18px; height: 18px; border-radius: 5px; font-size: 6.5px; box-shadow: 0 1px 0 var(--cd); }
+  .sync__tile, .sync__dev--tablet .sync__tile { width: 18px; height: 18px; border-radius: 5px; font-size: 6.5px; box-shadow: 0 1px 0 var(--cd); }
   .sync__name { font-size: 8.5px; }
   .sync__pct { font-size: 7.5px; }
   .sync__bar-t { height: 3px; }
@@ -1036,9 +1088,9 @@
   .sync__log { padding: 12px 8px 10px; border-radius: 16px; }
   .sync__log-h { padding: 0 6px 10px; }
   .sync__log-n { font-size: .68rem; }
-  .sync__feed { height: calc(3 * 58px); }
+  .sync__feed { height: calc(3 * 64px); }
   .sync__ev {
-    height: 58px;
+    height: 64px;
     padding: 0 6px;
     column-gap: 10px;
     grid-template-areas: "tile main st" "tile relay st";
@@ -1048,14 +1100,17 @@
   }
   .sync__ev-tile { grid-area: tile; width: 30px; height: 30px; }
   .sync__ev-main { grid-area: main; }
+  .sync__ev-main { gap: 2px; }
   .sync__ev-main b { font-size: .86rem; }
-  .sync__ev-main span { display: none; }
+  /* Just the direction ("Tablet → phone"): the change itself is in the tag. */
+  .sync__ev-main span { font-size: .7rem; color: #8D94A8; }
+  .sync__ev-what { display: none; }
   .sync__ev-relay { grid-area: relay; }
   .sync__ev-relay code { font-size: .74rem; }
   .sync__ev-st { grid-area: st; padding: 4px 8px 4px 6px; font-size: .68rem; }
   .sync__cap { margin: 10px 6px 0; font-size: .76rem; }
 }
-@media (max-width: 799px) and (min-width: 601px) {
+@media (max-width: 959px) and (min-width: 601px) {
   /* A real tablet viewport: a bigger relay, and type you can read at 1x. */
   .sync { --sy-core: 96px; --sy-pi: max(12px, calc((100% - 620px) / 2)); }
   .sync__orbit b { font-size: 8.5px; }
@@ -1066,7 +1121,7 @@
     row-gap: 5px;
     border-radius: 11px;
   }
-  .sync__tile { width: 28px; height: 28px; font-size: 9.5px; border-radius: 8px; }
+  .sync__tile, .sync__dev--tablet .sync__tile { width: 28px; height: 28px; font-size: 9.5px; border-radius: 8px; }
   .sync__dev--phone .sync__pct, .sync__dev--phone .sync__meta { display: revert; }
   .sync__dev--phone .sync__meta { grid-column: 2 / -1; }
   .sync__dev--phone .sync__tile { grid-row: 1 / span 3; align-self: start; }
@@ -1077,6 +1132,7 @@
   .sync__status, .sync__dev--tablet .sync__status { font-size: 9px; }
   .sync__list, .sync__dev--tablet .sync__list { gap: 6px; padding: 0 8px; }
   .sync__title { font-size: 15px; }
+  .sync__ev-what { display: inline; }
 }
 @media (max-width: 600px) {
   .sync__facts { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; }
