@@ -24,7 +24,8 @@
   font: 900 2.15rem/1 'Nunito', system-ui, sans-serif;
   letter-spacing: -.03em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #7BE596, #2FA76A);
+  /* FlexLex blue: the logo's #85A7DC -> #29306E, lifted for the dark page. */
+  background: linear-gradient(180deg, #B4CCF4, #6F8FDB);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -42,7 +43,6 @@
   font-weight: 500;
   color: #7C869B;
 }
-.eyebrow.chap--amber > b { background-image: linear-gradient(180deg, #FFD27A, #E59A1C); }
 /* The blue download finale: white text on the band, the number stays green. */
 .cta .eyebrow.chap > span { color: #fff; border-color: rgba(255, 255, 255, .28); }
 .cta .eyebrow.chap > span small { color: rgba(255, 255, 255, .72); }
