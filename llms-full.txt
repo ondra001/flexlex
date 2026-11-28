@@ -289,7 +289,7 @@ This is the part FlexLex takes furthest, and it is the honest differentiator.
 - No account. No sign-up. No readable server-side copy of your words.
   Sets, folders, words, progress and settings live in one local SQLite
   (Drift) database on the device.
-- Optional Sync (off by default) keeps phones, tablets and computers in
+- Optional Sync (off by default) keeps Android phones and tablets in
   step. Devices are linked with a 6-digit one-time code; everything is
   encrypted on the device (XChaCha20-Poly1305, 256-bit key that only the
   user's devices hold) before it reaches the relay on Cloudflare, so the
