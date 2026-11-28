@@ -106,3 +106,31 @@
 .sx-tail { stroke-width: 1.8; }
 .srs-curve.is-on .sx-tail { opacity: .8; }
 .sx-tail__x { fill: #FF6B81; stroke: none; }
+
+/* ── Calm pass (Nov 28): everything starts together; each curve takes as
+   long as its gap, so the longest gap visibly lasts longest. No loops. ── */
+.srs-curve.is-on .sx-seg {
+  transition: stroke-dashoffset var(--d, 1.5s) cubic-bezier(.33, 0, .3, 1) 200ms;
+}
+.sx-seg { filter: none; stroke-width: 3; }
+.srs-curve.is-on .sx-mark { transition: opacity .3s ease 100ms; }
+.srs-curve.is-on .sx-mark .sx-dot, .srs-curve.is-on .sx-mark .sx-ic {
+  transition: transform .4s cubic-bezier(.3, 1.4, .5, 1) 100ms;
+}
+.srs-curve.is-on .sx-mark .sx-halo { animation: none; }
+/* The red "without this review" drop shows once its curve has reached the line. */
+.srs-curve.is-on .sx-tail { opacity: .6; transition: opacity .5s ease calc(var(--d, 1.5s) + 200ms); }
+.srs-curve.is-on .sx-gap { transition: opacity .5s ease 300ms; }
+.srs-curve.is-on .sx-area { transition: opacity .8s ease 2700ms; }
+.sx-area { fill-opacity: .7; }
+.srs-curve.is-on .sx-next { transition: opacity .5s ease 2700ms; }
+.srs-curve.is-on .sx-next__ring { animation: none; }
+.srs-curve.sx {
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(18, 182, 243, .05), transparent 60%),
+    var(--card);
+}
+/* The review itself: memory jumps back to full when the curve before it
+   reaches the line. */
+.sx-jump { stroke: url(#sxStroke); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .3s ease; }
+.srs-curve.is-on .sx-jump { opacity: .85; transition: opacity .35s ease calc(var(--w, 1s) + 150ms); }
