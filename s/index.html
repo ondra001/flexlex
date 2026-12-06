@@ -13,17 +13,17 @@
        gives shared links a tidy look instead of a bare URL. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FlexLex" />
-  <meta property="og:title" content="A vocabulary set, shared with you" />
-  <meta property="og:description" content="Opens in FlexLex, or study it right here in your browser. Free, offline, no account." />
-  <meta property="og:image" content="https://flexlex.app/s/og-share.png" />
+  <meta property="og:title" content="Words, shared with you" />
+  <meta property="og:description" content="Flip through them in FlexLex — free, in the app or your browser." />
+  <meta property="og:image" content="https://flexlex.app/s/og-share.png?v=2026120601" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="FlexLex: a vocabulary set, shared with you" />
+  <meta property="og:image:alt" content="FlexLex: words, shared with you — a hola / hello flashcard" />
   <meta property="og:url" content="https://flexlex.app/s" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A vocabulary set, shared with you" />
+  <meta name="twitter:title" content="Words, shared with you" />
   <meta name="twitter:description" content="Tap to open this vocabulary set in FlexLex." />
-  <meta name="twitter:image" content="https://flexlex.app/s/og-share.png" />
+  <meta name="twitter:image" content="https://flexlex.app/s/og-share.png?v=2026120601" />
   <meta name="theme-color" content="#0F1218" />
   <!-- Theme first, synchronously: it stamps data-theme before any paint. -->
   <script src="/theme.js?v=2026112202"></script>
@@ -436,7 +436,52 @@
     // Mirror of lib/features/share/share_link_format.dart. This page always
     // ships the newest decoder, so it is the safety net: even a link an
     // installed app can't yet parse can still be viewed and downloaded here.
-    const MAX_SUPPORTED_ENVELOPE = 2;
+    const MAX_SUPPORTED_ENVELOPE = 3;
+    // Envelope 3 (short links): the encrypted set lives on the FlexLex
+    // Worker; the AES key stays in the #fragment, so the server can't read it.
+    const SHARE_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://127.0.0.1:8787' : 'https://flexlex-pro.flexlexapp.workers.dev';
+
+    function b64urlBytes(s) {
+      let b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    // The short link's id: the whole query (?<id>), or i= when it came
+    // through the ?d= intent bridge.
+    function shortLinkId() {
+      const q = location.search.replace(/^\?/, '');
+      if (!q) return '';
+      const i = new URLSearchParams(q).get('i');
+      if (i) return i;
+      return /^[A-Za-z0-9_-]{8}$/.test(q) ? q : '';
+    }
+
+    // Fetches and decrypts an envelope-3 set: returns the envelope-2 bytes.
+    async function fetchShortLink(keyText) {
+      const id = shortLinkId();
+      if (!/^[A-Za-z0-9_-]{8}$/.test(id)) throw { kind: 'format' };
+      let res;
+      try {
+        res = await fetch(SHARE_API + '/share/' + id, { cache: 'no-store' });
+      } catch (e) { throw { kind: 'offline' }; }
+      if (res.status === 404) throw { kind: 'expired' };
+      if (!res.ok) throw { kind: 'offline' };
+      try {
+        const { blob } = await res.json();
+        const raw = b64urlBytes(blob);
+        const keyBytes = b64urlBytes(keyText);
+        if (keyBytes.length !== 16 || raw.length < 29) throw 0;
+        const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
+        const plain = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12));
+        return new Uint8Array(plain);
+      } catch (e) { throw { kind: 'format' }; }
+    }
     const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.flexlex.app';
 
     async function decodeShareHash(hash) {
@@ -447,14 +492,14 @@
       if (!Number.isInteger(envelope)) throw { kind: 'format' };
       if (envelope > MAX_SUPPORTED_ENVELOPE) throw { kind: 'toonew', envelope };
 
-      let b64 = frag.slice(dot + 1).replace(/-/g, '+').replace(/_/g, '/');
-      while (b64.length % 4) b64 += '=';
       let bytes;
-      try {
-        const bin = atob(b64);
-        bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      } catch (e) { throw { kind: 'format' }; }
+      if (envelope === 3) {
+        bytes = await fetchShortLink(frag.slice(dot + 1));
+      } else {
+        try {
+          bytes = b64urlBytes(frag.slice(dot + 1));
+        } catch (e) { throw { kind: 'format' }; }
+      }
 
       try {
         // Envelope 1: gzip of a JSON object. Envelope 2: raw DEFLATE of
@@ -711,7 +756,10 @@
       const i = shareLink.indexOf('#');
       const payload = i >= 0 ? shareLink.slice(i + 1) : '';
       if (!isAndroid() || !payload) { window.location.href = PLAY_URL; return; }
+      // Short links (envelope 3) also need their id, which rides as i=.
+      const id = payload.startsWith('3.') ? shortLinkId() : '';
       const intentUrl = 'intent://flexlex.app/s?d=' + encodeURIComponent(payload) +
+        (id ? '&i=' + encodeURIComponent(id) : '') +
         '#Intent;scheme=https;package=com.flexlex.app;S.browser_fallback_url=' +
         encodeURIComponent(PLAY_URL) + ';end';
       let left = false;
@@ -727,7 +775,20 @@
 
     function renderError(kind) {
       const root = document.getElementById('root');
-      if (kind === 'toonew') {
+      // Cards start hidden until #root is "in" (see render); without this
+      // every error message stayed invisible.
+      root.classList.add('is-in');
+      if (kind === 'expired') {
+        root.innerHTML = `<div class="card">
+          <p class="error">This link has expired or was removed.</p>
+          <p class="hint">Ask the sender to share it again.</p>
+        </div>`;
+      } else if (kind === 'offline') {
+        root.innerHTML = `<div class="card">
+          <p class="error">You're offline.</p>
+          <p class="hint">Connect to the internet to open this set.</p>
+        </div>`;
+      } else if (kind === 'toonew') {
         root.innerHTML = `<div class="card">
           <p class="error">This set was made with a newer version of FlexLex.</p>
           <p class="hint">Please refresh this page — it may need the latest decoder.</p>
@@ -741,15 +802,20 @@
     }
 
     (async function () {
-      if (!location.hash || location.hash.length < 3) {
+      // The set rides in the #fragment; the ?d= intent bridge form is
+      // accepted too.
+      const fromQuery = new URLSearchParams(location.search).get('d') || '';
+      const source = location.hash.length >= 3 ? location.hash : fromQuery;
+      if (!source || source.length < 3) {
         renderError('format');
         return;
       }
       try {
-        const payload = await decodeShareHash(location.hash);
+        const payload = await decodeShareHash(source);
         render(payload);
       } catch (e) {
-        renderError(e && e.kind === 'toonew' ? 'toonew' : 'format');
+        const k = e && e.kind;
+        renderError(['toonew', 'expired', 'offline'].includes(k) ? k : 'format');
       }
     })();
   </script>
