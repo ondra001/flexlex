@@ -699,17 +699,36 @@
       const a = e.target.closest && e.target.closest('[data-get]');
       if (!a || !isAndroid()) return;
       e.preventDefault();
-      openInApp(location.href);
+      openInApp();
     });
+
+    // The set as envelope 1 (gzip of JSON), the one format every FlexLex ever
+    // released can read. Whatever format the link came in, the app gets this,
+    // so sender and recipient never need the same version. Made right after
+    // the set is shown: the tap itself must open the app without waiting.
+    let appPayload = '';
+    async function encodeForApp(payload) {
+      try {
+        const set = { name: payload.name || '', src: payload.src || '', tgt: payload.tgt || '' };
+        if (payload.sa) set.sa = payload.sa;
+        if (payload.by) set.by = payload.by;
+        set.words = normalizePairs(payload.words).map((p) => [p.word, p.translation]);
+        const stream = new Blob([JSON.stringify(set)]).stream()
+          .pipeThrough(new CompressionStream('gzip'));
+        const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return '1.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) { return ''; } // openInApp then sends the link's own payload
+    }
 
     // Open the set in the installed app, or fall back to the Play Store so an
     // uninstalled recipient can get FlexLex. Uses an Android intent:// URL with
     // a browser_fallback_url; the payload rides as ?d= (intent:// can't carry a
     // #fragment). On non-Android there's no app to open, so go to the store.
     function isAndroid() { return /Android/i.test(navigator.userAgent || ''); }
-    function openInApp(shareLink) {
-      const i = shareLink.indexOf('#');
-      const payload = i >= 0 ? shareLink.slice(i + 1) : '';
+    function openInApp() {
+      const payload = appPayload || location.hash.slice(1);
       if (!isAndroid() || !payload) { window.location.href = PLAY_URL; return; }
       const intentUrl = 'intent://flexlex.app/s?d=' + encodeURIComponent(payload) +
         '#Intent;scheme=https;package=com.flexlex.app;S.browser_fallback_url=' +
@@ -727,6 +746,9 @@
 
     function renderError(kind) {
       const root = document.getElementById('root');
+      // Cards stay transparent until #root has is-in; without this line
+      // every error message stayed invisible.
+      root.classList.add('is-in');
       if (kind === 'toonew') {
         root.innerHTML = `<div class="card">
           <p class="error">This set was made with a newer version of FlexLex.</p>
@@ -748,6 +770,7 @@
       try {
         const payload = await decodeShareHash(location.hash);
         render(payload);
+        appPayload = await encodeForApp(payload);
       } catch (e) {
         renderError(e && e.kind === 'toonew' ? 'toonew' : 'format');
       }
