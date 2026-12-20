@@ -92,11 +92,11 @@ html.fx-pw-io .hero .phone:not(.is-on) .pa__ring .val { animation-play-state: pa
   letter-spacing: .12em; text-transform: uppercase; color: #8E98AE;
 }
 .pw__head b { font-weight: 800; letter-spacing: 0; }
-/* Scrolled a little to the left, like the app's sideways row. */
-.pw__chips { display: flex; justify-content: flex-end; gap: 7px; margin: 0 -16px 12px; padding-right: 16px; overflow: hidden; }
+/* One sideways row, as in the app: it runs off the right edge. */
+.pw__chips { display: flex; gap: 5px; margin: 0 -16px 12px; padding-left: 16px; overflow: hidden; }
 .pw__chips span {
-  flex: none; padding: 4px 11px; border-radius: 999px;
-  font: 700 12.5px/1.4 'Inter', system-ui, sans-serif; white-space: nowrap;
+  flex: none; padding: 4px 8px; border-radius: 999px;
+  font: 700 11.5px/1.4 'Inter', system-ui, sans-serif; white-space: nowrap;
   color: var(--muted); background: var(--track);
 }
 .pw__chips .is-on { color: #fff; background: var(--accent); }
