@@ -9,7 +9,7 @@
      card       #FFFFFF / #191D26   site-only "Cool slate" (app: #222017)
      onSurface  #211F26 / #E7E4EE   duok app_theme.dart:304
      muted      #7B7390 / #98919F   duok app_theme.dart:306
-     accent     #43A047             duok accent_palette.dart:15  ("Green", index 0 = default)
+     accent     #4A6FDB             duok accent_palette.dart:48  (FlexLex Blue, the app default)
      radii      12 / 16 / 20 / 26 / pill    duok app_tokens.dart:18
      game       streak #FF8A00 · gem #12B6F3 · heart #FF4B6E · xp #7B3FE4 · gold #FFC107
 
@@ -25,19 +25,19 @@
   --muted: #5A6079;         /* 2026-11-21: was #6E7490 — 4.5:1+ on card and scaffold */
   --label: #2C2C34;
 
-  --accent: #43A047;
+  --accent: #4A6FDB;
   /* Accent as TEXT (eyebrows, kicker, inline links). The fill green is too
      light for small type on white; this is the same hue at ~5:1. */
-  --accent-ink: #2E7D32;
-  --accent-lite: #55BF5A;   /* fx_widgets _glossy(): lighten(accent, .10) */
-  --accent-depth: #2F7D33;  /* fx_widgets _darken() — the chunky shadow    */
-  --accent-soft: #E8F5E9;
+  --accent-ink: #2D4BB0;
+  --accent-lite: #7592E6;   /* fx_widgets _glossy(): lighten(accent, .10) */
+  --accent-depth: #2F4FB0;  /* fx_widgets _darken() — the chunky shadow    */
+  --accent-soft: #E8EEFC;
   --on-accent: #FFFFFF;
 
   /* cardBorderColor(): alphaBlend(primary @16%, #E6E0EF) under the green accent */
   --card-border: #D3DAE8;
   /* cardShadow(): darken(primary,.04) @11%, blur 16, y+6, spread -4 */
-  --card-shadow: 0 6px 16px -4px rgba(62, 150, 66, .11);
+  --card-shadow: 0 6px 16px -4px rgba(60, 88, 180, .11);
 
   --btn-face: linear-gradient(180deg, #FFFFFF, #EEF1F7);
   --btn-depth: #D3D9E6;
@@ -87,11 +87,11 @@
     --muted: #949AAF;
     --label: #FFFFFF;
 
-    --accent: #43A047;
-    --accent-lite: #55BF5A;
-    --accent-ink: var(--accent-lite);
-    --accent-depth: #2C6B2F;
-    --accent-soft: #172720;
+    --accent: #4A6FDB;
+    --accent-lite: #7592E6;
+    --accent-ink: #9DB8F2;
+    --accent-depth: #2A418F;
+    --accent-soft: #182138;
     --on-accent: #FFFFFF;
 
     --card-border: rgba(255, 255, 255, .10);
@@ -122,11 +122,11 @@
   --ink: #E6E9F2;
   --muted: #949AAF;
   --label: #FFFFFF;
-  --accent: #43A047;
-  --accent-lite: #55BF5A;
-  --accent-ink: var(--accent-lite);
-  --accent-depth: #2C6B2F;
-  --accent-soft: #172720;
+  --accent: #4A6FDB;
+  --accent-lite: #7592E6;
+  --accent-ink: #9DB8F2;
+  --accent-depth: #2A418F;
+  --accent-soft: #182138;
   --on-accent: #FFFFFF;
   --card-border: rgba(255, 255, 255, .10);
   --card-shadow: 0 8px 18px -8px rgba(0, 0, 0, .38);

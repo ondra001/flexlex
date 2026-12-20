@@ -296,7 +296,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-tap-highlight-
   animation: none;
 }
 .hero h1 .swash {
-  background: linear-gradient(100deg, var(--accent) 0%, #12B6A0 50%, var(--accent) 100%);
+  background: linear-gradient(100deg, var(--accent-lite) 0%, #12B6F3 50%, var(--accent-lite) 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -316,11 +316,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-tap-highlight-
   aspect-ratio: 1;
   pointer-events: none;
   background: conic-gradient(from 200deg,
-    color-mix(in srgb, #58CC02 55%, transparent),
+    color-mix(in srgb, #4A6FDB 55%, transparent),
     color-mix(in srgb, #12CDB0 55%, transparent),
     color-mix(in srgb, #12B6F3 55%, transparent),
     color-mix(in srgb, #A560E8 45%, transparent),
-    color-mix(in srgb, #58CC02 55%, transparent));
+    color-mix(in srgb, #4A6FDB 55%, transparent));
   /* Softened by a radial mask instead of filter: blur(42px) — a big blur
      re-rasterised every frame of the morph was the costliest thing on the
      page. Now it is one raster, and the spin runs on the compositor. */
@@ -1636,7 +1636,7 @@ html[data-nav="top"] { scroll-padding-top: 104px; }
   background: rgba(255, 255, 255, .10);
   border-color: rgba(255, 255, 255, .32);
 }
-.cta .eyebrow::before { background: #8CF0C0; }
+.cta .eyebrow::before { background: #A9C0F5; }
 .cta__logo {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 6px 0 3px rgba(20, 26, 80, .35),
               0 22px 44px -12px rgba(10, 16, 60, .7);
@@ -1857,10 +1857,10 @@ html.fx-wipe::view-transition-new(root) { animation: none; mix-blend-mode: norma
 
 /* ── Small green buttons: white text at 4.5:1 ── */
 .btn--go.btn--sm {
-  background: linear-gradient(180deg, #2E8B34, #2E7D32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 0 #1B5E20;
+  background: linear-gradient(180deg, #4468D6, #3D60CB);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 0 #24397F;
 }
-.btn--go.btn--sm:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 5px 0 #1B5E20, 0 14px 26px -12px rgba(46, 125, 50, .7); }
+.btn--go.btn--sm:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 5px 0 #24397F, 0 14px 26px -12px rgba(61, 96, 203, .7); }
 .btn--go.btn--sm:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
 
 /* ── Story, the ninth mode: a link card under the eight tiles ──
@@ -1965,7 +1965,7 @@ html.fx-wipe::view-transition-new(root) { animation: none; mix-blend-mode: norma
   width: 84px;
   min-width: 0;
   /* white on the fill green is 3.3:1; the deeper green holds 5:1 */
-  background: linear-gradient(180deg, #2E8B34, #2E7D32);
+  background: linear-gradient(180deg, #4468D6, #3D60CB);
   box-shadow: 0 0 0 3px var(--card);
 }
 .srs__step::before,
@@ -2523,7 +2523,7 @@ html:has(.subnav) { scroll-padding-top: 156px; }
 .qr-full__code { display: block; width: min(340px, 62vmin); height: min(340px, 62vmin); }
 .qr-full__t { margin: 4px 0 0; font: 800 1.35rem/1.2 'Nunito', system-ui, sans-serif; letter-spacing: -.01em; color: #15171D; }
 .qr-full__s { margin: 0; font: 500 .92rem/1.45 'Inter', system-ui, sans-serif; color: #5A6075; }
-.qr-full__link { font: 700 .9rem/1 'Inter', system-ui, sans-serif; color: #2E7D32; text-decoration: none; padding: 8px 10px; border-radius: 10px; }
+.qr-full__link { font: 700 .9rem/1 'Inter', system-ui, sans-serif; color: #3D60CB; text-decoration: none; padding: 8px 10px; border-radius: 10px; }
 .qr-full__link:hover, .qr-full__link:focus-visible { background: #EEF6EE; }
 .qr-full__x {
   position: absolute; top: 12px; right: 12px;
@@ -2952,7 +2952,7 @@ html:has(.subnav) { scroll-padding-top: 156px; }
    the step gets .is-on), so both follow the queued step in either scroll
    direction. --tour-c is a registered colour so the bleed CROSSFADES between
    modes instead of snapping (a gradient alone can't transition). */
-@property --tour-c { syntax: '<color>'; inherits: true; initial-value: #43A047; }
+@property --tour-c { syntax: '<color>'; inherits: true; initial-value: #4A6FDB; }
 .tour__pin { --tour-c: var(--tc, var(--accent)); transition: --tour-c 600ms ease; overflow: clip; }
 .tour__grid { position: relative; z-index: 1; }
 .tour__pin::before {
@@ -3799,7 +3799,7 @@ section#features {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 24px 60px -30px rgb(0 0 0 / .7);
 }
 :root[data-theme="dark"] .proof__panel .stat__n {
-  background-image: linear-gradient(180deg, #8BE08E 0%, var(--accent-lite) 45%, var(--accent) 100%);
+  background-image: linear-gradient(180deg, #BDCEF9 0%, var(--accent-lite) 45%, var(--accent) 100%);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .proof__panel {
@@ -3809,7 +3809,7 @@ section#features {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 24px 60px -30px rgb(0 0 0 / .7);
   }
   :root:not([data-theme="light"]) .proof__panel .stat__n {
-    background-image: linear-gradient(180deg, #8BE08E 0%, var(--accent-lite) 45%, var(--accent) 100%);
+    background-image: linear-gradient(180deg, #BDCEF9 0%, var(--accent-lite) 45%, var(--accent) 100%);
   }
 }
 @media (max-width: 600px) {
@@ -3845,12 +3845,12 @@ section#features {
 .btn.btn--line:active { transform: translateY(3px) scale(.98); box-shadow: 0 0 0 var(--accent-depth); }
 :root[data-theme="dark"] .btn.btn--line {
   border-color: color-mix(in srgb, var(--accent) 80%, transparent);
-  color: #7FD883;
+  color: #9DB8F2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .btn.btn--line {
     border-color: color-mix(in srgb, var(--accent) 80%, transparent);
-    color: #7FD883;
+    color: #9DB8F2;
   }
 }
 
@@ -4275,9 +4275,9 @@ section#features::before { opacity: 0; }
   --ink: #E6E9F2;
   --muted: #9CA3B8;
   --label: #FFFFFF;
-  --accent-ink: #7FD883;
-  --accent-depth: #2C6B2F;
-  --accent-soft: #172720;
+  --accent-ink: #9DB8F2;
+  --accent-depth: #2A418F;
+  --accent-soft: #182138;
   --card-border: rgba(255, 255, 255, .10);
   --card-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5);
   --btn-face: linear-gradient(180deg, #252A36, #1F242E);
@@ -4300,17 +4300,17 @@ section#features::before { opacity: 0; }
   display: block;
   content: ''; position: absolute; inset: 0; z-index: -1; height: auto;
   background:
-    radial-gradient(42% 46% at 50% 54%, rgb(67 160 71 / .18), transparent 70%),
+    radial-gradient(42% 46% at 50% 54%, rgb(74 111 219 / .18), transparent 70%),
     var(--bg-ink);
   pointer-events: none;
 }
 /* The band does not stop on a ruled line: its top is a wide horizon arc
    (wider than the viewport, so only the gentle middle of the curve shows),
-   lit along its rim by a thin green light. */
+   lit along its rim by a thin blue light. */
 .sec--finale::before {
   left: -30%; right: -30%;
   border-radius: 50% 50% 0 0 / 120px 120px 0 0;
-  box-shadow: inset 0 1px 0 rgb(127 216 131 / .28), 0 -30px 80px -40px rgb(67 160 71 / .35);
+  box-shadow: inset 0 1px 0 rgb(157 184 242 / .28), 0 -30px 80px -40px rgb(74 111 219 / .35);
 }
 @media (max-width: 600px) {
   .sec--finale::before { left: -60%; right: -60%; border-radius: 50% 50% 0 0 / 56px 56px 0 0; }
@@ -4339,17 +4339,17 @@ section#features::before { opacity: 0; }
 }
 .sec--finale .wrap > p:not(.cta__note) { color: #AEB5C8; font-size: clamp(1.02rem, 1.2vw, 1.15rem); max-width: 44ch; margin: 0 auto 34px; }
 .sec--finale .eyebrow { color: #E6E9F2; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); }
-.sec--finale .eyebrow::before { background: #7FD883; }
+.sec--finale .eyebrow::before { background: #9DB8F2; }
 
 /* "today.": the hero's ink + swash, drawn in when the heading lands. */
 .sec--finale h2 .swash {
-  background: linear-gradient(100deg, #6FDB73 0%, #2FD3B6 50%, #6FDB73 100%);
+  background: linear-gradient(100deg, #8FABF0 0%, #5CC4F5 50%, #8FABF0 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .sec--finale h2 .swash svg { -webkit-text-fill-color: initial; }
 .sec--finale h2 .swash path {
-  stroke: #43A047; stroke-dasharray: 340;
+  stroke: #4A6FDB; stroke-dasharray: 340;
   animation: none; stroke-dashoffset: 0;
   transition: stroke-dashoffset 1100ms cubic-bezier(.3, .9, .3, 1) 520ms;
 }
@@ -4396,12 +4396,12 @@ section#features::before { opacity: 0; }
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   width: 112px; height: 112px; border-radius: 34px;
   display: grid; place-items: center;
-  background: radial-gradient(circle, rgb(67 160 71 / .35), transparent 70%);
+  background: radial-gradient(circle, rgb(74 111 219 / .35), transparent 70%);
 }
 .sec--finale .cta__logo {
   width: 96px; height: 96px; border-radius: 26px; margin: 0;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 0 0 10px rgba(255, 255, 255, .03),
-              0 24px 50px -14px rgba(0, 0, 0, .8), 0 0 80px -10px rgb(67 160 71 / .55);
+              0 24px 50px -14px rgba(0, 0, 0, .8), 0 0 80px -10px rgb(74 111 219 / .55);
 }
 /* The orbit is the logo's entrance now (it is a revealed child of .wrap). */
 .sec--finale .cta__logo:has(~ .eyebrow[data-reveal]:not(.in)) { opacity: 1; translate: none; rotate: none; scale: none; }
@@ -4462,7 +4462,7 @@ html.fx-nav-ink .nav.is-island .nav__inner {
   --card-2: #1F2530;
   --ink: #E6E9F2;
   --muted: #9CA3B8;
-  --accent-ink: #7FD883;
+  --accent-ink: #9DB8F2;
   --card-border: rgba(255, 255, 255, .12);
   --btn-face: linear-gradient(180deg, #252A36, #1F242E);
   --btn-depth: #05070A;
@@ -4983,18 +4983,18 @@ html.fx-wipe .nav, html.fx-vt .nav { view-transition-name: fx-nav; }
   z-index: 2000;
   padding: 11px 18px;
   border-radius: var(--r-pill);
-  background: linear-gradient(180deg, #2E7D32, #256B29);
+  background: linear-gradient(180deg, #3D60CB, #3353B4);
   color: #fff;
   font: 800 .95rem/1.2 'Nunito', system-ui, sans-serif;
   letter-spacing: .01em;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 0 #1B5E20, 0 14px 30px -12px rgba(20, 60, 25, .6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 0 #24397F, 0 14px 30px -12px rgba(24, 38, 90, .6);
   transform: translateY(calc(-100% - 24px));
   transition: transform 240ms cubic-bezier(.2, .8, .25, 1);
 }
 .skip:focus, .skip:focus-visible {
   transform: none;
-  outline: 3px solid color-mix(in srgb, #43A047 55%, transparent);
+  outline: 3px solid color-mix(in srgb, #4A6FDB 55%, transparent);
   outline-offset: 3px;
 }
 main#main { display: block; }
@@ -5281,8 +5281,8 @@ main:has(> .cta:last-child) + .footer { border-top: 0; }
   border-color: transparent;
   color: var(--accent-ink);
 }
-:root[data-theme="dark"] .subnav .toc a.is-on { color: #7FD883; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .subnav .toc a.is-on { color: #7FD883; } }
+:root[data-theme="dark"] .subnav .toc a.is-on { color: #9DB8F2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .subnav .toc a.is-on { color: #9DB8F2; } }
 
 /* The nine-mode panel: all nine tiles land inside ~900ms. */
 @media (min-width: 601px) {
@@ -5356,8 +5356,8 @@ html.is-ios .hero__ios {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 2px 0 #1A47B8;
 }
 .hero__ios a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
-:root[data-theme="dark"] .hero__ios a { color: #7FD883; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero__ios a { color: #7FD883; } }
+:root[data-theme="dark"] .hero__ios a { color: #9DB8F2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero__ios a { color: #9DB8F2; } }
 @media (max-width: 600px) {
   .hero__note { margin: -6px 0 16px; font-size: .84rem; }
   html.is-ios .hero__ios { margin: -4px 0 16px; font-size: .84rem; }
@@ -5443,8 +5443,8 @@ html.is-ios .hero__ios {
 }
 .cr-prev__card.is-ghost .cr-prev__eg { opacity: 1; }
 .cr-prev__card.is-ghost .cr-prev__word { color: color-mix(in srgb, var(--ink) 82%, transparent); }
-:root[data-theme="dark"] .cr-prev__eg { color: #7FD883; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cr-prev__eg { color: #7FD883; } }
+:root[data-theme="dark"] .cr-prev__eg { color: #9DB8F2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cr-prev__eg { color: #9DB8F2; } }
 
 /* Step rail: real connector elements (the old ::before is retired) whose
    fill scales in; a step's number fills with green once it is reached. */
@@ -5508,14 +5508,14 @@ html.is-ios .hero__ios {
 #root .ss-go small { font-size: .78rem; margin-top: 1px; }
 /* Flashcards: the green, primary one. Deep green so white text holds 4.5:1. */
 #root .ss-go--main {
-  background: linear-gradient(180deg, #2E7D32, #256B29);
+  background: linear-gradient(180deg, #3D60CB, #3353B4);
   border-color: transparent;
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 0 #1B5E20, 0 16px 30px -16px rgba(46, 125, 50, .75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 0 #24397F, 0 16px 30px -16px rgba(61, 96, 203, .75);
 }
 #root .ss-go--main small { color: rgba(255, 255, 255, .92); }
-#root .ss-go--main:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 7px 0 #1B5E20, 0 20px 34px -16px rgba(46, 125, 50, .8); }
-#root .ss-go--main:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 0 #1B5E20; }
+#root .ss-go--main:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 7px 0 #24397F, 0 20px 34px -16px rgba(61, 96, 203, .8); }
+#root .ss-go--main:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 0 #24397F; }
 #root .ss-go--main .ss-ico.ic-chip { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 2px rgba(255, 255, 255, .28), 0 3px 0 rgba(0, 0, 0, .22) !important; }
 #root .ss-go--main::after { background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .22) 50%, transparent 62%); }
 @media (max-width: 600px) {
@@ -5531,9 +5531,9 @@ html.is-ios .hero__ios {
 .ss-cta .btn { min-height: 54px; font-size: 1.02rem; }
 .ss-cta__note { margin-top: 10px; color: var(--muted); font-size: .84rem; font-weight: 600; }
 .ss-cta .btn--go {
-  background: linear-gradient(180deg, #2E7D32, #256B29);
+  background: linear-gradient(180deg, #3D60CB, #3353B4);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 0 #1B5E20, 0 16px 30px -16px rgba(46, 125, 50, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 0 #24397F, 0 16px 30px -16px rgba(61, 96, 203, .7);
 }
 .flead__vis--capture.bento .bento-scan__list { width: 44%; right: 5%; }
 
@@ -5573,11 +5573,11 @@ html.is-ios .hero__ios {
    was white on the light accent gradient, 2.3–3.3:1. Same deep green as the
    /s Flashcards button and word-list CTA: 5.1:1 and up, both themes. */
 body.page-ambient .btn--primary:not(:disabled) {
-  background: linear-gradient(180deg, #2E7D32, #256B29);
+  background: linear-gradient(180deg, #3D60CB, #3353B4);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 0 #1B5E20, 0 14px 26px -14px rgba(46, 125, 50, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 0 #24397F, 0 14px 26px -14px rgba(61, 96, 203, .7);
 }
-body.page-ambient .btn--primary:not(:disabled):active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 0 #1B5E20; }
+body.page-ambient .btn--primary:not(:disabled):active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 0 #24397F; }
 
 /* ═══ §60 Dark only ═══
    theme.js (DARK_ONLY) pins data-theme="dark" and adds html.dark-only.
@@ -6078,6 +6078,26 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
 /* One free plan (app 1.3.0): a single centred card, so no lift to pair it. */
 .pricing .pricing__grid.pricing__grid--one { grid-template-columns: minmax(0, 440px); justify-content: center; }
 .pricing .pricing__grid--one .plan--free { translate: none; margin-bottom: 0; }
+/* Its edge and the light behind it are the gold of "free." in the heading
+   (§28), on both the home and the features page. */
+.pricing .pricing__grid--one .plan--free {
+  --g1: #A97C22; --g2: #D9A93A; --g3: #F3CF6A; --g4: #FFF0BE;
+  isolation: isolate;
+}
+.pricing .pricing__grid--one .plan--free, .pricing .pricing__grid--one .plan--free:hover {
+  box-shadow: 0 34px 70px -26px color-mix(in srgb, var(--g2) 60%, rgb(0 0 0 / .45)),
+              0 0 60px -14px color-mix(in srgb, var(--g2) 42%, transparent);
+}
+.pricing .pricing__grid--one .plan--free::before {
+  content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, var(--g2), var(--g4) 22%, var(--g3) 40%, var(--g1) 62%, var(--g3) 82%, var(--g4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.pricing .pricing__grid--one .plan--free::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--g3) 14%, transparent), transparent 72%);
+}
 
 /* 64.4 FAQ. The support card now follows the questions in the markup.
    ≥1100: it keeps its sticky spot in the right column (same grid cell as

@@ -264,8 +264,8 @@
             <div class="pa__bar">
               <!-- The app's Holo icons (holo_icon.dart): a 20%-opacity gradient
                    body under a 2.1px gradient stroke, one shared user-space
-                   gradient — #8BB24B → accent #43A047 → #409995. -->
-              <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20"><stop offset="0" stop-color="#8BB24B"/><stop offset=".5" stop-color="#43A047"/><stop offset="1" stop-color="#409995"/></linearGradient></defs></svg>
+                   gradient — #4AA3DB → accent #4A6FDB → #7A4ADB. -->
+              <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20"><stop offset="0" stop-color="#4AA3DB"/><stop offset=".5" stop-color="#4A6FDB"/><stop offset="1" stop-color="#7A4ADB"/></linearGradient></defs></svg>
               <span class="pa__ib pa__ib--lead"><svg class="holo" viewBox="0 0 24 24"><path class="s" d="M14.5 5.5L8 12l6.5 6.5"/></svg></span>
               <span class="pa__crumb"><span class="sym">folder</span>German</span>
               <span class="pa__ib"><svg class="holo" viewBox="0 0 24 24"><path class="f" d="M4 12.5A2.5 2.5 0 0 1 6.5 10h11a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path class="s" d="M8.5 10H6.5A2.5 2.5 0 0 0 4 12.5v6A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-6A2.5 2.5 0 0 0 17.5 10h-2"/><path class="s" d="M12 14.5V3"/><path class="s" d="M8 7l4-4 4 4"/></svg></span>
@@ -300,6 +300,15 @@
                 <div class="tile pa__tile c-pink" data-mode="rush"><div class="tile-ico"><span class="sym">bolt</span></div><div class="tile-l">Rush</div></div>
                 <div class="tile pa__tile c-indigo" data-mode="spell"><div class="tile-ico"><span class="sym">graphic_eq</span></div><div class="tile-l">Spell</div></div>
                 <div class="tile pa__tile c-lime" data-mode="learn"><div class="tile-ico"><span class="sym">school</span></div><div class="tile-l">Learn</div></div>
+              </div>
+              <!-- The word list as the app shows it: terms, filters, words -->
+              <div class="pw__head"><span>Terms</span><b>128</b></div>
+              <div class="pw__chips"><span>New 12</span><span>Learning 37</span><span class="is-on">Know 79</span><span>Don’t know 8</span><span>Starred 6</span></div>
+              <div class="pw">
+                <div class="pw__row"><div><b>der Bahnhof</b><i>train station</i></div><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__st is-on" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></div>
+                <div class="pw__row"><div><b>die Reise</b><i>trip</i></div><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__st" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></div>
+                <div class="pw__row"><div><b>das Wetter</b><i>weather</i></div><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__st" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></div>
+                <div class="pw__row"><div><b>die Wolke</b><i>cloud</i></div><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__sp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="pw__st is-on" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></div>
               </div>
             </div>
 
@@ -785,7 +794,7 @@
       <div class="feedback__head">
         <div class="eyebrow chap"><b>09</b><span>Feedback<small>tell us anything</small></span></div>
         <h2>Got an idea?</h2>
-        <p class="lede">FlexLex is built by one person, and most of what’s in it started as someone’s email. Tell me what’s missing.</p>
+        <p class="lede">FlexLex is built by an independent developer, and most of what’s in it started as someone’s email. Tell me what’s missing.</p>
       </div>
 
       <form class="feedback__form" action="https://formsubmit.co/91e725936700f15fa10966d7987dca8e" method="POST">

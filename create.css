@@ -349,7 +349,7 @@ html.cr-has-words .cr-count {
 }
 .cr-link__copy .sym { font-size: 21px; }
 .cr-wrap .cr-link__copy { background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
-:root[data-theme="dark"] .cr-wrap .cr-link__copy { color: #8BE08F; }
+:root[data-theme="dark"] .cr-wrap .cr-link__copy { color: #9DB8F2; }
 .cr-wrap .cr-link__copy.is-copied { background: var(--accent); color: #fff; }
 .cr-link__copy.is-copied { background: var(--accent); color: #fff; }
 .cr-link__copy.is-copied .sym { animation: cr-pop 360ms cubic-bezier(.2, .9, .3, 1.3); }

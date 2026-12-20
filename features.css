@@ -25,7 +25,7 @@ header.phead h1 {
   text-wrap: balance;
 }
 .phead__grad {
-  background: linear-gradient(100deg, var(--ink) 0%, #A8E6AB 46%, var(--accent-lite, #66BB6A) 72%, #7FD4FF 100%);
+  background: linear-gradient(100deg, var(--ink) 0%, #BDCEF9 46%, var(--accent-lite, #7592E6) 72%, #7FD4FF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -307,7 +307,7 @@ main > .section > .wrap > .lede { max-width: 58ch; text-wrap: pretty; }
 
 /* ═══ F7 · Organise: the accent try-out ══════════════════════════════════ */
 .facc {
-  --acc: var(--cat-green);
+  --acc: var(--accent);
   margin-top: 34px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -517,7 +517,7 @@ main > .section > .wrap > .lede { max-width: 58ch; text-wrap: pretty; }
 }
 .fpriv__url mark {
   color: #0B1A12;
-  background: linear-gradient(90deg, var(--accent-lite, #66BB6A), #7FE3D3);
+  background: linear-gradient(90deg, var(--accent-lite, #7592E6), #7FE3D3);
   background-size: 0% 100%;
   background-repeat: no-repeat;
   border-radius: 5px;
@@ -594,7 +594,7 @@ main > .section > .wrap > .lede { max-width: 58ch; text-wrap: pretty; }
   display: grid; place-items: center;
   font-size: 22px;
   color: #0B1A12;
-  background: linear-gradient(180deg, var(--accent-lite, #66BB6A), var(--accent));
+  background: linear-gradient(180deg, var(--accent-lite, #7592E6), var(--accent));
   transition: transform 320ms cubic-bezier(.2, .8, .2, 1);
 }
 .spec-fold.is-open .spec-fold__btn .sym { transform: rotate(180deg); }
@@ -691,3 +691,6 @@ main > .section > .wrap > .lede { max-width: 58ch; text-wrap: pretty; }
   #pricing .secnum { top: -.5em; }
   #story .secnum { top: -.28em; }
 }
+
+/* Nine colours stay on one line on phones. */
+@media (max-width: 480px) { .facc__sws { gap: 0; justify-content: space-between; flex-wrap: nowrap; } }

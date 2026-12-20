@@ -211,7 +211,7 @@
   height: 100%;
   width: 62%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #58CC02, #12CDB0, #12B6F3);
+  background: linear-gradient(90deg, #4A6FDB, #3F93EC, #12B6F3);
 }
 .pa__hero-pct {
   margin-top: 7px;
@@ -746,7 +746,7 @@ body { background: transparent; }
 .aura i:nth-child(1) {
   width: 46vmax; height: 46vmax;
   top: -14vmax; left: -10vmax;
-  --ac: color-mix(in srgb, var(--cat-green) calc(var(--ao) * 100%), transparent);
+  --ac: color-mix(in srgb, var(--accent) calc(var(--ao) * 100%), transparent);
   animation: aura-a 34s ease-in-out infinite;
 }
 .aura i:nth-child(2) {
@@ -801,7 +801,7 @@ body { background: transparent; }
   will-change: transform;
   border-radius: 0 var(--r-pill) var(--r-pill) 0;
   /* The app's GradientProgressBar, to the value. */
-  background: linear-gradient(90deg, #58CC02, #12CDB0, #12B6F3);
+  background: linear-gradient(90deg, #4A6FDB, #3F93EC, #12B6F3);
 }
 /* Scroll progress straight off the page's scroll timeline: no script runs
    while scrolling. script.js scales the bar itself where this isn't
@@ -1149,7 +1149,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   pointer-events: none;
   background:
     radial-gradient(circle at 50% 45%,
-      color-mix(in srgb, var(--cat-green) 26%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 26%, transparent) 0%,
       transparent 62%),
     radial-gradient(circle at 50% 62%,
       color-mix(in srgb, var(--cat-blue) 20%, transparent) 0%,
@@ -1227,7 +1227,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
 }
 .swash path {
   fill: none;
-  stroke: var(--cat-green);
+  stroke: var(--accent);
   stroke-width: 9;
   stroke-linecap: round;
   opacity: .9;
@@ -1444,7 +1444,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   overflow: hidden;
   background:
     radial-gradient(ellipse 90% 120% at 50% -10%,
-      color-mix(in srgb, var(--cat-green) 17%, transparent), transparent 70%),
+      color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%),
     var(--card);
   border: 1.5px solid var(--card-border);
   box-shadow: 0 6px 0 var(--btn-depth), var(--card-shadow);
@@ -1502,7 +1502,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
 .hero__glow {
   background:
     radial-gradient(circle at 50% 45%,
-      color-mix(in srgb, var(--cat-green) var(--glow-k, 26%), transparent) 0%,
+      color-mix(in srgb, var(--accent) var(--glow-k, 26%), transparent) 0%,
       transparent 62%),
     radial-gradient(circle at 50% 62%,
       color-mix(in srgb, var(--cat-blue) calc(var(--glow-k, 26%) - 6%), transparent) 0%,
@@ -1511,7 +1511,7 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
 .cta .wrap {
   background:
     radial-gradient(ellipse 90% 120% at 50% -10%,
-      color-mix(in srgb, var(--cat-green) calc(var(--glow-k, 26%) - 9%), transparent),
+      color-mix(in srgb, var(--accent) calc(var(--glow-k, 26%) - 9%), transparent),
       transparent 70%),
     var(--card);
 }

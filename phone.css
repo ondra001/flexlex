@@ -78,3 +78,35 @@
 }
 @keyframes pa-ring-fill { from { stroke-dashoffset: 201; } }
 html.fx-pw-io .hero .phone:not(.is-on) .pa__ring .val { animation-play-state: paused; }
+
+/* Terms, filters and the first words under the tiles (Dec 2026). The screen
+   is taller and the tiles a little lower, so a few rows fit; the last one is
+   cut by the edge, as on a real phone. */
+.phone .phone__screen { height: 604px; }
+.phone .pa .pa__tile { min-height: 58px; padding: 9px 12px; }
+.phone .pa__grid { gap: 10px; }
+.phone .pa__section { margin: 18px 0 10px; }
+.pw__head {
+  display: flex; gap: 8px; margin: 20px 0 10px;
+  font: 800 12px/1.5 'Nunito', system-ui, sans-serif;
+  letter-spacing: .12em; text-transform: uppercase; color: #8E98AE;
+}
+.pw__head b { font-weight: 800; letter-spacing: 0; }
+/* Scrolled a little to the left, like the app's sideways row. */
+.pw__chips { display: flex; justify-content: flex-end; gap: 7px; margin: 0 -16px 12px; padding-right: 16px; overflow: hidden; }
+.pw__chips span {
+  flex: none; padding: 4px 11px; border-radius: 999px;
+  font: 700 12.5px/1.4 'Inter', system-ui, sans-serif; white-space: nowrap;
+  color: var(--muted); background: var(--track);
+}
+.pw__chips .is-on { color: #fff; background: var(--accent); }
+.pw { border: 1px solid var(--card-border); border-radius: 18px; background: var(--card); padding: 0 14px; }
+.pw__row { display: flex; align-items: center; gap: 15px; padding: 9px 0; }
+.pw__row + .pw__row { border-top: 1px solid var(--hairline); }
+.pw__row div { flex: 1; min-width: 0; }
+.pw__row b { display: block; font: 700 15px/1.35 'Inter', system-ui, sans-serif; color: var(--ink); }
+.pw__row i { display: block; font: 400 13.5px/1.35 'Inter', system-ui, sans-serif; color: var(--muted); }
+.pw__row svg { width: 19px; height: 19px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pw__row .pw__st.is-on { fill: #FFC23D; stroke: #FFC23D; }
+.hero :is(.pw__head, .pw__chips, .pw) { animation: fx-pw-rise 560ms var(--spring-soft) calc(var(--pw0, 0ms) + 1200ms) backwards; }
+html.fx-pw-io .hero .phone:not(.is-on) :is(.pw__head, .pw__chips, .pw) { animation-play-state: paused; }

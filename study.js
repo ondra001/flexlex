@@ -333,14 +333,14 @@
 @media (prefers-reduced-motion:reduce){.flx-prog__f::after{animation:none}}
 /* juice */
 .flx-pt{position:fixed;z-index:10001;pointer-events:none;border-radius:3px}
-.flx-res__pc{background:linear-gradient(135deg,#43A047,#12B6F3);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.flx-res__pc{background:linear-gradient(135deg,#7592E6,#12B6F3);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .flx-res__cta{position:relative;overflow:hidden;border:0!important;color:#fff;text-align:center;
   background:radial-gradient(ellipse 80% 90% at 50% -20%,rgba(255,255,255,.3),transparent 60%),
     linear-gradient(168deg,#86A4E2 0%,#5E76BE 45%,#3F4C93 100%)!important;
   box-shadow:0 5px 0 #232A5E,0 18px 36px -16px rgba(20,30,90,.6)}
 .flx-res__cta h3{color:#fff}
 .flx-res__cta p{color:rgba(255,255,255,.88)!important}
-.flx-res__cta .flx-btn--p{background:linear-gradient(180deg,#66BB6A,#43A047);box-shadow:0 4px 0 #2E7D32;color:#fff}
+.flx-res__cta .flx-btn--p{background:linear-gradient(180deg,#7592E6,#4A6FDB);box-shadow:0 4px 0 #2A418F;color:#fff}
 .flx-res__logo{display:block;width:58px;height:58px;margin:0 auto 10px;border-radius:16px;
   box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 14px rgba(10,16,60,.4);animation:flx-hop 3.2s ease-in-out .8s infinite}
 @media (prefers-reduced-motion:reduce){.flx-res__logo,.flx-su__start::after{animation:none!important}}
@@ -538,7 +538,7 @@
 .flx-res__ring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .flx-res__ring>svg.flx-res__tick{transform:none}
 .flx-res__ring .flx-res__pc{position:absolute;inset:0;display:grid;place-items:center;font-size:2.3rem;
-  font-variant-numeric:tabular-nums;letter-spacing:-.05em;background:linear-gradient(135deg,#7BE33A,#12B6F3);
+  font-variant-numeric:tabular-nums;letter-spacing:-.05em;background:linear-gradient(135deg,#7592E6,#12B6F3);
   -webkit-background-clip:text;background-clip:text}
 .flx-res__h{font:900 1.75rem/1.1 'Nunito',system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:4px;
   display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}

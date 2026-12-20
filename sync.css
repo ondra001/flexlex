@@ -471,7 +471,7 @@
   z-index: 3;
 }
 .sync__nav i { width: 18px; height: 6px; border-radius: 3px; background: #2A303C; }
-.sync__nav i:first-child { background: var(--accent, #43A047); width: 26px; }
+.sync__nav i:first-child { background: var(--accent, #4A6FDB); width: 26px; }
 
 /* Tablet extras: a slim rail and wider rows */
 .sync__rail {
@@ -481,7 +481,7 @@
   border-right: 1px solid rgba(255, 255, 255, .05);
 }
 .sync__rail i { width: 16px; height: 16px; border-radius: 5px; background: #232937; }
-.sync__rail i.on { background: var(--accent, #43A047); }
+.sync__rail i.on { background: var(--accent, #4A6FDB); }
 .sync__rail i { transition: opacity .2s ease; }
 /* A dot crossing the rail never stacks on a coloured rail square. */
 .sync__dev.is-dock .sync__rail i { opacity: .35; }
@@ -1347,8 +1347,8 @@
 .sync__drev {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   padding: 7px; border-radius: 11px;
-  background: linear-gradient(180deg, #5BBE5E, #43A047);
-  box-shadow: 0 2.5px 0 #2E7D32;
+  background: linear-gradient(180deg, #6A88E4, #4A6FDB);
+  box-shadow: 0 2.5px 0 #2A418F;
   font: 800 9.5px/1 'Nunito', system-ui, sans-serif; color: #fff;
 }
 .sync__drev b { padding: 2px 6px; border-radius: 99px; background: rgba(255, 255, 255, .2); }
@@ -1383,7 +1383,7 @@
 }
 .sp__lock { font-size: 14px; }
 
-.sync__drev--ph { margin: 10px 10px 0; padding: 9px; font-size: 10.5px; border-radius: 12px; box-shadow: 0 3px 0 #2E7D32; }
+.sync__drev--ph { margin: 10px 10px 0; padding: 9px; font-size: 10.5px; border-radius: 12px; box-shadow: 0 3px 0 #2A418F; }
 .sync__stage.is-pairing .sync__drev--ph { opacity: .18; }
 @media (max-width: 600px) {
   /* The small phone layout keeps the compact rows; the ring shrinks with them. */

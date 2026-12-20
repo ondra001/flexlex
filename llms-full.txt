@@ -239,7 +239,7 @@ the eight modes advances the schedule.
 - Sets grouped by source, including an automatic "Saved from web" grouping.
 - Bulk editing for when a set gets messy — multi-select, move, delete.
 - Word search across every set, plus a per-language dictionary view.
-- Eight accent colours (Green, Blue, Purple, Red, Orange, Amber, Teal, Slate)
+- Nine accent colours (FlexLex blue, Blue, Purple, Red, Orange, Amber, Teal, Slate, Green)
   that recolour the entire app — buttons, progress, level path, selected
   states.
 - Light, dark and system themes, applied before first paint.
