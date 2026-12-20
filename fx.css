@@ -2176,7 +2176,7 @@ html.fx-wipe::view-transition-new(root) { animation: none; mix-blend-mode: norma
 }
 
 /* ═══ §24 · Sub-pages up to standard (2026-11-21, batch 3) ═════════════
-   /features/: bento feature lists, a constellation of the nine modes in
+   /features/: bento feature lists, a constellation of the eight modes in
    the head, and a sticky jump bar under the nav island. /create/ and /s/
    pieces follow further down. */
 
@@ -2198,10 +2198,10 @@ html.fx-wipe::view-transition-new(root) { animation: none; mix-blend-mode: norma
     position: relative;
     isolation: isolate;
     justify-self: end;
-    width: min(100%, 392px);
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px 12px;
-    padding: 30px 24px 26px;
+    width: min(100%, 420px);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px 6px;
+    padding: 34px 20px 30px;
     border-radius: 32px;
     background: linear-gradient(160deg, color-mix(in srgb, var(--card) 88%, transparent), color-mix(in srgb, var(--card) 62%, transparent));
     border: 1px solid color-mix(in srgb, var(--card-border) 75%, transparent);
@@ -3263,7 +3263,7 @@ body:has(.nav__links.open) :is(.back-to-top, .dock, .ss-bar) { opacity: 0 !impor
   .phead .phead__actions { display: grid; gap: 10px; }
   .phead .phead__actions .btn { width: 100%; justify-content: center; }
 
-  /* The nine modes as one swipeable strip under the buttons */
+  /* The eight modes as one swipeable strip under the buttons */
   .fx-constellation {
     display: grid;
     grid-auto-flow: column;
@@ -5969,8 +5969,8 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   .proof + #modes.section { padding-top: 100px; }
   /* After the pinned tour: its stage ends with some air of its own, which
      grows on tall phones (the phone stops growing at full size). fx.js
-     §63 measures it (--tour-tail), so the step to Story stays ~100px. */
-  #story.section.sec--split { padding-top: max(40px, calc(86px - var(--tour-tail, 14px))); }
+     §63 measures it (--tour-tail), so the step to the next section stays ~100px. */
+  .tour + .section:not(.tour) { padding-top: max(40px, calc(86px - var(--tour-tail, 14px))); }
 }
 
 /* 63.3 Swiftness on touch and tablet widths. Desktop timings untouched.
@@ -6075,6 +6075,9 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   .pricing__grid .plan--free .plan__head { margin-top: 8px; }
 }
 .plan--free .plan__month { margin-top: -14px; }
+/* One free plan (app 1.3.0): a single centred card, so no lift to pair it. */
+.pricing .pricing__grid.pricing__grid--one { grid-template-columns: minmax(0, 440px); justify-content: center; }
+.pricing .pricing__grid--one .plan--free { translate: none; margin-bottom: 0; }
 
 /* 64.4 FAQ. The support card now follows the questions in the markup.
    ≥1100: it keeps its sticky spot in the right column (same grid cell as

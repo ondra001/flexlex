@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Learn words. Remember them.</strong><br>
   A free, offline-first vocabulary and flashcard app for Android.<br>
-  Nine study modes · SM-2 spaced repetition · OCR for print <em>and</em> handwriting · no account, ever.
+  Eight study modes · SM-2 spaced repetition · OCR for print <em>and</em> handwriting · no ads, no account.
 </p>
 
 <p align="center">
@@ -23,17 +23,15 @@ This repository is the source of **https://flexlex.app** — the marketing site,
 in-browser set builder and the share-link receiver. The app itself is closed-source;
 what follows is a complete, accurate description of what it does.
 
-**Every feature listed below is free.** There is no account, no sign-up, and no
-server holding your words. Pro costs $15 a year and sells exactly two things — no
-ads and unlimited hearts. It unlocks nothing, because there is nothing left to unlock.
+**Every feature listed below is free.** There are no ads, no account, no
+sign-up, and no server holding readable words. There is no paid plan.
 
 ## Table of contents
 
 - [At a glance](#at-a-glance)
-- [Nine study modes](#nine-study-modes)
+- [Eight study modes](#eight-study-modes)
 - [Spaced repetition (SM-2)](#spaced-repetition-sm-2)
 - [Getting words in: OCR and import](#getting-words-in-ocr-and-import)
-- [Story mode](#story-mode)
 - [Offline language tools](#offline-language-tools)
 - [Gamification](#gamification)
 - [Organisation and personalisation](#organisation-and-personalisation)
@@ -47,15 +45,15 @@ ads and unlimited hearts. It unlocks nothing, because there is nothing left to u
 | | |
 |---|---|
 | **Platform** | Android 8.0+ · Google Play (`com.flexlex.app`) · iOS planned |
-| **Price** | Free — every feature, no account. Pro $15/year = no ads + unlimited hearts |
+| **Price** | Free — every feature, no ads, no account |
 | **Spaced repetition** | SM-2 (SuperMemo 2), per word, fed by every study mode |
-| **Works offline** | Everything except Story-mode generation |
+| **Works offline** | Everything; language models and dictionaries download once |
 | **Your data** | Local SQLite on the device. No account; optional end-to-end-encrypted Sync (off by default) |
 | **Languages** | Any pair you write. ~27 for speech, 50+ for offline translation, ~23 for spell check |
 
-## Nine study modes
+## Eight study modes
 
-One set of words, nine ways to drill it. Each mode has its own setup screen and
+One set of words, eight ways to drill it. Each mode has its own setup screen and
 results screen, and every answer in every mode feeds the same SRS scheduler.
 
 | Mode | What it is |
@@ -68,7 +66,6 @@ results screen, and every answer in every mode feeds the same SRS scheduler.
 | **Rush** | Fast timed drill with lives |
 | **Spell** | Letter by letter, with audio |
 | **Learn** | Adaptive — recognition → recall → production, and back when you slip |
-| **Story** | A short story written from your own words. [See below](#story-mode) |
 
 Plus a **Review** queue — the spaced-repetition inbox showing only what is due today,
 across every set.
@@ -122,22 +119,6 @@ about skipping it.
 - **Translation suggestions** — typing a term offers an on-device translation for the
   other side of the card.
 
-## Story mode
-
-The mode nobody else has. FlexLex takes the words *you* picked and writes a short
-story around them — at the CEFR level you choose (A1–C2), from the subset you choose,
-with a slider for how many of your words to weave in. The story **streams in as it is
-written**, and every one of your words is highlighted; tap one and the translation is
-produced **on the device** by the offline models.
-
-It generates with Google Gemini using **your own free Google AI Studio key**, which the
-app asks for the first time and stores in the phone's secure keystore. No key ships
-inside the app: the AI quota is yours and free, and the developer never sits in the
-middle of your data.
-
-Story mode is the **only** part of FlexLex that sends any user content anywhere, and it
-is opt-in. With no key set, it simply does not run.
-
 ## Offline language tools
 
 - **On-device translation** — Google ML Kit models for 50+ languages (Apple Translation
@@ -158,9 +139,8 @@ is opt-in. With no key set, it simply does not run.
 ## Gamification
 
 Streaks and a configurable daily goal · XP and levels (tuned so level 50 takes months) ·
-**11 achievements** across streaks, words learned, days studied and accuracy · gems ·
-hearts (5/day, and only Test and Rush spend them — everything else is unlimited) ·
-a spin wheel with **published odds** · reward chests and confetti · amplitude-shaped
+**11 achievements** across streaks, words learned, days studied and accuracy · gems
+to spend on streak freezes · confetti · amplitude-shaped
 haptics with a strength selector · synthesised sound effects · a daily reminder
 scheduled **locally with no push service**, which re-anchors to tomorrow if you already
 hit today's goal · statistics charts.
@@ -196,22 +176,8 @@ onboarding walkthrough and an in-app Tips & Help screen.
 
 ## Pricing
 
-| | Free | Pro |
-|---|---|---|
-| Price | **$0 forever**, no account | **$15 / year** |
-| All nine study modes | ✅ | ✅ |
-| SM-2 spaced repetition | ✅ | ✅ |
-| Unlimited sets and words | ✅ | ✅ |
-| OCR: print and handwriting | ✅ | ✅ |
-| Excel / CSV / TSV / JSON import | ✅ | ✅ |
-| Offline translation and spell check | ✅ | ✅ |
-| Story mode | ✅ | ✅ |
-| Backup, export, share links | ✅ | ✅ |
-| Hearts (Test and Rush only) | 5 per day | Unlimited |
-| Ads | Yes | None |
-
-FlexLex is built by one person, not a company. Pro supports that person; it does not
-unlock features.
+One free plan: every feature above, unlimited sets and words, no daily limits, no ads,
+no account. There is no paid plan and nothing to buy.
 
 ## Technical summary
 
@@ -225,7 +191,6 @@ unlock features.
 | Translation | Google ML Kit on-device; Apple Translation on iOS |
 | Spell check | Hunspell with affix expansion, in a worker isolate |
 | TTS | Platform text-to-speech, ~27 languages, availability-checked |
-| AI | Google Gemini via the user's own AI Studio key (Story mode only, opt-in) |
 | Import | `.xlsx`, `.csv`, `.tsv`, `.json`, photos, handwriting, web links |
 | Export | `.flexlex.backup`, share links, QR codes |
 | Network | No account service. No user-content server. |

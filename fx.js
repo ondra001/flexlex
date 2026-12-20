@@ -139,8 +139,7 @@
     // in a bar (labels only) or a rail (icons, labels on hover).
     // [href fragment, icon, drop colour] — the drop colours are the app's
     // own category hues, so the rail reads like the mode grid.
-    var ICONS = [['modes', 'style', 'var(--cat-green)'], ['story', 'auto_stories', 'var(--cat-amber)'],
-                 ['features', 'apps', 'var(--cat-blue)'], ['pricing', 'sell', 'var(--cat-purple)'],
+    var ICONS = [['modes', 'style', 'var(--cat-green)'], ['features', 'apps', 'var(--cat-blue)'], ['pricing', 'sell', 'var(--cat-purple)'],
                  ['create', 'add_circle', 'var(--cat-teal)'], ['faq', 'help', 'var(--cat-orange)'],
                  ['feedback', 'chat', 'var(--cat-pink)'], ['#top', 'arrow_upward', 'var(--cat-indigo)']];
     function find(href) {
@@ -653,8 +652,7 @@
       match: 'A full-screen grid of words and translations. Pair them all before the clock runs out.',
       rush: 'A fast timed drill with lives. Every wrong answer costs one. Built for short bursts.',
       spell: 'Rebuild the word letter by letter, with the pronunciation read out to you.',
-      learn: 'Adapts as you go: recognise a word, then recall it, then produce it. Miss one and it steps back.',
-      story: 'AI writes a short story at your level around your own words. Tap any word to translate it.'
+      learn: 'Adapts as you go: recognise a word, then recall it, then produce it. Miss one and it steps back.'
     };
 
     // Decks snap each card's START to the 18px text gutter (fx.css §37),
@@ -1264,7 +1262,7 @@
     cta.insertBefore(box, cta.firstChild);
   })();
 
-  // ── Finale: the nine modes orbit the logo (fx.css §43) ──
+  // ── Finale: the eight modes orbit the logo (fx.css §43) ──
   // Fills each .orb__ic with its duotone chip, then runs the two rings only
   // while the finale is on screen (.is-live). Transform only.
   (function () {
@@ -1881,7 +1879,7 @@
     });
   })();
 
-  // ── /features/: the nine modes as a glass constellation in the head ──
+  // ── /features/: the eight modes as a glass constellation in the head ──
   // Duotone chips from ICONS (via FlexLexIconChip). Each one bobs on its
   // own phase; the loop stops under reduce motion (CSS) and pauses while
   // the panel is off screen. The pop-in entrance always plays.
@@ -1890,8 +1888,8 @@
     if (!box || !window.FlexLexIconChip) return;
     var MODES = [['style', 'Flashcards'], ['stylus_note', 'Write'], ['checklist', 'Multi Choice'],
                  ['assignment', 'Test'], ['extension', 'Match'], ['bolt', 'Rush'],
-                 ['graphic_eq', 'Spell'], ['school', 'Learn'], ['auto_stories', 'Story']];
-    var TILT = [-4, 3, -2, 2, -3, 4, 3, -4, 2];
+                 ['graphic_eq', 'Spell'], ['school', 'Learn']];
+    var TILT = [-4, 3, -2, 2, -3, 4, 3, -4];
     box.innerHTML = MODES.map(function (m, i) {
       var chip = window.FlexLexIconChip(m[0]).replace('class="ic-chip"', 'class="ic-chip cst__chip"');
       return '<div class="cst__cell" style="--i:' + i + ';--r:' + TILT[i] + 'deg">' + chip +
@@ -2718,19 +2716,19 @@
   // The tour's stage ends with a little air of its own, more on tall phones
   // (the phone stops growing at full size). Its depth is measured on
   // resize only — inside the pin, so the scroll position never matters —
-  // and handed to fx.css §63 as --tour-tail on #story.
+  // and handed to fx.css §63 as --tour-tail on #features, the section after it.
   (function () {
     var pin = document.querySelector('.tour__pin');
     var texts = pin && pin.querySelector('.tour__texts');
-    var story = document.getElementById('story');
-    if (!pin || !texts || !story || !window.matchMedia) return;
+    var next = document.getElementById('features');
+    if (!pin || !texts || !next || !window.matchMedia) return;
     var phoneMq = window.matchMedia('(max-width: 600px)');
     var q = 0;
     function measure() {
       q = 0;
-      if (!phoneMq.matches) { story.style.removeProperty('--tour-tail'); return; }
+      if (!phoneMq.matches) { next.style.removeProperty('--tour-tail'); return; }
       var t = pin.getBoundingClientRect().bottom - texts.getBoundingClientRect().bottom;
-      story.style.setProperty('--tour-tail', Math.max(0, Math.round(t)) + 'px');
+      next.style.setProperty('--tour-tail', Math.max(0, Math.round(t)) + 'px');
     }
     // Two frames: after the tour's own fit (fx.js, one rAF on resize).
     function queue() {

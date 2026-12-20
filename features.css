@@ -5,7 +5,7 @@
    Sections:
      F1  Type scale: the page title is the biggest type on the page
      F2  Sub-nav: scrim behind the bar, 44px chips on touch
-     F3  Head on tablet (nine-mode strip) and phone (compact facts)
+     F3  Head on tablet (eight-mode strip) and phone (compact facts)
      F4  Icon rows (.ficons) and sub-heads
      F5  Hairline lists (.fshow--list)
      F6  Offline lead visual: translate, spell, speak (.ftr)
@@ -72,11 +72,11 @@ main > .section > .wrap > .lede { max-width: 58ch; text-wrap: pretty; }
 }
 
 /* ═══ F3 · Head ══════════════════════════════════════════════════════════ */
-/* Tablet: the nine modes as one row of chips under the buttons. */
+/* Tablet: the eight modes as one row of chips under the buttons. */
 @media (min-width: 601px) and (max-width: 1099px) {
   .fx-constellation {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 6px;
     margin-top: 34px;
     padding: 20px 14px 16px;
@@ -108,7 +108,7 @@ main > .section > .wrap > .lede { max-width: 58ch; text-wrap: pretty; }
   .phead .fact__l { grid-column: auto; font-size: .8rem; min-height: 0; }
 }
 @media (min-width: 601px) and (max-width: 760px) {
-  .fx-constellation { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 16px; }
+  .fx-constellation { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 16px; }
 }
 
 /* Phone: the four facts as a compact 2×2, chip beside the number, so the

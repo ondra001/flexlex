@@ -2090,10 +2090,10 @@
           : 'Keep it — in the app'));
         cta.appendChild(el('p', null, nMiss
           ? 'In FlexLex, the words you missed come back tomorrow, then less and less ' +
-            'often as they stick. Plus 7 more study modes, streaks, and progress ' +
+            'often as they stick. Plus 6 more study modes, streaks, and progress ' +
             'that’s saved. Free.'
           : 'This page forgets everything when you close it. FlexLex brings each word ' +
-            'back right before you’d forget it, with 7 more study modes and streaks. Free.'));
+            'back right before you’d forget it, with 6 more study modes and streaks. Free.'));
         var get = el('a', 'flx-btn flx-btn--p', 'Get FlexLex — free');
         get.href = PLAY_URL;
         get.target = '_blank';

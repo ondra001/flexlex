@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FlexLex — Learn words. Remember them.</title>
-  <meta name="description" content="A free vocabulary app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, and spreadsheet import. Every feature is free, no account needed, and your words stay on your phone — or end-to-end encrypted if you sync your devices.">
+  <meta name="description" content="A free vocabulary app for Android with eight study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, and spreadsheet import. Every feature is free, with no ads and no account, and your words stay on your phone — or end-to-end encrypted if you sync your devices.">
   <link rel="canonical" href="https://flexlex.app/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="keywords" content="free flashcard app, vocabulary app, spaced repetition, SM-2, SRS, offline flashcards, OCR flashcards, handwriting OCR, Anki alternative, Android vocabulary app, no account language app">
@@ -16,7 +16,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="FlexLex — Learn words. Remember them.">
-  <meta property="og:description" content="Nine study modes, spaced repetition, page scanning and import. Every feature free, no account, fully offline.">
+  <meta property="og:description" content="Eight study modes, spaced repetition, page scanning and import. Every feature free, no ads, no account, fully offline.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://flexlex.app">
   <meta property="og:image" content="https://flexlex.app/og-image.png">
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FlexLex — Learn words. Remember them.">
-  <meta name="twitter:description" content="Nine study modes, spaced repetition, page scanning and import. Every feature free, no account, fully offline.">
+  <meta name="twitter:description" content="Eight study modes, spaced repetition, page scanning and import. Every feature free, no ads, no account, fully offline.">
   <meta name="twitter:image" content="https://flexlex.app/og-image.png">
 
   <!-- Favicon -->
@@ -90,23 +90,21 @@
     "downloadUrl": "https://play.google.com/store/apps/details?id=com.flexlex.app",
     "installUrl": "https://play.google.com/store/apps/details?id=com.flexlex.app",
     "image": "https://flexlex.app/og-image.png",
-    "description": "A free, offline-first vocabulary and flashcard app for Android with nine study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, spreadsheet import, offline on-device translation and spell check, AI story generation and full gamification. Every feature is free, no account is required, and all data stays on the device.",
+    "description": "A free, offline-first vocabulary and flashcard app for Android with eight study modes, SM-2 spaced repetition, OCR for printed pages and handwriting, spreadsheet import, offline on-device translation and spell check, streaks, levels and achievements. Every feature is free, there are no ads, no account is required, and all data stays on the device.",
     "isAccessibleForFree": true,
     "offers": [
-      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Every feature, forever, with no account." },
-      { "@type": "Offer", "name": "FlexLex Pro", "price": "15", "priceCurrency": "USD", "description": "Removes ads and gives unlimited hearts. Unlocks no features." }
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Every feature, with no ads and no account." }
     ],
     "featureList": [
-      "Nine study modes: Flashcards, Write, Multiple Choice, Test, Match, Rush, Spell, Learn and Story",
+      "Eight study modes: Flashcards, Write, Multiple Choice, Test, Match, Rush, Spell and Learn",
       "SM-2 (SuperMemo 2) spaced repetition with a due-today Review queue",
       "On-device OCR of printed pages with two-column table reconstruction",
       "Handwriting OCR running PaddleOCR and Google ML Kit in parallel and merging the results",
       "Import from Excel (.xlsx), CSV, TSV and JSON with no row limit",
-      "AI Story mode using the learner's own Google AI Studio key",
       "Offline on-device translation for 50+ languages",
       "Offline Hunspell spell check for around 22 languages",
       "Text to speech in around 27 languages",
-      "Streaks, XP, levels, achievements, gems and hearts",
+      "Streaks, XP, levels, achievements and gems",
       "Full backup and one-tap restore, plus automatic post-update backup to Downloads",
       "Share a set as a link whose payload lives in the URL fragment, so no server sees it",
       "Works fully offline with no account; optional end-to-end encrypted sync between your own devices"
@@ -130,22 +128,12 @@
       {
         "@type": "Question",
         "name": "Is FlexLex really free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes — every feature. All nine study modes, unlimited sets and words, scanning, import, backup and share links, with no account and no sign-up. Pro costs $15 a year and sells exactly two things: no ads, and unlimited hearts. It doesn't unlock features, because there's nothing left to unlock." }
-      },
-      {
-        "@type": "Question",
-        "name": "What are hearts, and will they block me?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Hearts apply to just two modes — Test and Rush. You get 5 a day, and they refill daily. Every other mode is unlimited and always has been. If you run out mid-test, you can watch an ad, spend gems, or wait for tomorrow, and the test resumes where it stopped. Pro users have unlimited hearts." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — every feature. All eight study modes, unlimited sets and words, scanning, import, backup and share links, with no ads, no account and no sign-up. There's no paid plan, so nothing is locked and nothing runs out." }
       },
       {
         "@type": "Question",
         "name": "Does it work without internet?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlexLex stores everything locally on your device — no account, and no server that can read your words. Your words are available on a plane or a mountain. Story mode needs a connection to write the story, and optional Sync between your own devices needs one to sync — it is off by default and end-to-end encrypted, so the server only ever holds data it cannot read. Everything else, including tapping a word for a translation, runs on the phone." }
-      },
-      {
-        "@type": "Question",
-        "name": "What is Story mode, and why does it need a key?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Story mode writes a short story using words from your own set, at the CEFR level you pick, and highlights them in the text so you can tap any word for a translation. Because it generates real text, it runs on your own free Google AI key — the app asks for one the first time. That means the AI bill is yours, not ours, and we never sit in the middle of your data." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlexLex stores everything locally on your device — no account, and no server that can read your words. Your words are available on a plane or a mountain. Translation models and spell-check dictionaries download once, when you ask for them, and then work with no signal. Optional Sync between your own devices needs a connection to sync — it is off by default and end-to-end encrypted, so the server only ever holds data it cannot read. Everything else runs on the phone." }
       },
       {
         "@type": "Question",
@@ -199,7 +187,6 @@
       </button>
       <ul class="nav__links" id="navLinks">
         <li><a href="#modes">Study modes</a></li>
-        <li><a href="#story">Story</a></li>
         <li><a href="/features/">Features</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="/create/">Create a set</a></li>
@@ -219,11 +206,11 @@
   <header class="hero" id="hero">
     <div class="wrap hero__inner">
       <div>
-        <div class="hero__free"><span class="sym">check_circle</span>Fully free. Forever.</div>
+        <div class="hero__free"><span class="sym">check_circle</span>Fully free. No ads.</div>
         <!-- The swash is a drawn stroke, not a border: it sits under the
              second line only, and draws itself in once on load. -->
         <h1 class="fx-words"><span class="wd" style="--w:0">Learn</span> <span class="wd" style="--w:1">words.</span><br><span class="hero__nb"><span class="wd" style="--w:2">Remember</span> <span class="wd" style="--w:3"><span class="swash">them.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></span></span></h1>
-        <p class="hero__sub">Nine study modes and spaced repetition that brings each word back on the day you’re about to forget it. Everything lives on your phone.</p>
+        <p class="hero__sub">Eight study modes and spaced repetition that brings each word back on the day you’re about to forget it. Everything lives on your phone.</p>
         <div class="hero__actions">
           <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--play" aria-label="Get it on Google Play"><svg class="btn--play__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00A0FF" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#00D46A" d="M3.6 2.2c.4-.2.9-.2 1.4.1l11.6 6.6-3.2 3.1z"/><path fill="#FF3A44" d="M3.6 21.8 13.4 12l3.2 3.1L5 21.7c-.5.3-1 .3-1.4.1z"/><path fill="#FFC400" d="m16.6 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2L13.4 12z"/></svg><span class="btn--play__t"><small>GET IT ON</small><b>Google Play</b></span><svg class="btn--play__droid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.3 9.4 5.2 5.8M16.7 9.4l2.1-3.6" fill="none" stroke="#3DDC84" stroke-width="1.6" stroke-linecap="round"/><path fill="#3DDC84" fill-rule="evenodd" d="M1.6 19.2a10.4 10.4 0 0 1 20.8 0zM6.6 14.6a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0zM14.7 14.6a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0z"/></svg></a>
           <a href="/create/" class="btn btn--quiet">Build a set in your browser<svg class="btn--quiet__arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -231,7 +218,7 @@
         </div>
         <!-- The same developer-supplied average as the proof band (see the
              note there) — deliberately not in the JSON-LD. -->
-        <p class="hero__rating"><span class="hero__stars" aria-hidden="true"><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span></span><span class="hero__score"><b>4.8</b><small>average rating</small></span><span class="hero__sep" aria-hidden="true"></span><span class="hero__score"><b>53</b><small>countries learning</small></span></p>
+        <p class="hero__rating"><span class="hero__stars" aria-hidden="true"><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span></span><span class="hero__score"><b>4.8</b><small>average rating</small></span><span class="hero__sep" aria-hidden="true"></span><span class="hero__score"><small>installed in</small><b>77</b><small>countries</small></span></p>
         <!-- Platform line; on iPhone/iPad (html.is-ios, fx.js) it swaps for
              the Android-only pill below. -->
         <p class="hero__note">Android 8 and up · iOS coming later</p>
@@ -250,7 +237,7 @@
            hero card pad 24 / radius 26, mode tile pad 14 with a 40px icon
            chip and a 10px gap, grid tiles (390 - 44) / 2 wide, 12 apart.
            Structure follows set_detail_screen.dart: header, hero, Review CTA,
-           the Story CTA on its own, then the eight drill tiles. -->
+           then the eight drill tiles. -->
       <!-- The stage: a lit pad, the phone, and three word cards floating
            around it. Everything except the phone is decoration, so the whole
            stage is aria-hidden and pointer-transparent. -->
@@ -302,15 +289,6 @@
 
               <div class="pa__review"><span>Review due cards</span><b>8</b></div>
 
-              <div class="tile pa__tile pa__tile--story" data-mode="story">
-                <div class="tile-ico"><span class="sym">auto_stories</span></div>
-                <div class="pa__tile-text">
-                  <div class="tile-l">Story</div>
-                  <div class="pa__tile-sub">See your words in a story</div>
-                </div>
-                <span class="pa__pill">AI</span>
-              </div>
-
               <div class="pa__section pa__section--caps">Study modes</div>
 
               <div class="pa__grid">
@@ -335,7 +313,7 @@
   <!-- PROOF STRIP + LANGUAGE TICKER
        The page went hero → section → section → section, all in the same
        shape. These two bands break that up, and the numbers are the app's
-       real ones (llms-full.txt): nine modes, 27 TTS languages, 50+ offline
+       real ones (llms-full.txt): eight modes, 27 TTS languages, 50+ offline
        translation languages, 11 achievements. script.js counts them up. -->
   <section class="proof" id="proof" aria-label="FlexLex in numbers">
     <div class="wrap">
@@ -344,9 +322,9 @@
       <div class="proof__panel">
       <div class="proof__grid">
         <!-- Countries the app has been installed in, from the Google Play
-             Console (developer-supplied, 2026-11-21). -->
-        <div class="stat stat--wide"><div class="stat__row"><span class="globe-wrap" aria-hidden="true"><svg class="globe" viewBox="-6 -6 60 60" focusable="false"><defs><clipPath id="globeClip"><circle cx="24" cy="24" r="21"/></clipPath><radialGradient id="globeHalo" cx="50%" cy="50%" r="50%"><stop offset=".66" stop-color="#3FB8FF" stop-opacity="0"/><stop offset=".72" stop-color="#5CC8FF" stop-opacity=".75"/><stop offset=".8" stop-color="#3FA9FF" stop-opacity=".32"/><stop offset="1" stop-color="#3FA9FF" stop-opacity="0"/></radialGradient><radialGradient id="globeSea" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#8FE0FF"/><stop offset=".45" stop-color="#2AA2F0"/><stop offset=".8" stop-color="#1068C8"/><stop offset="1" stop-color="#0A3F86"/></radialGradient><linearGradient id="globeLand" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9BE86A"/><stop offset=".45" stop-color="#4CC94F"/><stop offset=".75" stop-color="#36A845"/><stop offset="1" stop-color="#E8F4FF"/></linearGradient><radialGradient id="globeNight" cx="30%" cy="26%" r="82%"><stop offset=".45" stop-color="#001226" stop-opacity="0"/><stop offset=".85" stop-color="#001226" stop-opacity=".38"/><stop offset="1" stop-color="#001226" stop-opacity=".62"/></radialGradient><radialGradient id="globeSpec" cx="31%" cy="25%" r="34%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".4" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="globeRimLight" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#9BE3FF" stop-opacity="0"/><stop offset="1" stop-color="#9BE3FF" stop-opacity=".7"/></radialGradient></defs><circle class="globe__halo" cx="24" cy="24" r="30" fill="url(#globeHalo)"/><circle cx="24" cy="24" r="21" fill="url(#globeSea)"/><g clip-path="url(#globeClip)"><g transform="translate(3 3) scale(.7)"><g class="globe__land"><path d="M5 8.3L13.3 6.7L26.7 6L35 7.3L40 11.7L38.3 15L33.3 19.3L32.7 21.7L33.3 27.3L30 26L27.7 23.3L25 22.7L20.7 19L18.3 15L15 11L8.3 10.7Z M43.3 2.7L51.7 3.3L52.7 6.7L45 10L41.7 6Z M34 26.7L40 27.3L43.3 30L48.3 32.7L46.7 37.3L40.7 42.7L37.3 48.3L35.3 45L36 36.7L33 31.7Z M56.7 18L57 15.3L59.3 13.7L61.7 10.7L65 6.7L73.3 6.7L83.3 5L96.7 4.3L106.7 6L118.3 7.3L113.3 10.7L106.7 13.3L102.7 17.3L100.7 21.7L96 26L93.3 29.3L92.7 25L90 22.7L86 27.3L84 23.3L79 21.7L76.7 20L71.7 19.3L69.3 16.7L65 17.3L61 16Z M54.3 23L56.7 18.3L63.3 17.7L70.7 19.7L74.3 26L77 26.3L73.3 35L70.7 39.3L66.7 41.7L64 35.7L63 28.7L57.3 28.7L54.3 25.3Z M98 37.3L103.3 34L107.3 33.7L111 39L108.7 43L103.3 40.7L98.3 41.3Z M57.6 10.6L59 10.4L59.2 13L57.8 13.4Z M105.2 15.6L106.6 15.2L107 18.6L105.6 19.6Z M75.2 35.2L76.4 34.8L76.2 38.6L75 38.6Z M94 30.6L99 31.2L103 30.4L104 32L98 32.6L94.6 32Z M116 42.6L117.4 43L116.4 46L115.4 45.4Z M0 56.5L120 56.5L120 60L0 60Z"/><g transform="translate(120 0)"><path d="M5 8.3L13.3 6.7L26.7 6L35 7.3L40 11.7L38.3 15L33.3 19.3L32.7 21.7L33.3 27.3L30 26L27.7 23.3L25 22.7L20.7 19L18.3 15L15 11L8.3 10.7Z M43.3 2.7L51.7 3.3L52.7 6.7L45 10L41.7 6Z M34 26.7L40 27.3L43.3 30L48.3 32.7L46.7 37.3L40.7 42.7L37.3 48.3L35.3 45L36 36.7L33 31.7Z M56.7 18L57 15.3L59.3 13.7L61.7 10.7L65 6.7L73.3 6.7L83.3 5L96.7 4.3L106.7 6L118.3 7.3L113.3 10.7L106.7 13.3L102.7 17.3L100.7 21.7L96 26L93.3 29.3L92.7 25L90 22.7L86 27.3L84 23.3L79 21.7L76.7 20L71.7 19.3L69.3 16.7L65 17.3L61 16Z M54.3 23L56.7 18.3L63.3 17.7L70.7 19.7L74.3 26L77 26.3L73.3 35L70.7 39.3L66.7 41.7L64 35.7L63 28.7L57.3 28.7L54.3 25.3Z M98 37.3L103.3 34L107.3 33.7L111 39L108.7 43L103.3 40.7L98.3 41.3Z M57.6 10.6L59 10.4L59.2 13L57.8 13.4Z M105.2 15.6L106.6 15.2L107 18.6L105.6 19.6Z M75.2 35.2L76.4 34.8L76.2 38.6L75 38.6Z M94 30.6L99 31.2L103 30.4L104 32L98 32.6L94.6 32Z M116 42.6L117.4 43L116.4 46L115.4 45.4Z M0 56.5L120 56.5L120 60L0 60Z"/></g></g></g><g transform="translate(3 3) scale(.7)"><g class="globe__clouds"><ellipse cx="12" cy="14" rx="7" ry="1.6"/><ellipse cx="30" cy="40" rx="9" ry="1.8"/><ellipse cx="52" cy="22" rx="6" ry="1.4"/><ellipse cx="70" cy="46" rx="8" ry="1.6"/><ellipse cx="88" cy="12" rx="7" ry="1.5"/><ellipse cx="104" cy="34" rx="9" ry="1.8"/><ellipse cx="62" cy="31" rx="4" ry="1.1"/><ellipse cx="20" cy="27" rx="5" ry="1.2"/><g transform="translate(120 0)"><ellipse cx="12" cy="14" rx="7" ry="1.6"/><ellipse cx="30" cy="40" rx="9" ry="1.8"/><ellipse cx="52" cy="22" rx="6" ry="1.4"/><ellipse cx="70" cy="46" rx="8" ry="1.6"/><ellipse cx="88" cy="12" rx="7" ry="1.5"/><ellipse cx="104" cy="34" rx="9" ry="1.8"/><ellipse cx="62" cy="31" rx="4" ry="1.1"/><ellipse cx="20" cy="27" rx="5" ry="1.2"/></g></g></g></g><circle cx="24" cy="24" r="21" fill="url(#globeNight)"/><circle cx="24" cy="24" r="21" fill="url(#globeRimLight)"/><circle cx="24" cy="24" r="21" fill="url(#globeSpec)"/><g class="globe__pin" style="--c:#58CC02;--d:0s"><circle class="globe__ring" cx="15" cy="19" r="1.5"/><circle class="globe__dot" cx="15" cy="19" r="1.5"/></g><g class="globe__pin" style="--c:#12B6F3;--d:.9s"><circle class="globe__ring" cx="32" cy="14" r="1.5"/><circle class="globe__dot" cx="32" cy="14" r="1.5"/></g><g class="globe__pin" style="--c:#FF9600;--d:1.8s"><circle class="globe__ring" cx="35" cy="30" r="1.5"/><circle class="globe__dot" cx="35" cy="30" r="1.5"/></g><g class="globe__pin" style="--c:#FF4B6E;--d:2.7s"><circle class="globe__ring" cx="22" cy="34" r="1.5"/><circle class="globe__dot" cx="22" cy="34" r="1.5"/></g><g class="globe__pin" style="--c:#A560F0;--d:3.6s"><circle class="globe__ring" cx="27" cy="23" r="1.5"/><circle class="globe__dot" cx="27" cy="23" r="1.5"/></g></svg></span><div class="stat__n" data-count="53">53</div></div><div class="stat__l">countries learning with it</div></div>
-        <div class="stat"><div class="stat__n" data-count="9">9</div><div class="stat__l">study modes</div></div>
+             Console (developer-supplied, wording approved 2026-12). -->
+        <div class="stat stat--wide"><div class="stat__row"><span class="globe-wrap" aria-hidden="true"><svg class="globe" viewBox="-6 -6 60 60" focusable="false"><defs><clipPath id="globeClip"><circle cx="24" cy="24" r="21"/></clipPath><radialGradient id="globeHalo" cx="50%" cy="50%" r="50%"><stop offset=".66" stop-color="#3FB8FF" stop-opacity="0"/><stop offset=".72" stop-color="#5CC8FF" stop-opacity=".75"/><stop offset=".8" stop-color="#3FA9FF" stop-opacity=".32"/><stop offset="1" stop-color="#3FA9FF" stop-opacity="0"/></radialGradient><radialGradient id="globeSea" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#8FE0FF"/><stop offset=".45" stop-color="#2AA2F0"/><stop offset=".8" stop-color="#1068C8"/><stop offset="1" stop-color="#0A3F86"/></radialGradient><linearGradient id="globeLand" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9BE86A"/><stop offset=".45" stop-color="#4CC94F"/><stop offset=".75" stop-color="#36A845"/><stop offset="1" stop-color="#E8F4FF"/></linearGradient><radialGradient id="globeNight" cx="30%" cy="26%" r="82%"><stop offset=".45" stop-color="#001226" stop-opacity="0"/><stop offset=".85" stop-color="#001226" stop-opacity=".38"/><stop offset="1" stop-color="#001226" stop-opacity=".62"/></radialGradient><radialGradient id="globeSpec" cx="31%" cy="25%" r="34%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".4" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="globeRimLight" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#9BE3FF" stop-opacity="0"/><stop offset="1" stop-color="#9BE3FF" stop-opacity=".7"/></radialGradient></defs><circle class="globe__halo" cx="24" cy="24" r="30" fill="url(#globeHalo)"/><circle cx="24" cy="24" r="21" fill="url(#globeSea)"/><g clip-path="url(#globeClip)"><g transform="translate(3 3) scale(.7)"><g class="globe__land"><path d="M5 8.3L13.3 6.7L26.7 6L35 7.3L40 11.7L38.3 15L33.3 19.3L32.7 21.7L33.3 27.3L30 26L27.7 23.3L25 22.7L20.7 19L18.3 15L15 11L8.3 10.7Z M43.3 2.7L51.7 3.3L52.7 6.7L45 10L41.7 6Z M34 26.7L40 27.3L43.3 30L48.3 32.7L46.7 37.3L40.7 42.7L37.3 48.3L35.3 45L36 36.7L33 31.7Z M56.7 18L57 15.3L59.3 13.7L61.7 10.7L65 6.7L73.3 6.7L83.3 5L96.7 4.3L106.7 6L118.3 7.3L113.3 10.7L106.7 13.3L102.7 17.3L100.7 21.7L96 26L93.3 29.3L92.7 25L90 22.7L86 27.3L84 23.3L79 21.7L76.7 20L71.7 19.3L69.3 16.7L65 17.3L61 16Z M54.3 23L56.7 18.3L63.3 17.7L70.7 19.7L74.3 26L77 26.3L73.3 35L70.7 39.3L66.7 41.7L64 35.7L63 28.7L57.3 28.7L54.3 25.3Z M98 37.3L103.3 34L107.3 33.7L111 39L108.7 43L103.3 40.7L98.3 41.3Z M57.6 10.6L59 10.4L59.2 13L57.8 13.4Z M105.2 15.6L106.6 15.2L107 18.6L105.6 19.6Z M75.2 35.2L76.4 34.8L76.2 38.6L75 38.6Z M94 30.6L99 31.2L103 30.4L104 32L98 32.6L94.6 32Z M116 42.6L117.4 43L116.4 46L115.4 45.4Z M0 56.5L120 56.5L120 60L0 60Z"/><g transform="translate(120 0)"><path d="M5 8.3L13.3 6.7L26.7 6L35 7.3L40 11.7L38.3 15L33.3 19.3L32.7 21.7L33.3 27.3L30 26L27.7 23.3L25 22.7L20.7 19L18.3 15L15 11L8.3 10.7Z M43.3 2.7L51.7 3.3L52.7 6.7L45 10L41.7 6Z M34 26.7L40 27.3L43.3 30L48.3 32.7L46.7 37.3L40.7 42.7L37.3 48.3L35.3 45L36 36.7L33 31.7Z M56.7 18L57 15.3L59.3 13.7L61.7 10.7L65 6.7L73.3 6.7L83.3 5L96.7 4.3L106.7 6L118.3 7.3L113.3 10.7L106.7 13.3L102.7 17.3L100.7 21.7L96 26L93.3 29.3L92.7 25L90 22.7L86 27.3L84 23.3L79 21.7L76.7 20L71.7 19.3L69.3 16.7L65 17.3L61 16Z M54.3 23L56.7 18.3L63.3 17.7L70.7 19.7L74.3 26L77 26.3L73.3 35L70.7 39.3L66.7 41.7L64 35.7L63 28.7L57.3 28.7L54.3 25.3Z M98 37.3L103.3 34L107.3 33.7L111 39L108.7 43L103.3 40.7L98.3 41.3Z M57.6 10.6L59 10.4L59.2 13L57.8 13.4Z M105.2 15.6L106.6 15.2L107 18.6L105.6 19.6Z M75.2 35.2L76.4 34.8L76.2 38.6L75 38.6Z M94 30.6L99 31.2L103 30.4L104 32L98 32.6L94.6 32Z M116 42.6L117.4 43L116.4 46L115.4 45.4Z M0 56.5L120 56.5L120 60L0 60Z"/></g></g></g><g transform="translate(3 3) scale(.7)"><g class="globe__clouds"><ellipse cx="12" cy="14" rx="7" ry="1.6"/><ellipse cx="30" cy="40" rx="9" ry="1.8"/><ellipse cx="52" cy="22" rx="6" ry="1.4"/><ellipse cx="70" cy="46" rx="8" ry="1.6"/><ellipse cx="88" cy="12" rx="7" ry="1.5"/><ellipse cx="104" cy="34" rx="9" ry="1.8"/><ellipse cx="62" cy="31" rx="4" ry="1.1"/><ellipse cx="20" cy="27" rx="5" ry="1.2"/><g transform="translate(120 0)"><ellipse cx="12" cy="14" rx="7" ry="1.6"/><ellipse cx="30" cy="40" rx="9" ry="1.8"/><ellipse cx="52" cy="22" rx="6" ry="1.4"/><ellipse cx="70" cy="46" rx="8" ry="1.6"/><ellipse cx="88" cy="12" rx="7" ry="1.5"/><ellipse cx="104" cy="34" rx="9" ry="1.8"/><ellipse cx="62" cy="31" rx="4" ry="1.1"/><ellipse cx="20" cy="27" rx="5" ry="1.2"/></g></g></g></g><circle cx="24" cy="24" r="21" fill="url(#globeNight)"/><circle cx="24" cy="24" r="21" fill="url(#globeRimLight)"/><circle cx="24" cy="24" r="21" fill="url(#globeSpec)"/><g class="globe__pin" style="--c:#58CC02;--d:0s"><circle class="globe__ring" cx="15" cy="19" r="1.5"/><circle class="globe__dot" cx="15" cy="19" r="1.5"/></g><g class="globe__pin" style="--c:#12B6F3;--d:.9s"><circle class="globe__ring" cx="32" cy="14" r="1.5"/><circle class="globe__dot" cx="32" cy="14" r="1.5"/></g><g class="globe__pin" style="--c:#FF9600;--d:1.8s"><circle class="globe__ring" cx="35" cy="30" r="1.5"/><circle class="globe__dot" cx="35" cy="30" r="1.5"/></g><g class="globe__pin" style="--c:#FF4B6E;--d:2.7s"><circle class="globe__ring" cx="22" cy="34" r="1.5"/><circle class="globe__dot" cx="22" cy="34" r="1.5"/></g><g class="globe__pin" style="--c:#A560F0;--d:3.6s"><circle class="globe__ring" cx="27" cy="23" r="1.5"/><circle class="globe__dot" cx="27" cy="23" r="1.5"/></g></svg></span><div class="stat__n" data-count="77">77</div></div><div class="stat__l">countries with installs</div></div>
+        <div class="stat"><div class="stat__n" data-count="8">8</div><div class="stat__l">study modes</div></div>
         <div class="stat"><div class="stat__n" data-count="27">27</div><div class="stat__l">languages spoken aloud</div></div>
         <div class="stat"><div class="stat__n" data-count="50" data-suffix="+">50+</div><div class="stat__l">translated on-device</div></div>
         <!-- The app's average rating across the stores it ships on, which is
@@ -398,9 +376,9 @@
   <!-- STUDY MODES -->
   <section class="section sec--stage" id="modes">
     <div class="wrap">
-      <div class="eyebrow chap"><b>01</b><span>Study modes<small>nine ways in</small></span></div>
-      <h2><span class="nb">One set.</span> <span class="nb">Nine ways to drill it.</span></h2>
-      <p class="lede">The same words, nine different ways — because the mode that finally makes a word stick isn’t the same for everyone. Tap a tile and it opens the real screen, running.</p>
+      <div class="eyebrow chap"><b>01</b><span>Study modes<small>eight ways in</small></span></div>
+      <h2><span class="nb">One set.</span> <span class="nb">Eight ways to drill it.</span></h2>
+      <p class="lede">The same words, eight different ways — because the mode that finally makes a word stick isn’t the same for everyone. Tap a tile and it opens the real screen, running.</p>
       <div class="try"><span class="sym">touch_app</span>Pick a mode to watch it play</div>
       <div class="modes">
         <button class="tile c-green" data-mode="flashcards" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">style</span></div><div><div class="tile-l">Flashcards</div><div class="tile-d">Flip, swipe, shuffle</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
@@ -412,12 +390,6 @@
         <button class="tile c-indigo" data-mode="spell" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">graphic_eq</span></div><div><div class="tile-l">Spell</div><div class="tile-d">Letter for letter</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
         <button class="tile c-lime" data-mode="learn" aria-haspopup="dialog"><div class="tile-ico"><span class="sym">school</span></div><div><div class="tile-l">Learn</div><div class="tile-d">Adapts as you go</div></div><span class="tile-go"><span class="sym">play_arrow</span></span></button>
       </div>
-      <!-- The ninth mode is a link down to its own band, not a modal tile. -->
-      <a class="mode-story-link" href="#story">
-        <span class="mode-story-link__ico"><span class="sym">auto_stories</span></span>
-        <span class="mode-story-link__t"><b>Story</b><span class="mode-story-link__d"> — your words woven into a short story</span></span>
-        <span class="mode-story-link__go"><span class="sym">arrow_downward</span></span>
-      </a>
       <p class="note"><span class="sym">event_repeat</span>Plus a spaced-repetition <strong>Review</strong> queue that surfaces only what’s due today.</p>
     </div>
   </section>
@@ -470,67 +442,10 @@
     </div>
   </section>
 
-  <!-- STORY — the ninth mode, and the one nobody else has -->
-  <section class="section story sec--split" id="story">
-    <div class="wrap story__grid">
-      <div>
-        <div class="eyebrow chap chap--amber"><b>03</b><span>Story mode<small>your words, in a story</small></span></div>
-        <h2><span class="nb">Your words.</span> <span class="nb">One story.</span> <span class="nb">Written tonight,</span> <span class="nb">for you.</span></h2>
-        <p class="lede">Most vocabulary apps drill words in isolation. FlexLex takes the words <em>you</em> picked and writes a short story around them — at your level, from your set. Then you read it, and tap anything you don’t recognise.</p>
-        <div class="story__opts">
-          <div class="opt">
-            <span class="opt__label">Words</span>
-            <div class="chips">
-              <span class="chip chip--on">All words</span><span class="chip">Hard</span><span class="chip">Don’t know</span><span class="chip">Know</span><span class="chip">Starred</span>
-            </div>
-          </div>
-          <div class="opt">
-            <span class="opt__label">Level</span>
-            <div class="chips">
-              <span class="chip">A1</span><span class="chip">A2</span><span class="chip chip--on">B1</span><span class="chip">B2</span><span class="chip">C1</span><span class="chip">C2</span>
-            </div>
-          </div>
-          <div class="opt">
-            <span class="opt__label">How many</span>
-            <div class="slider"><i></i><b></b></div>
-            <span class="opt__val">10 words</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="story__demo">
-        <div class="story__card">
-          <div class="story__head">
-            <span class="sym">auto_stories</span>
-            <div>
-              <div class="story__title">Der Hund und der Regen</div>
-              <div class="story__meta">German · B1 · 10 of your words</div>
-            </div>
-          </div>
-          <p class="story__text">
-            Am Morgen war der Himmel grau und eine schwere <b class="w" data-t="cloud">Wolke</b> hing über der Stadt.
-            Mein <b class="w" data-t="dog">Hund</b> wollte trotzdem nach draußen. Wir mussten schnell
-            <b class="w" data-t="to run">laufen</b>, denn <b class="w" data-t="suddenly">plötzlich</b> begann der
-            <b class="w" data-t="rain">Regen</b>. Er war eiskalt, und die <b class="w" data-t="street">Straße</b>
-            wurde in einer Minute nass. Wir versteckten uns unter einem <b class="w" data-t="tree">Baum</b> und
-            warteten, bis das <b class="w" data-t="weather">Wetter</b> wieder <b class="w" data-t="quiet">ruhig</b>
-            war. Danach roch alles nach <b class="w" data-t="earth">Erde</b>.
-          </p>
-          <div class="story__hint"><span class="sym">touch_app</span>Tap any highlighted word — try it</div>
-          <button class="btn btn--story btn--sm" data-mode="story" aria-haspopup="dialog"><span class="sym">play_arrow</span>See Story mode running</button>
-        </div>
-        <div class="story__why">
-          <span class="sym">wifi_off</span>
-          <p><strong>Tapping translates on your device.</strong> The story itself is written with your own Google AI key; nothing else leaves your phone.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FEATURES -->
   <section class="section sec--wide" id="features">
     <div class="wrap">
-      <div class="eyebrow chap"><b>04</b><span>Beyond the drill<small>the extras</small></span></div>
+      <div class="eyebrow chap"><b>03</b><span>Beyond the drill<small>the extras</small></span></div>
       <h2>Get words in fast.<br class="d"> Keep them forever.</h2>
       <p class="lede">Typing vocabulary by hand is the reason most people quit. So most of FlexLex is about skipping that part.</p>
       <div class="features__grid bento">
@@ -597,7 +512,7 @@
         <div class="fcard bento-card">
           <div class="fcard__ico" style="background:var(--xp)"><span class="sym">local_fire_department</span></div>
           <h3>Streaks, levels, gems</h3>
-          <p>A streak worth protecting, XP that levels up, chests to open. The part that gets you back tomorrow.</p>
+          <p>A streak worth protecting, XP that levels up, gems to spend on streak freezes. The part that gets you back tomorrow.</p>
         </div>
         <div class="fcard bento-card">
           <div class="fcard__ico" style="background:var(--cat-teal)"><span class="sym">cloud_off</span></div>
@@ -618,7 +533,7 @@
        for screen readers. The motion is decoration. -->
   <section class="section sync sec--stage" id="sync">
     <div class="wrap">
-      <div class="eyebrow chap"><b>05</b><span>Sync<small>optional and encrypted</small></span></div>
+      <div class="eyebrow chap"><b>04</b><span>Sync<small>optional and encrypted</small></span></div>
       <h2><span class="nb">Study on one.</span><br class="d"> Pick up on the other.</h2>
       <p class="lede">Turn on Sync and your sets, progress and streak follow you between your Android phone and tablet. Changes are locked on the device, so the relay in between only ever sees scrambled data.</p>
 
@@ -712,7 +627,7 @@
         <li><span class="fact__ico sync__fi" data-ic="lock" data-pal="teal" aria-hidden="true"><span class="sym">lock</span></span><h3>Encrypted on the device</h3><p>XChaCha20-Poly1305. The key never leaves your devices; the relay can’t read a word.</p></li>
         <li><span class="fact__ico sync__fi" data-ic="key" data-pal="purple" aria-hidden="true"><span class="sym">key</span></span><h3>Recovery words</h3><p>If you lose every device, your recovery words bring your sync back.</p></li>
       </ul>
-      <p class="note sync__note"><span class="sym">sync</span><span>Sets, folders, words, study progress, your streak and daily stats, and settings sync. Pictures don’t sync yet, and gems, hearts and Pro are never synced.</span></p>
+      <p class="note sync__note"><span class="sym">sync</span><span>Sets, folders, words, study progress, your streak and daily stats, and settings sync. Pictures don’t sync yet, and gems are never synced.</span></p>
     </div>
   </section>
 
@@ -720,7 +635,7 @@
   <section class="section sec--split" id="srs">
     <div class="wrap srs__grid">
       <div>
-        <div class="eyebrow chap"><b>06</b><span>Spaced repetition<small>right on time</small></span></div>
+        <div class="eyebrow chap"><b>05</b><span>Spaced repetition<small>right on time</small></span></div>
         <h2>Reviewed right before you’d forget.</h2>
         <p class="lede">Each answer tells FlexLex how well you know a word, and it schedules the next review from that. Words you fumble come back tomorrow. Words you own aren’t seen again for months. You just open the app; it decides what’s due.</p>
         <a href="/s/#1.H4sIAAAAAAAACj3KMQoDIRBG4avIX9uktQyEpE6zhVjIzqASV2F02SIs5BA5YU4SQmTb970nil8YBleWxRf1eb3V-QSNJjMMLiXk1CI0eujHBY2tCjUYa0GJ1VTzg39TZDXnuhKctiAWdefAZYj4VA64rYVGpxr-2Tc1ce8sAzb2PbLAuf0L_FZwfqgAAAA" class="btn"><span class="sym">play_arrow</span>Study a sample set in your browser</a>
@@ -739,44 +654,25 @@
   <!-- PRICING -->
   <section class="section pricing sec--stage" id="pricing">
     <div class="wrap">
-      <div class="eyebrow chap"><b>07</b><span>Pricing<small>no paywall</small></span></div>
+      <div class="eyebrow chap"><b>06</b><span>Pricing<small>no paywall</small></span></div>
       <h2 class="pricing__h">Every feature is <span class="pr-free"><span class="pr-free__t">free.</span></span></h2>
-      <p class="lede">All nine modes, unlimited sets and words, scanning, import, backup — free, with no account. Pro is for people who’d rather not see an ad.</p>
-      <div class="pricing__grid">
+      <p class="lede">All eight modes, unlimited sets and words, scanning, import, backup — free, with no ads and no account.</p>
+      <div class="pricing__grid pricing__grid--one">
         <div class="plan plan--free">
           <div class="plan__head"><h3>Free</h3></div>
           <div class="plan__amount">$0</div>
-          <div class="plan__per">forever</div>
+          <div class="plan__per">no ads, nothing to buy</div>
           <div class="plan__month">no account needed</div>
           <ul class="plan__feat">
-            <li><span class="sym">check_circle</span>All nine study modes</li>
+            <li><span class="sym">check_circle</span>All eight study modes</li>
             <li><span class="sym">check_circle</span>Unlimited sets and words</li>
             <li><span class="sym">check_circle</span>Scan printed pages and handwriting</li>
             <li><span class="sym">check_circle</span>Import Excel, CSV and JSON</li>
             <li><span class="sym">check_circle</span>Backup, export and share links</li>
-            <li><span class="sym">check_circle</span>5 hearts a day for Test and Rush, every other mode unlimited</li>
+            <li><span class="sym">check_circle</span>No ads and no limits in any mode</li>
           </ul>
           <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--go btn--full">Download free</a>
           <p class="price__note">No sign-up. Install and start.</p>
-        </div>
-        <div class="plan plan--pro">
-          <div class="plan__head"><h3>Pro</h3><span class="plan__badge">NO ADS</span></div>
-          <div class="plan__amount">$15</div>
-          <div class="plan__per">per year</div>
-          <div class="plan__month">about $1.25 a month</div>
-          <ul class="plan__feat">
-            <li><span class="sym">check_circle</span>No ads, anywhere</li>
-            <li><span class="sym">check_circle</span>Unlimited hearts — never interrupted</li>
-            <li><span class="sym">check_circle</span>Everything in Free, obviously</li>
-            <li><span class="sym">check_circle</span>Supports one developer, not a company</li>
-          </ul>
-          <div class="plan__hearts" aria-hidden="true">
-            <div class="plan__hearts-side"><span class="plan__hearts-row"><span class="sym">favorite</span><span class="sym">favorite</span><span class="sym">favorite</span><span class="sym">favorite</span><span class="sym">favorite</span></span><span class="plan__hearts-l">5 a day</span></div>
-            <svg class="plan__hearts-chev" viewBox="0 0 12 24" focusable="false"><path d="M3 4l6 8-6 8"/></svg>
-            <div class="plan__hearts-side"><span class="plan__hearts-one"><span class="sym">favorite</span><svg class="plan__inf" viewBox="0 0 40 20" focusable="false"><path pathLength="1" d="M20 10c-3.2-4.2-5.6-6.4-8.8-6.4a6.4 6.4 0 0 0 0 12.8c3.2 0 5.6-2.2 8.8-6.4s5.6-6.4 8.8-6.4a6.4 6.4 0 0 1 0 12.8c-3.2 0-5.6-2.2-8.8-6.4z"/></svg></span><span class="plan__hearts-l">unlimited</span></div>
-          </div>
-          <a href="https://play.google.com/store/apps/details?id=com.flexlex.app" target="_blank" rel="noopener" class="btn btn--line btn--full">Get the app, upgrade inside</a>
-          <p class="price__note">Pro is bought in the app. Install free first.</p>
         </div>
       </div>
     </div>
@@ -786,7 +682,7 @@
   <section class="section sec--wide" id="faq">
     <div class="wrap">
       <div class="faq__head">
-        <div class="eyebrow chap"><b>08</b><span>FAQ<small>quick answers</small></span></div>
+        <div class="eyebrow chap"><b>07</b><span>FAQ<small>quick answers</small></span></div>
         <h2>Questions, answered.</h2>
         <p class="lede">The things people actually ask.</p>
       </div>
@@ -794,25 +690,13 @@
         <details class="faq__item">
           <summary class="faq__q"><span>Is FlexLex really free?</span><span class="sym">expand_more</span></summary>
           <div class="faq__a">
-            <p>Yes — every feature. All nine study modes, unlimited sets and words, scanning, import, backup and share links, with no account and no sign-up. Pro costs $15 a year and sells exactly two things: no ads, and unlimited hearts. It doesn’t unlock features, because there’s nothing left to unlock.</p>
-          </div>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__q"><span>What are hearts, and will they block me?</span><span class="sym">expand_more</span></summary>
-          <div class="faq__a">
-            <p>Hearts apply to just two modes — Test and Rush. You get 5 a day, and they refill daily. Every other mode is unlimited and always has been. If you run out mid-test, you can watch an ad, spend gems, or wait for tomorrow, and the test resumes where it stopped. Pro users have unlimited hearts.</p>
+            <p>Yes — every feature. All eight study modes, unlimited sets and words, scanning, import, backup and share links, with no ads, no account and no sign-up. There’s no paid plan, so nothing is locked and nothing runs out.</p>
           </div>
         </details>
         <details class="faq__item">
           <summary class="faq__q"><span>Does it work without internet?</span><span class="sym">expand_more</span></summary>
           <div class="faq__a">
-            <p>Yes. FlexLex stores everything locally on your device — no account, and no server that can read your words. Your words are available on a plane or a mountain. Story mode needs a connection to write the story, and optional Sync between your own devices needs one to sync — it is off by default and end-to-end encrypted, so the server only ever holds data it cannot read. Everything else, including tapping a word for a translation, runs on the phone.</p>
-          </div>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__q"><span>What is Story mode, and why does it need a key?</span><span class="sym">expand_more</span></summary>
-          <div class="faq__a">
-            <p>Story mode writes a short story using words from your own set, at the CEFR level you pick, and highlights them in the text so you can tap any word for a translation. Because it generates real text, it runs on your own free Google AI key — the app asks for one the first time. That means the AI bill is yours, not ours, and we never sit in the middle of your data.</p>
+            <p>Yes. FlexLex stores everything locally on your device — no account, and no server that can read your words. Your words are available on a plane or a mountain. Translation models and spell-check dictionaries download once, when you ask for them, and then work with no signal. Optional Sync between your own devices needs a connection to sync — it is off by default and end-to-end encrypted, so the server only ever holds data it cannot read. Everything else runs on the phone.</p>
           </div>
         </details>
         <details class="faq__item">
@@ -866,20 +750,19 @@
       <div class="cta__orbit" aria-hidden="true">
         <div class="orb__ring orb__ring--in">
           <span class="orb__slot" style="--a:45deg;--m:0deg"><i class="orb__ic" data-ic="style"></i></span>
-          <span class="orb__slot" style="--a:135deg;--m:80deg"><i class="orb__ic" data-ic="checklist"></i></span>
-          <span class="orb__slot" style="--a:225deg;--m:160deg"><i class="orb__ic" data-ic="extension"></i></span>
-          <span class="orb__slot" style="--a:315deg;--m:240deg"><i class="orb__ic" data-ic="graphic_eq"></i></span>
+          <span class="orb__slot" style="--a:135deg;--m:90deg"><i class="orb__ic" data-ic="checklist"></i></span>
+          <span class="orb__slot" style="--a:225deg;--m:180deg"><i class="orb__ic" data-ic="extension"></i></span>
+          <span class="orb__slot" style="--a:315deg;--m:270deg"><i class="orb__ic" data-ic="graphic_eq"></i></span>
         </div>
         <div class="orb__ring orb__ring--out">
-          <span class="orb__slot" style="--a:0deg;--m:40deg"><i class="orb__ic" data-ic="stylus_note"></i></span>
-          <span class="orb__slot" style="--a:72deg;--m:120deg"><i class="orb__ic" data-ic="assignment"></i></span>
-          <span class="orb__slot" style="--a:144deg;--m:200deg"><i class="orb__ic" data-ic="bolt"></i></span>
-          <span class="orb__slot" style="--a:216deg;--m:280deg"><i class="orb__ic" data-ic="school"></i></span>
-          <span class="orb__slot" style="--a:288deg;--m:320deg"><i class="orb__ic" data-ic="auto_stories"></i></span>
+          <span class="orb__slot" style="--a:0deg;--m:45deg"><i class="orb__ic" data-ic="stylus_note"></i></span>
+          <span class="orb__slot" style="--a:90deg;--m:135deg"><i class="orb__ic" data-ic="assignment"></i></span>
+          <span class="orb__slot" style="--a:180deg;--m:225deg"><i class="orb__ic" data-ic="bolt"></i></span>
+          <span class="orb__slot" style="--a:270deg;--m:315deg"><i class="orb__ic" data-ic="school"></i></span>
         </div>
         <div class="cta__orbit-core"></div>
       </div>
-      <div class="eyebrow chap"><b>09</b><span>Download<small>free on Android</small></span></div>
+      <div class="eyebrow chap"><b>08</b><span>Download<small>free on Android</small></span></div>
       <h2>Start learning <span class="swash">today.<svg viewBox="0 0 320 22" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path d="M6 15C58 6 118 4 172 7c40 2 84 6 142 3"/></svg></span></h2>
       <p>Free, no account, no internet required. Download it and start.</p>
       <div class="cta__buttons">
@@ -900,7 +783,7 @@
   <section class="section section--quiet feedback" id="feedback">
     <div class="wrap">
       <div class="feedback__head">
-        <div class="eyebrow chap"><b>10</b><span>Feedback<small>tell us anything</small></span></div>
+        <div class="eyebrow chap"><b>09</b><span>Feedback<small>tell us anything</small></span></div>
         <h2>Got an idea?</h2>
         <p class="lede">FlexLex is built by one person, and most of what’s in it started as someone’s email. Tell me what’s missing.</p>
       </div>
@@ -965,7 +848,6 @@
         <div class="footer__col">
           <h4>Product</h4>
           <a href="#modes">Study modes</a>
-          <a href="#story">Story mode</a>
           <a href="/features/">All features</a>
           <a href="#pricing">Pricing</a>
           <a href="/create/">Create a set</a>

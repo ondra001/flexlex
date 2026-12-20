@@ -9,12 +9,11 @@
      Flashcards  flashcard_session_screen.dart   #58CC02 → #43A047
      Write       write_mode_session_screen.dart  #12B6F3
      Multi       multiple_choice_session_screen  #A868F0
-     Test        test_mode_session_screen.dart   #14B8A6  (+ hearts)
+     Test        test_mode_session_screen.dart   #14B8A6
      Match       match_game_session_screen.dart  #FF9600
      Rush        rush_game_session_screen.dart   #FF4B6E  (+ combo rail)
      Spell       spell_mode_session_screen.dart  #3B82F6
      Learn       learn_mode_session_screen.dart  #4AD66D  (3 phases)
-     Story       story_screen.dart               #F0A818
 
    The chrome every mode shares — gradient icon chip, Nunito title, the
    "n / total" pill, the green→teal→blue GradientProgressBar — comes from
@@ -26,7 +25,7 @@
   // Always play: a still frame reads as broken (motion policy, theme.css).
   var reduced = false;
 
-  /* ── The demo set. Same German B1 words as the Story section, so the
+  /* ── The demo set. The same German B1 words everywhere, so the
         whole page reads as one learner's account. ── */
   var WORDS = [
     { de: 'die Wolke',   en: 'cloud'     },
@@ -691,25 +690,20 @@
 
   // ═════════════════════════════════════════════════════════════════════
   // 4 · TEST — the mixed exam: True/False → Multiple choice → Write →
-  //     Connect, graded at the end, with hearts in the app bar.
+  //     Connect, graded at the end.
   // ═════════════════════════════════════════════════════════════════════
   async function demoTest(r, root, mode) {
     var body = root._body;
-    var hearts = root.querySelector('.dm__hearts');
-    var q = 0, round = 0, lives = 5;
+    var q = 0, round = 0, slips = 0;
     var TOTAL = 4;   // one demo test = one of each question type
 
     function head(label) { return '<div class="tq">' + label + '</div>'; }
-    function setHearts(n) {
-      lives = n;
-      if (hearts) hearts.innerHTML = sym('favorite') + n;
-    }
 
     async function trueFalse() {
       var w = WORDS[q % WORDS.length];
       var lie = Math.random() > 0.5;
       var shown = lie ? distractors(w.en, 1)[0] : w.en;
-      // One run in three is a deliberate slip, which costs a heart.
+      // One run in three is a deliberate slip, which costs a point.
       var slip = round % 3 === 1;
       body.innerHTML =
         head('True or False?') +
@@ -739,11 +733,7 @@
           { duration: 360, easing: 'cubic-bezier(.36, .07, .19, .97)' });
         v.innerHTML = sym('cancel') + 'Not quite — it was ' + (lie ? 'False' : 'True');
         v.className = 'tq__verdict show bad';
-        setHearts(Math.max(1, lives - 1));
-        if (hearts && hearts.animate) {
-          hearts.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)', color: '#FF8A8A' }, { transform: 'scale(1)' }],
-            { duration: 460, easing: EASE_SPRING });
-        }
+        slips++;
       }
       await r.wait(slip ? 1600 : 1200);
     }
@@ -849,7 +839,7 @@
 
     /* The end of the test: a graded result, as the app shows it. */
     async function results() {
-      var score = TOTAL - (5 - lives);
+      var score = TOTAL - slips;
       body.innerHTML =
         '<div class="tr">' +
           '<div class="tr__ring"><svg viewBox="0 0 100 100" aria-hidden="true">' +
@@ -1433,155 +1423,8 @@
     }
   }
 
-  // ═════════════════════════════════════════════════════════════════════
-  // 9 · STORY — the ninth mode. Your words, written into one short story
-  //     at your level, tappable for an on-device translation.
-  // ═════════════════════════════════════════════════════════════════════
-  async function demoStory(r, root, mode) {
-    var body = root._body;
-    var parts = [
-      { t: 'Am Morgen war der Himmel grau und eine schwere ' },
-      { t: 'Wolke', w: 'cloud' },
-      { t: ' hing über der Stadt. Mein ' },
-      { t: 'Hund', w: 'dog' },
-      { t: ' wollte trotzdem nach draußen. Wir mussten schnell ' },
-      { t: 'laufen', w: 'to run' },
-      { t: ', denn ' },
-      { t: 'plötzlich', w: 'suddenly' },
-      { t: ' begann der ' },
-      { t: 'Regen', w: 'rain' },
-      { t: '. Die ' },
-      { t: 'Straße', w: 'street' },
-      { t: ' wurde in einer Minute nass. Wir versteckten uns unter einem ' },
-      { t: 'Baum', w: 'tree' },
-      { t: ' und warteten, bis das ' },
-      { t: 'Wetter', w: 'weather' },
-      { t: ' wieder ' },
-      { t: 'ruhig', w: 'quiet' },
-      { t: ' war.' }
-    ];
-
-    body.innerHTML =
-      '<div class="st__meta"><span class="st__badge">B1</span>' +
-        '<span class="st__chips">' + WORDS.slice(0, 6).map(function (w) {
-          return '<span class="st__chip">' + w.de.replace(/^(der|die|das) /, '') + '</span>';
-        }).join('') + '</span></div>' +
-      '<div class="st__hint">' + sym('touch_app') + 'Tap a word to translate</div>' +
-      '<div class="st__card"><p class="st__text"></p>' +
-        '<div class="st__tip" aria-hidden="true"><s>On device</s><b></b></div></div>';
-
-    var text = body.querySelector('.st__text');
-    var cardEl = body.querySelector('.st__card');
-    var tip = body.querySelector('.st__tip');
-    var tipWord = tip.querySelector('b');
-
-    function paint(upto) {
-      text.innerHTML = '';
-      var used = 0;
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        var slice = upto == null ? p.t : p.t.slice(0, Math.max(0, upto - used));
-        used += p.t.length;
-        if (!slice) { if (upto != null && used > upto) break; continue; }
-        if (p.w) {
-          var b = el('b', 'st__w', slice);
-          b.dataset.t = p.w;
-          b.tabIndex = 0;
-          text.appendChild(b);
-        } else {
-          text.appendChild(document.createTextNode(slice));
-        }
-        if (upto != null && used > upto) break;
-      }
-    }
-
-    // The translation bubble, inside the phone, pointing at the word.
-    var openW = null;
-    function showTip(w) {
-      if (openW && openW !== w) openW.classList.remove('on');
-      openW = w;
-      w.classList.add('on');
-      tipWord.textContent = w.dataset.t;
-      tip.classList.remove('show');
-      tip.style.visibility = 'hidden';
-      tip.style.display = 'block';
-      var c = local(cardEl, w), tw = tip.offsetWidth, th = tip.offsetHeight;
-      var cw = cardEl.clientWidth;
-      var cx = c.x + c.w / 2;
-      var left = Math.max(8, Math.min(cw - tw - 8, cx - tw / 2));
-      var above = c.y - th - 10;
-      var below = above < -30;   // may rise past the card edge a little, like a real tooltip
-      tip.classList.toggle('is-below', below);
-      tip.style.left = left + 'px';
-      tip.style.top = (below ? c.y + c.h + 10 : above) + 'px';
-      tip.style.setProperty('--ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px');
-      tip.style.visibility = '';
-      tip.style.display = '';
-      void tip.offsetWidth;
-      tip.classList.add('show');
-    }
-    function hideTip() {
-      tip.classList.remove('show');
-      if (openW) openW.classList.remove('on');
-      openW = null;
-    }
-
-    // Tap-to-translate — the on-device ML Kit lookup, faked with the pair.
-    var manual = 0;
-    text.addEventListener('click', function (e) {
-      var w = e.target.closest && e.target.closest('.st__w');
-      if (!w) return;
-      e.stopPropagation();
-      manual = Date.now();
-      if (openW === w) { hideTip(); return; }
-      showTip(w);
-    });
-
-    var full = parts.reduce(function (n, p) { return n + p.t.length; }, 0);
-    var loop = 0;
-
-    while (!r.dead) {
-      // The generation stream, at roughly the pace the model returns it.
-      for (var n = 0; n <= full; n += 3) {
-        if (r.dead) return;
-        paint(n);
-        await r.wait(18);
-      }
-      paint(null);
-      if (r.dead) return;
-      await r.wait(900);
-
-      // Then tap four of the highlights, showing what a tap gives you.
-      var marks = Array.prototype.slice.call(body.querySelectorAll('.st__w'));
-      var off = (loop++ * 4) % marks.length;
-      for (var k = 0; k < 4; k++) {
-        if (r.dead) return;
-        if (Date.now() - manual < 5000) { await r.wait(1000); k--; continue; }
-        var m = marks[(off + k * 2) % marks.length];
-        await tapAt(r, root, m, { noPress: true, stay: k < 3, travel: 460 });
-        if (r.dead) return;
-        if (Date.now() - manual < 5000) { fingerRest(root, 0); k--; continue; }
-        showTip(m);
-        await r.wait(1350);
-        if (r.dead) return;
-        if (openW === m && Date.now() - manual >= 1350) hideTip();
-        await r.wait(220);
-      }
-      await r.wait(700);
-      if (r.dead) return;
-      // Fade the story out before the next one streams in.
-      if (text.animate) {
-        text.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-        await r.wait(270);
-        text.getAnimations().forEach(function (a) { a.cancel(); });
-      }
-      text.innerHTML = '';
-    }
-  }
-
   // ─────────────────────────────────────────────────────────────────────
-  // The catalogue. `note` lines are the honest mechanics, not marketing —
-  // hearts really are Test/Rush only, Story really does need your own key.
+  // The catalogue. `note` lines are the honest mechanics, not marketing.
   // ─────────────────────────────────────────────────────────────────────
   var MODES = [
     {
@@ -1632,7 +1475,7 @@
         'True/false, multiple choice, written answers and pair-matching',
         'You pick which types are in and how many questions',
         'Scored at the end, with every question reviewable',
-        'One of only two modes that spends a heart — 5 a day, free'
+        'No limit: sit the test as often as you like'
       ],
       build: demoTest
     },
@@ -1658,7 +1501,7 @@
         'A visible danger zone and dashed gate — you can see the deadline',
         'Combo rail builds to ×1.5, ×2 and ×3; one miss resets it',
         'Three shields per run; miss and you’re told the answer you missed',
-        'The second heart mode — 5 free runs a day, unlimited on Pro'
+        'No limit on runs: go again as soon as one ends'
       ],
       build: demoRush
     },
@@ -1687,20 +1530,6 @@
         'The right mode for a set you’ve never opened before'
       ],
       build: demoLearn
-    },
-    {
-      key: 'story', name: 'Story', tone: 'amber',
-      color: '#F0A818', dark: '#C9880A', icon: 'auto_stories',
-      tag: 'See your words in context',
-      badge: 'AI',
-      lede: 'The ninth mode, and the one nobody else has. FlexLex writes a short story using the words you picked, at the CEFR level you picked, then highlights them in the text.',
-      bullets: [
-        'Pick the words (all, hard, starred…), the level A1–C2, and how many',
-        'Highlighting is inflection-aware — “der Hund” also catches “Hunde”',
-        'Tap any word for a translation, computed on your phone',
-        'Runs on your own free Google AI key, so the bill and the data stay yours'
-      ],
-      build: demoStory
     }
   ];
 
@@ -2023,23 +1852,16 @@
   function mount(mode, host, myRunner) {
     host.innerHTML = '';
     // Each mode's app bar carries what that mode actually tracks: a score
-    // and shields for Rush, hearts beside the counter for Test, the level
-    // and word count for Story — which has no question counter or progress
-    // bar at all, because there is nothing to count through.
+    // and shields for Rush, the question counter for Test.
     var opts = {};
     if (mode.key === 'rush') {
       opts.rightHTML = '<span class="rush__hud"><b class="rush__score">0</b>' +
         '<span class="rush__shields">' + sym('shield', 'rush__shield') +
         sym('shield', 'rush__shield') + sym('shield', 'rush__shield') + '</span></span>';
     } else if (mode.key === 'test') {
-      opts.rightHTML = '<span class="dm__pill">1 / 4</span>' +
-        '<span class="dm__hearts">' + sym('favorite') + '5</span>';
-    } else if (mode.key === 'story') {
-      opts.rightHTML = '<span class="dm__pill">B1 · 10 words</span>';
-      opts.progress = false;
+      opts.rightHTML = '<span class="dm__pill">1 / 4</span>';
     }
     var root = shell(mode, opts);
-    if (mode.key === 'story') root.classList.add('dm--story');
     host.appendChild(root);
     root.classList.add('dm--enter');
     mode.build(myRunner, root, mode);

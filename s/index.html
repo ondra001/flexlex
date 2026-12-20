@@ -102,7 +102,7 @@
       padding: 1px 6px; border-radius: 99px; font-size: .6rem; font-weight: 800;
       letter-spacing: .04em; background: var(--ink); color: var(--scaffold);
     }
-    .ss-lk--more { justify-content: center; background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: var(--accent); }
+    .ss-lk--more { grid-column: span 2; justify-content: center; background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: var(--accent); }
     .ss-lk--more::after { display: none; }
     .ss-lk--more strong { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.5rem; font-weight: 900; line-height: 1; }
 
@@ -339,7 +339,6 @@
       </button>
       <ul class="nav__links" id="navLinks">
         <li><a href="/#modes">Study modes</a></li>
-        <li><a href="/#story">Story</a></li>
         <li><a href="/features/">Features</a></li>
         <li><a href="/#pricing">Pricing</a></li>
         <li><a href="/create/">Create a set</a></li>
@@ -397,7 +396,6 @@
         <div class="footer__col">
           <h4>Product</h4>
           <a href="/#modes">Study modes</a>
-          <a href="/#story">Story mode</a>
           <a href="/features/">All features</a>
           <a href="/#pricing">Pricing</a>
           <a href="/create/">Create a set</a>
@@ -515,12 +513,11 @@
       URL.revokeObjectURL(url);
     }
 
-    // The seven modes that only the app has, in the app's own order.
+    // The six modes that only the app has, in the app's own order.
     const APP_MODES = [
       ['checklist', 'Multi Choice', 'var(--cat-purple)'], ['assignment', 'Test', 'var(--cat-teal)'],
       ['extension', 'Match', 'var(--cat-orange)'], ['bolt', 'Rush', 'var(--cat-pink)'],
       ['graphic_eq', 'Spell', 'var(--cat-indigo)'], ['school', 'Learn', 'var(--cat-lime)'],
-      ['auto_stories', 'Story', 'var(--cat-amber)'],
     ];
     function render(payload) {
       const pairs = normalizePairs(payload.words);
@@ -559,10 +556,10 @@
            <p class="ss-free">Free, right here in your browser · no account</p>
          </section>
          <section class="card ss-app">
-           <h2>7 more ways to learn it — in the app</h2>
+           <h2>6 more ways to learn it — in the app</h2>
            <p>Plus spaced repetition that brings each word back right before you’d forget it, and it remembers your progress.</p>
            <div class="ss-locked">${locked}
-             <a class="ss-lk ss-lk--more" href="${PLAY_URL}" target="_blank" rel="noopener" data-get><strong>9</strong>modes, free</a>
+             <a class="ss-lk ss-lk--more" href="${PLAY_URL}" target="_blank" rel="noopener" data-get><strong>8</strong>modes, free</a>
            </div>
          </section>
          <section class="card ss-list">
@@ -656,7 +653,7 @@
         `<i class="ss-bar__glow" aria-hidden="true"></i>
          <img src="/flx-logo-144.png" alt="" width="44" height="44">
          <div class="ss-bar__t"><b>FlexLex<em> — free on Android</em></b>
-           <span>${isAndroid() ? 'Adds this set · keeps your progress' : 'All 9 study modes<em> · keeps your progress · works offline</em>'}</span></div>
+           <span>${isAndroid() ? 'Adds this set · keeps your progress' : 'All 8 study modes<em> · keeps your progress · works offline</em>'}</span></div>
          <a class="btn btn--go btn--sm" href="${PLAY_URL}" target="_blank" rel="noopener" data-get>${isAndroid() ? 'Open in FlexLex' : 'Get the app'}</a>`;
       document.body.appendChild(bar);
       // Hidden on first view; slides in on the first of: a scroll past

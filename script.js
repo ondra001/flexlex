@@ -48,7 +48,7 @@
 
 // ── Active section in the nav ──
 (function () {
-  var ids = ['modes', 'story', 'features', 'pricing'];
+  var ids = ['modes', 'features', 'pricing'];
   var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var links = document.querySelectorAll('.nav__links a[href^="#"]');
   if (!sections.length || !links.length) return;
@@ -451,7 +451,7 @@
 /* ── Proof strip: count the numbers up as they arrive ──
  *
  * The finished value is in the HTML, so a visitor with no JS or no
- * IntersectionObserver simply reads 53 / 9 / 27 / 50+ / 4.8.
+ * IntersectionObserver simply reads 77 / 8 / 27 / 50+ / 4.8.
  * This only ever animates from 0 to what is already written.
  *
  * - Whole numbers tick up; a rating (anything with a decimal point) does
