@@ -6500,3 +6500,67 @@ aside.dock {
   display: inline-block; width: var(--sep); text-align: center;
   color: color-mix(in oklab, var(--muted) 60%, transparent);
 }
+
+/* ═══ 72 · Round 3 ═══════════════════════════════════════════════════════
+   72.1 /features jump bar = the nav island's twin. One width token feeds
+   both, so the bar's left and right edges sit exactly under the island's
+   at every width. The bar is an opaque card-coloured pill (the island's
+   own surface, border and radius): nothing shows beside it or through it.
+   The nine links fit on one line from 601px up (short labels below
+   780px); phones, where they cannot, have no bar. No blur. */
+:root { --island-max: min(960px, calc(100% - 20px)); }
+@media (max-width: 880px) { :root { --island-max: calc(100% - 20px); } }
+@media (min-width: 1100px) { :root { --island-max: min(1080px, calc(100% - 20px)); } }
+html[data-nav="top"] .nav.is-island .nav__inner { max-width: var(--island-max); }
+
+.subnav > .wrap {
+  display: block;
+  position: relative;
+  max-width: var(--island-max);
+  padding: 0;
+  pointer-events: auto;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .7);
+  overflow: hidden;
+  transition: opacity 300ms ease, translate 300ms var(--ease-out);
+}
+@media (max-width: 899px) {
+  .subnav > .wrap { border-color: color-mix(in srgb, var(--card-border) 80%, transparent); }
+}
+.subnav > .wrap > .toc,
+.subnav.is-stuck > .wrap > .toc {
+  width: 100%;
+  max-width: none;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+}
+/* Centred while it fits, start-aligned if it ever has to scroll (auto
+   margins, unlike justify-content, never push a link past the left edge). */
+.subnav > .wrap > .toc > a:first-child { margin-left: auto; }
+.subnav > .wrap > .toc > a:last-of-type { margin-right: auto; }
+.subnav > .wrap > .toc > a { scroll-snap-align: start; }
+.subnav.is-done > .wrap { opacity: 0; translate: 0 -8px; pointer-events: none; }
+.subnav.is-done > .wrap > .toc { opacity: 1; translate: none; }
+@media (min-width: 601px) and (max-width: 899px) {
+  .subnav { top: 92px; }
+  html:has(.subnav) { scroll-padding-top: 150px; }
+  .subnav > .wrap > .toc > a { padding: 7px 8px; }
+}
+@media (min-width: 601px) and (max-width: 779px) {
+  .subnav > .wrap > .toc > a { padding: 7px 7px; }
+  .subnav .toc .t-long { display: none; }
+  .subnav .toc .t-short { display: inline; }
+}
+@media (max-width: 600px) {
+  .subnav { display: none; }
+  html:has(.subnav) { scroll-padding-top: 84px; }
+}
