@@ -4300,17 +4300,17 @@ section#features::before { opacity: 0; }
   display: block;
   content: ''; position: absolute; inset: 0; z-index: -1; height: auto;
   background:
-    radial-gradient(42% 46% at 50% 54%, rgb(74 111 219 / .18), transparent 70%),
+    radial-gradient(42% 46% at 50% 54%, rgb(67 160 71 / .18), transparent 70%),
     var(--bg-ink);
   pointer-events: none;
 }
 /* The band does not stop on a ruled line: its top is a wide horizon arc
    (wider than the viewport, so only the gentle middle of the curve shows),
-   lit along its rim by a thin blue light. */
+   lit along its rim by a thin green light. */
 .sec--finale::before {
   left: -30%; right: -30%;
   border-radius: 50% 50% 0 0 / 120px 120px 0 0;
-  box-shadow: inset 0 1px 0 rgb(157 184 242 / .28), 0 -30px 80px -40px rgb(74 111 219 / .35);
+  box-shadow: inset 0 1px 0 rgb(127 216 131 / .28), 0 -30px 80px -40px rgb(67 160 71 / .35);
 }
 @media (max-width: 600px) {
   .sec--finale::before { left: -60%; right: -60%; border-radius: 50% 50% 0 0 / 56px 56px 0 0; }

@@ -746,7 +746,7 @@ body { background: transparent; }
 .aura i:nth-child(1) {
   width: 46vmax; height: 46vmax;
   top: -14vmax; left: -10vmax;
-  --ac: color-mix(in srgb, var(--accent) calc(var(--ao) * 100%), transparent);
+  --ac: color-mix(in srgb, var(--cat-green) calc(var(--ao) * 100%), transparent);
   animation: aura-a 34s ease-in-out infinite;
 }
 .aura i:nth-child(2) {
