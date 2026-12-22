@@ -6564,8 +6564,8 @@ p.note:has(> .ic-mini, > .sym) > .sym {
 }
 
 /* 66 · Hero phone backdrop (2026-12-22): a lit stage instead of a faint haze.
-   ::before = spotlight (turquoise top fading into FlexLex green below, the
-   soft contact shadow); ::after = two thin orbit rings that fade toward the edges.
+   ::before = spotlight (FlexLex blue upper left, turquoise upper right, the
+   light FlexLex green below, the soft contact shadow); ::after = two thin orbit rings that fade toward the edges.
    Static (the hero keeps one source of motion: the phone's bob); no filters. */
 .hero__stage::before,
 .hero__stage::after {
@@ -6580,13 +6580,13 @@ p.note:has(> .ic-mini, > .sym) > .sym {
     radial-gradient(ellipse 26% 3% at 50% 84%, rgba(0, 0, 0, .55), transparent 100%),
     radial-gradient(ellipse 44% 18% at 50% 80%, rgb(67 160 71 / .56), transparent 100%),
     radial-gradient(ellipse 46% 34% at 42% 64%, rgb(67 160 71 / .46), transparent 100%),
-    radial-gradient(ellipse 44% 34% at 56% 34%, rgb(18 205 176 / .54), rgb(18 205 176 / .18) 45%, transparent 100%),
-    radial-gradient(ellipse 22% 16% at 68% 22%, rgb(18 182 243 / .22), transparent 100%);
+    radial-gradient(ellipse 25% 32% at 74% 36%, rgb(18 205 176 / .58), rgb(18 205 176 / .20) 50%, transparent 100%),
+    radial-gradient(ellipse 25% 34% at 26% 38%, rgb(74 111 219 / .66), rgb(74 111 219 / .24) 50%, transparent 100%);
 }
 .hero__stage::after {
   background:
     radial-gradient(circle closest-side at 50% 50%,
-      transparent 0 calc(76% - 1px), rgb(94 224 190 / .30) 76%, transparent calc(76% + 1.5px),
+      transparent 0 calc(76% - 1px), rgb(130 170 240 / .30) 76%, transparent calc(76% + 1.5px),
       transparent calc(97% - 1px), rgb(127 216 131 / .20) 97%, transparent calc(97% + 1.5px));
   -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
   mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
@@ -6595,7 +6595,8 @@ p.note:has(> .ic-mini, > .sym) > .sym {
   background:
     radial-gradient(ellipse 26% 3% at 50% 84%, rgba(20, 30, 60, .22), transparent 100%),
     radial-gradient(ellipse 40% 28% at 46% 64%, rgb(67 160 71 / .22), transparent 100%),
-    radial-gradient(ellipse 44% 34% at 56% 36%, rgb(18 205 176 / .26), rgb(18 205 176 / .08) 45%, transparent 100%);
+    radial-gradient(ellipse 25% 32% at 74% 38%, rgb(18 205 176 / .24), rgb(18 205 176 / .08) 45%, transparent 100%),
+    radial-gradient(ellipse 25% 34% at 26% 40%, rgb(74 111 219 / .22), rgb(74 111 219 / .07) 45%, transparent 100%);
 }
 :root[data-theme="light"] .hero__stage::after {
   background:
