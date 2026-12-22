@@ -58,6 +58,8 @@ body.mx-open { overflow: hidden; }
   transition: opacity 260ms ease, transform 320ms cubic-bezier(.2, .9, .25, 1.05);
 }
 .mx.is-open .mx__panel { opacity: 1; transform: none; }
+/* The panel takes focus on a pointer open (modes.js): no ring on it. */
+.mx__panel:focus, .mx__panel:focus-visible { outline: none; }
 /* Closing: an accelerating fall away that always plays to the end —
    modes.js waits for this transform to finish before hiding the overlay. */
 .mx:not(.is-open) .mx__panel {
@@ -1192,15 +1194,19 @@ body.mx-open { overflow: hidden; }
   will-change: transform;
 }
 .dm__finger.on { opacity: 1; }
+/* A hollow ring, so the word under the touch stays readable; a hairline
+   dark edge keeps it visible on light tiles too. */
 .dm__finger b {
   display: block;
   width: 100%; height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .62), rgba(255, 255, 255, .26) 58%, rgba(255, 255, 255, .08) 72%);
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .4), 0 6px 16px -4px rgba(0, 0, 0, .5);
-  transition: transform 110ms ease-out;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .72);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(0, 0, 0, .18);
+  box-sizing: border-box;
+  transition: transform 110ms ease-out, border-color 110ms ease-out;
 }
-.dm__finger.down b { transform: scale(.76); }
+.dm__finger.down b { transform: scale(.8); border-color: rgba(255, 255, 255, .9); }
 .dm__ripple {
   position: absolute;
   z-index: 7;
@@ -1329,25 +1335,9 @@ body.mx-open { overflow: hidden; }
   transform: translateY(-2px);
   transition: none;
 }
-/* The key-press bubble, as a phone keyboard pops the letter up. */
-.kb__k[data-k].on::after {
-  content: attr(data-k);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 4px);
-  width: 34px; height: 40px;
-  margin-left: -17px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--m);
-  color: #fff;
-  font: 800 20px/1 'Inter', system-ui, sans-serif;
-  box-shadow: 0 8px 16px -6px rgba(0, 0, 0, .55);
-  animation: kb-pop 130ms cubic-bezier(.2, 1.4, .4, 1) both;
-}
-.kb__k--space.on::after { display: none; }
-@keyframes kb-pop { from { transform: translateY(6px) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+/* The pressed key lifts and grows a little, inside the keyboard (no
+   bubble popping up over the screen: it covered the Check button). */
+.kb__k[data-k].on { transform: translateY(-2px) scale(1.12); box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .55); }
 @container dmb (max-height: 400px) { .kb { display: none; } }
 
 /* ══ 1 · FLASHCARDS — the deck ══ */

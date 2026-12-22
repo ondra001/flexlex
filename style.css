@@ -1056,7 +1056,8 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
     background-clip: border-box;
     color: var(--ink);
   }
-  .tile-go { opacity: 1; transform: none; }
+  /* (The tiles' play chips stay hover/focus-only here too: hover feedback
+     is not ambient motion.) */
 }
 
 /* ══════════════════════════════════════════════════════════════════════

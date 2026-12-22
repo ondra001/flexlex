@@ -1549,7 +1549,7 @@
     overlay.hidden = true;
     overlay.innerHTML =
       '<div class="mx__scrim"></div>' +
-      '<div class="mx__panel" role="document">' +
+      '<div class="mx__panel" role="document" tabindex="-1">' +
         '<button class="mx__close" aria-label="Close">' + sym('close') + '</button>' +
         '<div class="mx__grid">' +
           '<div class="mx__phone"><div class="mx__screen"></div></div>' +
@@ -1615,7 +1615,11 @@
       'button:not([tabindex="-1"]), a[href], [tabindex]:not([tabindex="-1"])');
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    // Focus on the panel itself (a pointer open): Tab goes to the first
+    // control, Shift+Tab to the last, never out of the dialog.
+    if (Array.prototype.indexOf.call(f, document.activeElement) < 0) {
+      e.preventDefault(); (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && document.activeElement === first) {
       e.preventDefault(); last.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
       e.preventDefault(); first.focus();
@@ -1796,6 +1800,12 @@
     panel.style.translate = '';
   }
 
+  // How the last interaction came in: a keyboard open shows the focus ring
+  // on the close button, a pointer open does not.
+  var lastPtr = 0, lastKey = 0;
+  document.addEventListener('pointerdown', function () { lastPtr = performance.now(); }, true);
+  document.addEventListener('keydown', function () { lastKey = performance.now(); }, true);
+
   function open(key) {
     var mode = byKey[key];
     if (!mode) return;
@@ -1841,7 +1851,14 @@
     mount(mode, stage, runner);
     fitSheet();
 
-    overlay.querySelector('.mx__close').focus({ preventScroll: true });
+    // A keyboard open puts focus (and its ring) on the close button; a
+    // pointer open (or a shared link) focuses the panel itself, which shows
+    // no ring. Tab still enters the panel and Escape still closes it.
+    if (lastKey > lastPtr && performance.now() - lastKey < 1500) {
+      overlay.querySelector('.mx__close').focus({ preventScroll: true });
+    } else {
+      overlay.querySelector('.mx__panel').focus({ preventScroll: true });
+    }
     if (history.replaceState) {
       history.replaceState(null, '', '#mode-' + key);
     }
