@@ -6296,7 +6296,13 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
 #hero ~ :is(#proof, #modes, #tour, #features, #sync, #srs, #pricing, #faq, #download, #feedback) {
   scroll-margin-top: calc(8px - var(--sec-pad));
 }
-#hero ~ #download { scroll-margin-top: calc(8px - var(--sec-pad) - var(--sec-step)); }
+/* r2: #download lands with the whole orbit (its wrapper box, icons and
+   all) 24px under the island: island bottom 70px (68 on phones), html
+   scroll-padding 104px, orbit margin-top -64px (-30 on phones). */
+#hero ~ #download { scroll-margin-top: calc(54px - var(--sec-pad) - var(--sec-step)); }
+@media (max-width: 600px) {
+  #hero ~ #download { scroll-margin-top: calc(18px - var(--sec-pad) - var(--sec-step)); }
+}
 #hero ~ :is(#modes, #pricing).sec--stage::before { background: none; }
 
 /* One heading-to-lede gap on every section head */
