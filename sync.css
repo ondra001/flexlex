@@ -945,16 +945,10 @@
 .sync__ev-st[data-st="done"]  { color: #7FD483; background: rgba(67, 160, 71, .13); box-shadow: inset 0 0 0 1px rgba(67, 160, 71, .3); }
 .sync__ev-st[data-st="on"], .sync__ev-st[data-st="step"] { color: #A9DCD5; background: rgba(94, 234, 212, .07); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .2); }
 .sync__ev-st[data-st="linked"] { color: var(--sy-cipher); background: rgba(94, 234, 212, .1); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .28); }
-/* An empty slot: a quiet skeleton row, so the log always reads as three. */
-.sync__ev.is-skel .sync__ev-tile { background: rgba(255, 255, 255, .04); }
-.sync__ev.is-skel .sync__ev-main b, .sync__ev.is-skel .sync__ev-main span {
-  display: block; height: 8px; border-radius: 4px;
-  background: rgba(255, 255, 255, .06);
-}
-.sync__ev.is-skel .sync__ev-main b { width: 46%; max-width: 150px; }
-.sync__ev.is-skel .sync__ev-main span { width: 72%; max-width: 230px; height: 6px; background: rgba(255, 255, 255, .045); }
-.sync__ev.is-skel .sync__ev-relay { height: 6px; width: 60%; border-radius: 3px; background: rgba(255, 255, 255, .035); }
-.sync__ev.is-skel .sync__ev-st { width: 74px; height: 24px; padding: 0; border: 1px dashed rgba(255, 255, 255, .4); opacity: .4; box-sizing: border-box; }
+/* An empty slot (r2): it keeps its 52px so the log never jumps, but
+   shows nothing at all until its event arrives and fades in (sync.js). */
+.sync__ev.is-skel { border-bottom-color: transparent; }
+.sync__ev.is-skel > * { visibility: hidden; }
 .sync__ev-st.is-new { animation: sy-pop .4s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes sy-pop { 0% { transform: scale(.82); opacity: .4; } 100% { transform: none; opacity: 1; } }
 .sync__cap {

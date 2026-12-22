@@ -196,7 +196,7 @@
     linked:{ ico: 'link',         txt: 'Linked' },
     step:  { ico: 'check_circle', txt: 'In step' }
   };
-  // An empty slot in the log still reads as a row (a quiet skeleton).
+  // An empty slot keeps a row's height but shows nothing (sync.css).
   var SKEL = '<li class="sync__ev is-skel"><span class="sync__ev-tile"></span><span class="sync__ev-main"><b></b><span></span></span>' +
     '<span class="sync__ev-relay"></span><span class="sync__ev-st"></span></li>';
   function evHtml(e) {
@@ -245,20 +245,22 @@
     pill.innerHTML = '<span class="sym" aria-hidden="true" translate="no">' + ST[st].ico + '</span><span>' + ST[st].txt + '</span>';
     retrigger(pill, 'is-new');
   }
-  // The new row slides down from above, inside the list's clip (so it never
-  // crosses the header rule); the oldest slides out of the bottom of the
-  // clip and is only removed once it has gone.
+  // The rows already there slide down one slot, inside the list's clip
+  // (so nothing crosses the header rule); the new row then fades in on top
+  // (8px drop, 250ms) once the slot is clear. The oldest slides out of the
+  // bottom of the clip and is only removed once it has gone. An empty slot
+  // (.is-skel) keeps its 52px but shows nothing, so the log never jumps.
   function pushFeed(e) {
     var li = makeRow(e);
     feedEl.insertBefore(li, feedEl.firstChild);
     feed.unshift(e);
     var kids = feedEl.children;
     if (li.animate) {
-      for (var i = 0; i < kids.length; i++) {
-        kids[i].animate(i === 0 ?
-          [{ transform: 'translateY(-100%)', opacity: 0 }, { transform: 'none', opacity: 1 }] :
-          [{ transform: 'translateY(-100%)' }, { transform: 'none' }],
-          { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      li.animate([{ transform: 'translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 250, delay: 170, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+      for (var i = 1; i < kids.length; i++) {
+        kids[i].animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }],
+          { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
       }
     }
     while (feed.length > 3) {
@@ -1003,7 +1005,7 @@
   paintState(devs.phone); paintState(devs.tablet);
   setLinked(1);
   var waiting = { sys: 1, ico: 'link', name: 'Waiting for a device…', sub: 'Phone <i>·</i> Sync is on', st: 'link' };
-  // The log always reads as three rows: empty slots are quiet skeletons.
+  // The log always keeps three rows' height: empty slots show nothing.
   feed = [waiting, { skel: 1 }, { skel: 1 }];
   renderFeed();
 
