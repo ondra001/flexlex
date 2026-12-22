@@ -58,10 +58,10 @@
        requested is the way out. Check the build first:
          gh api repos/ondra001/flexlex/pages/builds/latest --jq .status
        and only curl the versioned URL once that says "built". -->
-  <link rel="stylesheet" href="/theme.css?v=2026112202">
-  <link rel="stylesheet" href="style.css?v=2026112202">
+  <link rel="stylesheet" href="/theme.css?v=2026122301">
+  <link rel="stylesheet" href="style.css?v=2026122301">
   <link rel="stylesheet" href="modes.css?v=2026112202">
-  <link rel="stylesheet" href="/fx.css?v=2026112202">
+  <link rel="stylesheet" href="/fx.css?v=2026122301">
   <link rel="stylesheet" href="/system.css?v=2026112202">
   <link rel="stylesheet" href="/sync.css?v=2026112801">
   <link rel="stylesheet" href="/chap.css?v=2026112801">
@@ -216,9 +216,6 @@
           <a href="/create/" class="btn btn--quiet">Build a set in your browser<svg class="btn--quiet__arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <button type="button" class="qr-btn" data-qr aria-haspopup="dialog" aria-label="Show a QR code to install FlexLex on your phone" title="Scan to install on your phone"><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><use href="#qr-play"/></svg></button>
         </div>
-        <!-- The same developer-supplied average as the proof band (see the
-             note there) — deliberately not in the JSON-LD. -->
-        <p class="hero__rating"><span class="hero__stars" aria-hidden="true"><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span><span class="sym">star</span></span><span class="hero__score"><b>4.8</b><small>average rating</small></span><span class="hero__sep" aria-hidden="true"></span><span class="hero__score"><small>installed in</small><b>77</b><small>countries</small></span></p>
         <!-- Platform line; on iPhone/iPad (html.is-ios, fx.js) it swaps for
              the Android-only pill below. -->
         <p class="hero__note">Android 8 and up · iOS coming later</p>
@@ -238,7 +235,7 @@
            chip and a 10px gap, grid tiles (390 - 44) / 2 wide, 12 apart.
            Structure follows set_detail_screen.dart: header, hero, Review CTA,
            then the eight drill tiles. -->
-      <!-- The stage: a lit pad, the phone, and three word cards floating
+      <!-- The stage: a lit pad, the phone, and two word cards floating
            around it. Everything except the phone is decoration, so the whole
            stage is aria-hidden and pointer-transparent. -->
       <div class="hero__stage" aria-hidden="true">
@@ -247,10 +244,6 @@
         <div class="fw fw--1" aria-hidden="true">
           <div class="fw__ico c-green" style="background: var(--cat-green)"><span class="sym">style</span></div>
           <div><div class="fw__t">die Wolke</div><div class="fw__s">the cloud</div></div>
-        </div>
-        <div class="fw fw--2" aria-hidden="true">
-          <div class="fw__ico" style="background: var(--streak)"><span class="sym">local_fire_department</span></div>
-          <div><div class="fw__t">42-day streak</div><div class="fw__s">+120 XP today</div></div>
         </div>
         <div class="fw fw--3" aria-hidden="true">
           <div class="fw__ico" style="background: var(--cat-blue)"><span class="sym">event_repeat</span></div>
@@ -892,7 +885,7 @@
 
   <script src="script.js?v=2026122301"></script>
   <script src="modes.js?v=2026122301"></script>
-  <script src="/fx.js?v=2026112901"></script>
+  <script src="/fx.js?v=2026122301"></script>
   <script src="/sync.js?v=2026112801"></script>
 </body>
 </html>

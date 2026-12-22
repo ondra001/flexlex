@@ -852,7 +852,7 @@ html { scrollbar-gutter: stable; }
   0%, 62%, 100% { background-position: 130% 0; }
   30%           { background-position: -30% 0; }
 }
-.hero__free .sym { animation: nudge 3.4s ease-in-out infinite; }
+/* The check icon rests (2026-12-23: one source of motion in the hero). */
 @keyframes nudge {
   0%, 88%, 100% { transform: scale(1) rotate(0); }
   92%           { transform: scale(1.18) rotate(-8deg); }
@@ -1047,7 +1047,9 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
    theme.css zeroes transitions and animations globally; these rules make
    sure nothing is left stranded in its "before" state. */
 @media (prefers-reduced-motion: reduce) {
-  .aura i { animation: none; }
+  .aura i, .aura i:nth-child(n) { animation: none; }   /* drift stops; colour and place stay */
+  .hero .phone { animation: none; }
+  .hero__free .sym { animation: none; }
   .hero h1 {
     background: none;
     -webkit-background-clip: border-box;
@@ -1155,7 +1157,6 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
       color-mix(in srgb, var(--cat-blue) 20%, transparent) 0%,
       transparent 55%);
   filter: blur(34px);
-  animation: glow-pulse 9s ease-in-out infinite;
 }
 @keyframes glow-pulse {
   0%, 100% { transform: scale(1);    opacity: .9; }

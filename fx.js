@@ -909,58 +909,70 @@
     var POPS = [
       { i: 'check_circle', c: '#58CC02', b: 'Correct!', s: '+10 XP' },
       { i: 'local_fire_department', c: '#FF9600', b: 'Streak saved', s: 'Day 43' },
-      { i: 'event_repeat', c: '#1CB0F6', b: 'die Wolke', s: 'next review in 6 days' },
+      { i: 'event_repeat', c: '#1CB0F6', b: 'die Wolke', s: 'back in 6 days' },
       { i: 'trending_up', c: '#A560E8', b: 'Level up!', s: 'Level 12' },
       { i: 'emoji_events', c: '#FFB020', b: 'Achievement', s: 'unlocked' }
     ];
+    // The pops dock OUTSIDE the phone, off its lower-right edge, so they
+    // never sit on the app's own screen. They ride on the phone (they are
+    // its child), so they bob with it. Only from 1100px, where the
+    // floating cards show too; below that there is no clean spot.
+    var phone = stage.querySelector('.phone');
+    if (!phone) return;
     var box = document.createElement('div');
     box.className = 'pops';
     box.setAttribute('aria-hidden', 'true');
-    stage.appendChild(box);
+    phone.appendChild(box);
+    var wide = window.matchMedia('(min-width: 1100px)');
 
     // One pop alive at a time: each lives 2400ms and plays to its end
-    // before the next (every 2800ms) starts. On wide screens there are two
-    // lanes, and a pop takes the one that keeps it clear of the floating
-    // word cards; on phones one lane, at the phone's top edge, where it
-    // reads as a notification arriving (and is in the first screen).
+    // before the next (every 2800ms) starts.
     var LIFE = 2400, EVERY = 2800;
-    var k = 0, timer = null, visible = true, floats = null;
-    function readFloats() {
-      floats = Array.prototype.map.call(stage.querySelectorAll('.fw'), function (f) {
-        return f.offsetWidth ? { l: f.offsetLeft, t: f.offsetTop, r: f.offsetLeft + f.offsetWidth, b: f.offsetTop + f.offsetHeight } : null;
-      }).filter(Boolean);
+    var k = 0, timer = null, visible = true;
+    // A pop that would leave the window, or whose path would touch the
+    // hero copy or a floating card, is not shown (checked on its natural
+    // box, before it animates).
+    var copyBits = Array.prototype.slice.call(copy ? copy.querySelectorAll(':scope > *') : [])
+      .concat(Array.prototype.slice.call(stage.querySelectorAll('.fw')));
+    function clash(r) {
+      if (r.right > document.documentElement.clientWidth - 40) return true;
+      for (var i = 0; i < copyBits.length; i++) {
+        var c = copyBits[i].getBoundingClientRect();
+        if (!c.width || !c.height) continue;
+        if (r.left < c.right + 12 && r.right > c.left - 12 && r.top - 30 < c.bottom + 8 && r.bottom + 32 > c.top - 8) return true;
+      }
+      return false;
     }
-    window.addEventListener('resize', function () { floats = null; });
-    function overlap(a, b) {
-      var x = Math.min(a.r, b.r) - Math.max(a.l, b.l), y = Math.min(a.b, b.b) - Math.max(a.t, b.t);
-      return x > 0 && y > 0 ? x * y : 0;
-    }
-    function fire() {
-      if (!visible || document.hidden) return;
-      var p = POPS[k++ % POPS.length];
+    function make(p) {
       var el = document.createElement('div');
       el.className = 'pop';
       el.style.setProperty('--pc', p.c);
       el.innerHTML = '<span class="pop__i">' + sym(p.i) + '</span><b></b><span></span>';
       el.querySelector('b').textContent = p.b;
       el.lastChild.textContent = p.s;
+      return el;
+    }
+    // All or nothing per window size: if the widest pop does not fit
+    // cleanly, none show (so a width never gets a stray few). Measured once,
+    // again after a resize.
+    var fits = null;
+    window.addEventListener('resize', function () { fits = null; });
+    function measureFit() {
+      fits = POPS.every(function (p) {
+        var el = make(p);
+        el.style.animation = 'none';
+        box.appendChild(el);
+        var ok = !clash(el.getBoundingClientRect());
+        el.remove();
+        return ok;
+      });
+    }
+    function fire() {
+      if (!visible || document.hidden || !wide.matches) return;
+      if (fits === null) measureFit();
+      if (!fits) return;
+      var el = make(POPS[k++ % POPS.length]);
       box.appendChild(el);
-      if (window.innerWidth >= 600) {
-        if (!floats) readFloats();
-        // The pop's whole path (it rises 30px in, drifts, leaves 28px up),
-        // in stage coordinates, for each lane; the one with least overlap
-        // wins, alternating when both are clear.
-        var w = el.offsetWidth, h = el.offsetHeight;
-        var ax = box.offsetLeft, ay = box.offsetTop;
-        var lanes = k % 2 ? [-44, 44] : [44, -44], best = lanes[0], bestO = Infinity;
-        lanes.forEach(function (dx) {
-          var r = { l: ax + dx - w / 2, r: ax + dx + w / 2, t: ay - h - 28, b: ay + 30 };
-          var o = 0;
-          floats.forEach(function (f) { o += overlap(r, f); });
-          if (o < bestO) { bestO = o; best = dx; }
-        });
-        el.style.marginLeft = best + 'px';
-      }
       setTimeout(function () { el.remove(); }, LIFE + 60);
     }
     setTimeout(function () { fire(); timer = setInterval(fire, EVERY); }, 1900);

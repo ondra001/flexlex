@@ -356,7 +356,9 @@ html:not(.fx-icons) .sym { opacity: 0; }
 /* Motion policy (2026-11-20): with "reduce motion" on (e.g. Windows'
    Animation effects off) the page still fades, reveals and responds to
    taps — only ambient loops, parallax, tilt and the pointer magnet stop.
-   Those are switched off where they are defined. */
+   Those are switched off where they are defined.
+   Named exceptions the owner chose to keep moving under reduced motion:
+   proof globe, 4.8 star, gold Free card, finale mode orbit. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
