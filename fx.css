@@ -3909,12 +3909,6 @@ section#features {
 }
 .footer__mark[data-reveal].in { opacity: 1; transform: none; }
 
-/* 38.2 Tagline under the brand line: the one promise, muted (r2). */
-.footer__brand p.footer__tag {
-  margin-top: 6px;
-  color: var(--label); font-size: .84rem; font-weight: 700;
-}
-
 /* 38.3 Links: an underline that sweeps in from the left and leaves to the
    right; a clear focus ring for keyboards. */
 .footer__col a {
