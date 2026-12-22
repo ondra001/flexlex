@@ -1510,7 +1510,7 @@
       tag: 'Letter for letter',
       lede: 'You hear the word and nothing else. Spell it. It’s the only mode that trains the sound-to-spelling jump both ways at once.',
       bullets: [
-        'Text to speech in around 27 languages, replayable as often as you like',
+        'Text to speech in 27 languages, replayable as often as you like',
         'Nothing is written on screen until you ask for the hint',
         'Marked letter for letter, with the correct spelling shown on a miss',
         'Brutal on words you’ve only ever read — which is the point'

@@ -6371,3 +6371,13 @@ body.sub > .footer { margin-top: auto; }
   .subnav .toc .t-long { display: none; }
   .subnav .toc .t-short { display: inline; }
 }
+
+/* ═══ 71 · Round 2 ═══════════════════════════════════════════════════════
+   71.1 Modes lede: a fine pointer taps a tile; a touch screen swipes the
+   deck and taps a card. Only one sentence is shown (display:none also takes
+   the other out of the accessibility tree). */
+.lede-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .lede-fine { display: none; }
+  .lede-touch { display: inline; }
+}

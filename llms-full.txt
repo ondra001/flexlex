@@ -171,7 +171,7 @@ the eight modes advances the schedule.
 5. OFFLINE LANGUAGE TOOLS
 ================================================================================
 
-5.1  Text to speech in roughly 27 languages — Arabic, Chinese (Mandarin),
+5.1  Text to speech in 27 languages — Arabic, Chinese (Mandarin),
      Czech, Danish, Dutch, English (US and UK), Finnish, French, German,
      Greek, Hindi, Hungarian, Italian, Japanese, Korean, Norwegian, Polish,
      Portuguese (Brazil and Portugal), Romanian, Russian, Slovak, Spanish,
@@ -185,7 +185,7 @@ the eight modes advances the schedule.
      connection at all. This powers the translation suggestions during manual
      entry.
 
-5.3  Offline spell check for roughly 22 languages — Danish, Dutch,
+5.3  Offline spell check for 22 languages — Czech, Danish, Dutch,
      English (US/GB), French, German, Greek, Hungarian, Italian, Korean,
      Norwegian, Polish, Portuguese (BR/PT), Romanian, Russian, Slovak,
      Spanish, Swedish, Turkish and Ukrainian. This is not a spell checker
@@ -314,7 +314,7 @@ OCR (handwriting) PaddleOCR + ML Kit run in parallel and merged (Android);
                   Apple Vision (iOS).
 Translation       Google ML Kit on-device models; Apple Translation on iOS.
 Spell check       Hunspell dictionaries, affix-expanded, in a worker isolate.
-TTS               Platform text-to-speech, ~27 languages, availability-checked.
+TTS               Platform text-to-speech, 27 languages, availability-checked.
 Import formats    .xlsx, .csv, .tsv, .json, photos, handwriting, web links.
 Export formats    .flexlex.backup (full archive), share links, QR codes.
 Network           No account service. No user-content server.
