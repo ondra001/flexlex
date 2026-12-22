@@ -1425,6 +1425,8 @@
     if (calm || !fine) return;
     document.querySelectorAll('.plan, .tour__phone, .story__card').forEach(function (c) {
       var max = c.classList.contains('tour__phone') ? 9 : 6;
+      // A plan already lifts 3px on `translate` (fx.css 71.2): the tilt adds 2.
+      var lift = c.classList.contains('plan') ? 2 : 4;
       // Inline, and only while hovered, so it never fights the reveal's transform.
       var t;
       c.addEventListener('pointermove', function (e) {
@@ -1433,7 +1435,7 @@
         clearTimeout(t);
         c.style.transition = 'transform 140ms ease-out, translate 420ms var(--spring-soft), box-shadow 320ms ease';
         c.style.transform = 'perspective(900px) rotateX(' + (-y * max).toFixed(2) + 'deg) rotateY(' +
-          (x * max).toFixed(2) + 'deg) translateY(-4px)';
+          (x * max).toFixed(2) + 'deg) translateY(-' + lift + 'px)';
       });
       c.addEventListener('pointerleave', function () {
         c.style.transition = 'transform 650ms cubic-bezier(.2, 1.3, .4, 1), translate 420ms var(--spring-soft), box-shadow 320ms ease';
@@ -2706,6 +2708,16 @@
       es.forEach(function (e) { e.target.classList.toggle('fx-off', !e.isIntersecting); });
     }, { rootMargin: '200px 0px' });
     Array.prototype.forEach.call(list, function (el) { io.observe(el); });
+    // r2: two loopers sit at one end of a very tall region, so the region
+    // stays "on" long after they leave: the tour phone (Rush lane, typing
+    // caret) once the next section is up, and the finale orbit and logo
+    // while the footer is read. Each gets its own observer, no margin.
+    var near = document.querySelectorAll('.tour__stick, .cta__orbit');
+    if (!near.length) return;
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('fx-off', !e.isIntersecting); });
+    });
+    Array.prototype.forEach.call(near, function (el) { io2.observe(el); });
   })();
   // ═══ §67 · Proof + pricing loops run only while seen (2026-12-23) ══════
   // The globe, the 4.8 star and the gold "free." are the paint-heavy loops
