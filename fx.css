@@ -6439,3 +6439,53 @@ aside.dock {
 }
 /* The hero stage moves with the scroll: its icons keep a flat edge. */
 .hero__stage .ic { filter: none; }
+
+/* 71.4 Type hierarchy: the hero promise is the biggest heading on the
+   page at every width. --fs-h1 is the one source; on the home page the
+   section h2 steps (§39) are capped at 94% of it, so a chapter opener can
+   never outgrow "Learn words. Remember them." The eyebrow above it goes
+   quiet: small, muted, a small check. */
+:root { --fs-h1: clamp(2.5rem, 5.2vw, 4rem); }
+@media (max-width: 600px) { :root { --fs-h1: clamp(2.4rem, 10.6vw, 3rem); } }
+@media (min-width: 601px) and (max-width: 1099px) and (orientation: portrait) { :root { --fs-h1: clamp(3rem, 7.2vw, 4.1rem); } }
+@media (min-width: 1100px) { :root { --fs-h1: clamp(48px, 5.2vw, 92px); } }
+.hero h1 { font-size: var(--fs-h1); }
+:root:has(.hero h1) {
+  --fs-h2: min(clamp(2.3rem, 4.6vw, 4.4rem), calc(var(--fs-h1) * .94));
+  --fs-display: min(clamp(2.6rem, 6.2vw, 84px), calc(var(--fs-h1) * .94));
+}
+/* From 1100px the copy column grows with the headline (its second line is
+   about 7.9em), so "Remember them." stays on one line; the stage column
+   keeps its 480px. */
+@media (min-width: 1100px) {
+  .hero .hero__inner {
+    max-width: max(1080px, calc(var(--fs-h1) * 8.1 + 580px));
+    grid-template-columns: minmax(0, 1fr) 480px;
+  }
+  /* The floating cards keep 32px clear of the phone, and their pop-in
+     slides 8px (was 24), so even mid-entrance they stay 24px clear. The
+     phone is 299px wide, 332px from 1200px (zoom 1.11). */
+  .hero__stage .fw--1 { left: auto; right: calc(50% + 150px + 32px); --pop-x: 8px; }
+  .hero__stage .fw--3 { right: auto; left: calc(50% + 150px + 32px); --pop-x: -8px; }
+}
+@media (min-width: 1200px) {
+  .hero__stage .fw--1 { right: calc(50% + 166px + 32px); }
+  .hero__stage .fw--3 { left: calc(50% + 166px + 32px); }
+}
+/* The right card only where it fits inside the window. */
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .hero__stage .fw--3 { display: none; }
+}
+.hero__free {
+  gap: 7px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: clamp(15px, calc(10px + .5vw), 17px);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.hero__free .sym { font-size: 15px; color: var(--accent-ink); }
+/* The XP/streak pops dock 28px off the phone's edge too (was 14px). */
+.hero .pops { left: calc(100% + 28px); }
