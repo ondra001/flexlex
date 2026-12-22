@@ -325,9 +325,67 @@
     .error { color: var(--danger); font-weight: 600; }
     .muted { color: var(--muted); }
     a.plain { color: var(--accent-ink); font-weight: 600; }
+
+    /* ── No set / broken link: the 404's look (one card, two ghosts) ── */
+    .ss-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 0 24px; }
+    .ss-empty__stage {
+      position: relative; width: min(80vw, 320px); aspect-ratio: 340 / 220; margin: 0 auto 40px;
+      animation: ss-empty-drop 760ms cubic-bezier(.2, .9, .3, 1.05) both;
+    }
+    @keyframes ss-empty-drop { from { opacity: 0; transform: translateY(28px) scale(.94); } }
+    .ss-empty__ghost {
+      position: absolute; inset: 0; border-radius: 24px;
+      background: var(--card); border: 1px solid var(--card-border); opacity: .4;
+      transform: translate(var(--x), var(--y)) rotate(var(--r));
+      animation: ss-empty-fan 640ms cubic-bezier(.34, 1.4, .64, 1) 260ms both;
+    }
+    .ss-empty__ghost.g1 { --r: -8deg; --x: -30px; --y: 12px; }
+    .ss-empty__ghost.g2 { --r: 7deg; --x: 30px; --y: 4px; opacity: .55; }
+    @keyframes ss-empty-fan { from { opacity: 0; transform: none; } }
+    .ss-empty__card {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      padding: 22px 26px; border-radius: 24px; overflow: hidden;
+      background:
+        linear-gradient(90deg, #4A6FDB, #3F93EC, #12B6F3) top / 100% 5px no-repeat border-box,
+        radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+        linear-gradient(180deg, color-mix(in srgb, var(--card-2) 70%, var(--card)), var(--card));
+      border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--card-border));
+      border-top-color: transparent;
+      box-shadow: 0 5px 0 color-mix(in srgb, #000 40%, var(--card)), 0 30px 60px -24px rgba(0, 0, 0, .7);
+    }
+    .ss-empty__eb {
+      position: absolute; top: 18px; left: 22px;
+      font: 800 .7rem/1 'Nunito', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    }
+    .ss-empty__word { font: 900 clamp(1.6rem, 7vw, 2.2rem)/1.1 'Nunito', system-ui, sans-serif; letter-spacing: -.03em; color: var(--ink); }
+    .ss-empty__said { font-size: .9rem; color: var(--muted); }
+    .ss-empty h1 {
+      font: 900 clamp(1.9rem, 5.6vw, 2.8rem)/1.08 'Nunito', system-ui, sans-serif; letter-spacing: -.03em;
+      color: var(--ink); margin-bottom: 12px; text-wrap: balance;
+      animation: ss-empty-rise 620ms cubic-bezier(.2, .9, .3, 1) 140ms both;
+    }
+    .ss-empty__lede {
+      max-width: 44ch; margin: 0 auto 28px; font-size: 1.06rem; color: var(--muted);
+      animation: ss-empty-rise 620ms cubic-bezier(.2, .9, .3, 1) 210ms both;
+    }
+    .ss-empty__actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      animation: ss-empty-rise 620ms cubic-bezier(.2, .9, .3, 1) 280ms both;
+    }
+    .ss-empty__actions .btn { min-height: 52px; padding-left: 26px; padding-right: 26px; }
+    @keyframes ss-empty-rise { from { opacity: 0; transform: translateY(16px); } }
+    @media (max-width: 600px) {
+      .ss-empty { padding-top: 16px; }
+      .ss-empty__stage { margin-bottom: 34px; }
+      .ss-empty__ghost.g1 { --x: -12px; --r: -6deg; }
+      .ss-empty__ghost.g2 { --x: 12px; --r: 5deg; }
+      .ss-empty__actions { flex-direction: column; align-items: stretch; width: min(100%, 340px); }
+      .ss-empty__actions .btn { width: 100%; }
+    }
   </style>
 </head>
-<body data-no-dock class="page-ambient">
+<body data-no-dock class="page-ambient sub">
   <a class="skip" href="#main">Skip to content</a>
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <nav class="nav" id="nav">
@@ -741,27 +799,58 @@
       }, 1500);
     }
 
+    // No set, a broken link, or a set from a newer app: the 404's look (one
+    // card fanned over two ghosts), a plain heading, one muted line and two
+    // ways on. Never a red heading.
+    const ERRORS = {
+      empty: {
+        word: 'empty link', said: 'no words inside',
+        h: 'This link has no set in it.',
+        p: 'A FlexLex share link carries the whole set. This one arrived without one. Ask the sender to share it again, or make a set of your own.'
+      },
+      format: {
+        word: 'broken link', said: 'the set got cut off',
+        h: 'This link didn’t come through whole.',
+        p: 'Part of it got lost on the way, so the set can’t be read. Ask the sender to share it again.'
+      },
+      toonew: {
+        word: 'newer set', said: 'made with a newer FlexLex',
+        h: 'This set needs a newer page.',
+        p: 'It was made with a newer version of FlexLex. Refresh this page to load the latest decoder.'
+      }
+    };
     function renderError(kind) {
       const root = document.getElementById('root');
       // Cards stay transparent until #root has is-in; without this line
       // every error message stayed invisible.
       root.classList.add('is-in');
-      if (kind === 'toonew') {
-        root.innerHTML = `<div class="card">
-          <p class="error">This set was made with a newer version of FlexLex.</p>
-          <p class="hint">Please refresh this page — it may need the latest decoder.</p>
+      const e = ERRORS[kind] || ERRORS.format;
+      root.innerHTML = `<div class="ss-empty" role="status">
+          <div class="ss-empty__stage" aria-hidden="true">
+            <div class="ss-empty__ghost g1"></div>
+            <div class="ss-empty__ghost g2"></div>
+            <div class="ss-empty__card">
+              <span class="ss-empty__eb">Shared set</span>
+              <span class="ss-empty__word"></span>
+              <span class="ss-empty__said"></span>
+            </div>
+          </div>
+          <h1></h1>
+          <p class="ss-empty__lede"></p>
+          <div class="ss-empty__actions">
+            <a href="/create/" class="btn btn--go">Create a set</a>
+            <a href="/" class="btn btn--quiet">Back to home</a>
+          </div>
         </div>`;
-      } else {
-        root.innerHTML = `<div class="card">
-          <p class="error">This FlexLex link is empty or corrupted.</p>
-          <p class="hint">Ask the sender to share the set again.</p>
-        </div>`;
-      }
+      root.querySelector('.ss-empty__word').textContent = e.word;
+      root.querySelector('.ss-empty__said').textContent = e.said;
+      root.querySelector('h1').textContent = e.h;
+      root.querySelector('.ss-empty__lede').textContent = e.p;
     }
 
     (async function () {
       if (!location.hash || location.hash.length < 3) {
-        renderError('format');
+        renderError('empty');
         return;
       }
       try {

@@ -6331,3 +6331,43 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
 html.fx-live-io #proof:not(.is-live) :is(.globe__halo, .globe__clouds, .globe__land, .globe__dot, .globe__ring, .bigstar__body, .bigstar__glow, .bigstar__shine),
 html.fx-live-io #pricing:not(.is-live) :is(.pr-free, .pr-free__t),
 html.fx-live-io #pricing:not(.is-live) .pr-free::before { animation-play-state: paused !important; }
+
+/* §67c Sub-pages (/features, /create, /s, 404): the page is at least one
+   screen tall and the footer always ends at the bottom edge, so a short
+   page never shows its wordmark cut off in mid-air. Home is untouched. */
+body.sub { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+body.sub > main { flex: 1 0 auto; }
+body.sub > .footer { margin-top: auto; }
+
+/* §67d /features jump bar: text-only links (no icon squares), the sliding
+   underline marks the current one. Where the strip scrolls (below 900px)
+   it drops the pill chrome, so the edge fade dims only the words; phones
+   get short labels. fx.js keeps the current link centred in the strip. */
+.subnav .toc a { padding: 7px 11px; gap: 0; }
+.subnav .toc .t-short { display: none; }
+@media (max-width: 899px) {
+  .subnav .toc {
+    background: none;
+    border-color: transparent;
+    border-radius: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding: 0 24px 0 16px;
+  }
+  .subnav .toc, .subnav.is-stuck .toc { box-shadow: none; }
+  /* With no pill, the stuck scrim (features.css) must be solid all the way
+     down the strip, fading only in the 14px under it. */
+  .subnav.subnav::before { background: linear-gradient(180deg, var(--scaffold) 0%, var(--scaffold) calc(100% - 14px), color-mix(in srgb, var(--scaffold) 0%, transparent) 100%); }
+  :root[data-theme="dark"] .subnav .toc, :root[data-theme="dark"] .subnav.is-stuck .toc { box-shadow: none; }
+  .subnav .toc.can-l, .subnav .toc.can-r, .subnav .toc.can-l.can-r {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  }
+}
+@media (prefers-color-scheme: dark) and (max-width: 899px) {
+  :root:not([data-theme="light"]) .subnav .toc, :root:not([data-theme="light"]) .subnav.is-stuck .toc { box-shadow: none; }
+}
+@media (max-width: 600px) {
+  .subnav .toc .t-long { display: none; }
+  .subnav .toc .t-short { display: inline; }
+}
