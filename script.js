@@ -47,19 +47,44 @@
 })();
 
 // ── Active section in the nav ──
+// Every top-level part of the home page is watched, so the highlight is
+// always truthful: Study modes for #modes and the tour, Pricing for
+// #pricing, and nothing at all for the rest (hero, proof, features, sync,
+// SRS, FAQ, download, feedback, footer). "Features" is its own page.
 (function () {
-  var ids = ['modes', 'features', 'pricing'];
+  var MAP = { modes: '#modes', tour: '#modes', pricing: '#pricing' };
+  var ids = ['hero', 'proof', 'modes', 'tour', 'features', 'sync', 'srs', 'pricing', 'faq', 'download', 'feedback'];
   var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var foot = document.querySelector('footer.footer');
+  if (foot) sections.push(foot);
   var links = document.querySelectorAll('.nav__links a[href^="#"]');
-  if (!sections.length || !links.length) return;
+  if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
+
+  var inBand = new Set();
+  var current = null;
+  function apply() {
+    // The band is thin, so one section is in it; if two touch it, the later
+    // one in the page wins. An empty band (a gap) keeps the last state.
+    var pick = null;
+    sections.forEach(function (s) { if (inBand.has(s)) pick = s; });
+    if (!pick) return;
+    var href = MAP[pick.id] || null;
+    if (href === current) return;
+    current = href;
+    links.forEach(function (a) {
+      var on = href !== null && a.getAttribute('href') === href;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');
+    });
+  }
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      links.forEach(function (a) {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-      });
+      if (entry.isIntersecting) inBand.add(entry.target);
+      else inBand.delete(entry.target);
     });
+    apply();
   }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
 
   sections.forEach(function (s) { observer.observe(s); });
