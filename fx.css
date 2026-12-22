@@ -5812,12 +5812,14 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   .tour__num { --ny: calc(-50% - .325em - 162px); }
 }
 
-/* 62.5 Nav sheet, 601-880: six visible tiles on a 6-column grid, so no
-   tile sits alone (the theme tile is hidden while the site is dark-only). */
+/* 62.5 Nav sheet, 601-880: the four link tiles (Study modes, Features,
+   Pricing, Create a set) in one row of four, Get the app full width below,
+   then FAQ · Feedback as two halves. Every row is full (the theme tile is
+   hidden while the site is dark-only). */
 @media (min-width: 601px) and (max-width: 880px) {
-  html[data-nav="top"] .nav__links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  html[data-nav="top"] .nav__links > li { grid-column: span 2; }
-  html[data-nav="top"] .nav__links > li:nth-child(n+4) { grid-column: span 3; }
+  html[data-nav="top"] .nav__links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html[data-nav="top"] .nav__links > li { grid-column: span 1; }
+  html[data-nav="top"] .nav__links > li.nav__extra { grid-column: span 2; }
   html[data-nav="top"] .nav__links > li:has(> .btn) { grid-column: 1 / -1; }
 }
 
@@ -5914,20 +5916,13 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   /* fx.js §61 already squeezes the tile to .97 on touch: .99 more is .96. */
   :root[data-nav="top"] .nav__links a:not(.btn):active { transform: scale(.99); }
 }
-/* Phones: 2 × 2 colour tiles, "Create a set" as one full-width row (no
-   orphan), every tile at least 84px. */
+/* Phones: the four link tiles as a clean 2 × 2, every tile at least 84px;
+   Get the app full width below, FAQ · Feedback as two halves. */
 @media (max-width: 600px) {
   :root[data-nav="top"] .nav__links > li > a:not(.btn) {
     min-height: 84px;
     gap: 8px;
     padding: 12px 14px !important;
-  }
-  :root[data-nav="top"] .nav__links > li:has(> a[href*="create"]) { grid-column: 1 / -1; }
-  :root[data-nav="top"] .nav__links > li > a[href*="create"]:not(.btn) {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    min-height: 64px;
   }
   :root[data-nav="top"] .nav__links > li.nav__extra > a:not(.btn) { min-height: 44px; padding: 0 12px !important; }
 }
