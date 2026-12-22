@@ -1499,7 +1499,7 @@
       bullets: [
         'A visible danger zone and dashed gate — you can see the deadline',
         'Combo rail builds to ×1.5, ×2 and ×3; one miss resets it',
-        'Three shields per run; miss and you’re told the answer you missed',
+        'Three lives per run; miss and you’re told the answer you missed',
         'No limit on runs: go again as soon as one ends'
       ],
       build: demoRush

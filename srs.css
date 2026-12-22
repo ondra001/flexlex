@@ -12,13 +12,21 @@
 }
 .sx-svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-.sx-y { font: 800 9.5px 'Nunito', system-ui, sans-serif; letter-spacing: .14em; fill: #7C869B; }
+.sx-y { font: 800 12.5px 'Nunito', system-ui, sans-serif; letter-spacing: .14em; fill: #7C869B; }
 .sx-full { stroke: rgba(255, 255, 255, .08); stroke-dasharray: 2 5; }
 .sx-base { stroke: rgba(255, 255, 255, .12); }
 .sx-zone { fill: url(#sxZone); }
 .sx-forget { stroke: #FF6B81; stroke-opacity: .55; stroke-width: 1.3; stroke-dasharray: 5 5; }
-.sx-forget__t { font: 700 10px 'Inter', system-ui, sans-serif; fill: #FF8FA0; opacity: .85; }
-.sx-day { font: 700 10.5px 'Nunito', system-ui, sans-serif; fill: #AEB6C8; }
+.sx-forget__t { font: 700 13.5px 'Inter', system-ui, sans-serif; fill: #FF8FA0; opacity: .85; }
+.sx-day { font: 700 13.5px 'Nunito', system-ui, sans-serif; fill: #AEB6C8; }
+/* Sizes are in viewBox units (500 wide). At 1440 the chart is ~450 px, so
+   13.5 units is ~12 px on screen; where it renders wider (tablet, one
+   column) the units shrink so the labels stay ~13-15 px, and on phones,
+   where it is ~330 px, they grow so they stay legible. */
+@media (min-width: 561px) and (max-width: 1023px) {
+  .sx-day, .sx-forget__t { font-size: 11.5px; }
+  .sx-y { font-size: 10.5px; }
+}
 .sx-day--next { fill: #6E7891; }
 
 /* The curve: drawn review by review. */
@@ -89,19 +97,11 @@
 .srs-curve.is-on .sx-next__ring { animation: sx-spin 9s linear 2s infinite; transform-origin: 0 0; }
 @keyframes sx-spin { to { transform: rotate(360deg); } }
 
-/* The growing gaps under the axis. */
-.sx-gap__line { stroke: rgba(255, 255, 255, .16); stroke-width: 1.4; stroke-linecap: round; }
-.sx-gap__pill { fill: #1B2130; stroke: rgba(255, 255, 255, .12); }
-.sx-gap__t { font: 800 9.5px 'Nunito', system-ui, sans-serif; fill: #C9D0DF; }
-.sx-gap:nth-child(n) { opacity: 0; transition: opacity .3s ease; }
-.srs-curve.is-on .sx-gap { opacity: 1; transition: opacity .4s ease calc(var(--i) * 460ms + 300ms); }
-.sx-gap:last-of-type .sx-gap__pill { stroke: rgba(18, 182, 243, .45); }
-
 @media (max-width: 560px) {
   .srs-curve.sx { padding: 12px 10px 6px; }
-  .sx-day { font-size: 12px; }
-  .sx-gap__t { font-size: 11px; }
-  .sx-forget__t { font-size: 11.5px; }
+  .sx-day { font-size: 16px; }
+  .sx-forget__t { font-size: 15px; }
+  .sx-y { font-size: 14px; }
 }
 .sx-tail { stroke-width: 1.8; }
 .srs-curve.is-on .sx-tail { opacity: .8; }
@@ -120,7 +120,6 @@
 .srs-curve.is-on .sx-mark .sx-halo { animation: none; }
 /* The red "without this review" drop shows once its curve has reached the line. */
 .srs-curve.is-on .sx-tail { opacity: .6; transition: opacity .5s ease calc(var(--d, 1.5s) + 200ms); }
-.srs-curve.is-on .sx-gap { transition: opacity .5s ease 300ms; }
 .srs-curve.is-on .sx-area { transition: opacity .8s ease 2700ms; }
 .sx-area { fill-opacity: .7; }
 .srs-curve.is-on .sx-next { transition: opacity .5s ease 2700ms; }

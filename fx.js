@@ -650,7 +650,7 @@
       choice: 'Four options, one answer. The wrong ones come from your own set, so they’re never obvious.',
       test: 'A graded exam that mixes every question type, with your score at the end.',
       match: 'A full-screen grid of words and translations. Pair them all before the clock runs out.',
-      rush: 'A fast timed drill with lives. Every wrong answer costs one. Built for short bursts.',
+      rush: 'A fast timed drill with three lives. Every wrong answer costs one. Built for short bursts.',
       spell: 'Rebuild the word letter by letter, with the pronunciation read out to you.',
       learn: 'Adapts as you go: recognise a word, then recall it, then produce it. Miss one and it steps back.'
     };
