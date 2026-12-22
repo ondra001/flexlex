@@ -1695,11 +1695,19 @@
     // (window.FlexLexScrollWall) for its target, so a fast wheel eases into
     // the edge instead of overshooting and snapping back. Touch and keys
     // are held by the scroll handler. In-page link jumps (nav, "Pricing",
-    // back-to-top) pass straight through.
+    // back-to-top), the Home and End keys and a scrollbar drag (one scroll
+    // event that moves more than 1.5 screens) pass straight through: the
+    // reader asked for the top, the bottom or a far place, not the next step.
     var SHOW = 700, lastY = window.scrollY, gateOffUntil = 0;
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href*="#"], .back-to-top, [data-scroll-top]');
       if (a) gateOffUntil = Date.now() + 2500;
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Home' && e.key !== 'End') return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      gateOffUntil = Date.now() + 2500;
     }, true);
     function holding(down) {
       if (cur < 0 || Date.now() < gateOffUntil) return false;
@@ -1717,7 +1725,9 @@
     function kick() { if (!timer) timer = setTimeout(pump, Math.max(16, last + HOLD - Date.now())); }
     window.FlexLexScrollWall = function (t) { return wall(t, window.scrollY); };
     function gate() {
-      var y = window.scrollY, w = wall(y, lastY);
+      var y = window.scrollY;
+      if (Math.abs(y - lastY) > window.innerHeight * 1.5) { lastY = y; return; }
+      var w = wall(y, lastY);
       if (w !== y) { window.scrollTo({ top: w, behavior: 'instant' }); y = w; }
       lastY = y;
     }

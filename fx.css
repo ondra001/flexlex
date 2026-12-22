@@ -6564,3 +6564,11 @@ html[data-nav="top"] .nav.is-island .nav__inner { max-width: var(--island-max); 
   .subnav { display: none; }
   html:has(.subnav) { scroll-padding-top: 84px; }
 }
+
+/* 72.2 Tour copy (≥900px): every step starts at the top of the shared
+   cell (the cell is as tall as the tallest step), so the step number and
+   the heading's first line stay put while only the words change; before,
+   a two-line heading re-centred the block and it hopped ~27px. */
+@media (min-width: 900px) {
+  .tour__step { align-self: start; }
+}
