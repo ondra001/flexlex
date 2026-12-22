@@ -425,19 +425,23 @@ h2[data-reveal].fx-words { opacity: 1; transform: none; }
    phones. The last word starts within 360ms whatever the heading length. */
 /* Timings and travel are tokens (--rv-*, defaults = the desktop values);
    §63 retunes them for touch and tablet widths only. */
+/* Editorial (2026-12-23): each word fades and rises 10px on one baseline,
+   ease-out with no overshoot and no rotation; 35ms stagger capped at
+   160ms, at most 60ms of the reveal's own delay, so a heading is settled
+   within ~640ms of its reveal. An entrance: it runs under reduced motion. */
 h2.fx-words .wd {
   display: inline-block;
-  transition: opacity var(--rv-wo, 460ms) ease, transform var(--rv-wt, 820ms) var(--spring);
-  transition-delay: calc(var(--rd, 0ms) + min(var(--w, 0) * var(--rv-ws, 45ms), var(--rv-wmax, 360ms)));
+  transition: opacity var(--rv-wo, 360ms) cubic-bezier(.2, .8, .2, 1), transform var(--rv-wt, 420ms) cubic-bezier(.2, .8, .2, 1);
+  transition-delay: calc(min(var(--rd, 0ms), 60ms) + min(var(--w, 0) * var(--rv-ws, 35ms), var(--rv-wmax, 160ms)));
 }
 h2[data-reveal].fx-words .wd,
 [data-reveal] h2.fx-words .wd {
   opacity: 0;
-  transform: translateY(var(--rv-wy, .6em)) rotate(3deg);
+  transform: translateY(var(--rv-wy, 10px));
 }
-/* Scrolling up, the words drop in from above instead */
+/* Scrolling up, the words come down 10px instead */
 h2[data-reveal].from-top.fx-words:not(.in) .wd,
-[data-reveal].from-top:not(.in) h2.fx-words .wd { transform: translateY(calc(var(--rv-wy, .6em) * -1)) rotate(-3deg); }
+[data-reveal].from-top:not(.in) h2.fx-words .wd { transform: translateY(calc(var(--rv-wy, 10px) * -1)); }
 h2[data-reveal].fx-words.in .wd,
 [data-reveal].in h2.fx-words .wd { opacity: 1; transform: none; }
 
@@ -4425,6 +4429,8 @@ section#features::before { opacity: 0; }
 }
 .sec--finale .wrap > p.cta__note { display: block; width: 100%; text-align: center; color: #AEB5C8; font-size: .88rem; margin: 16px auto 0; }
 .sec--finale .cta__trust { margin: 26px 0 0; }
+/* The trust line: plain muted text under the platform line, no chips. */
+.sec--finale .wrap > p.cta__note--trust { margin-top: 6px; }
 .sec--finale .cta__trust span { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); color: #D5DAE6; }
 .sec--finale .cta-bubbles {
   opacity: .55; inset: 0 -14vw; border-radius: 0;
@@ -5993,7 +5999,7 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   :root {
     --rv-o: 300ms; --rv-t: 520ms; --rv-y: 16px; --rv-yt: 16px; --rv-s: .99;
     --rv-cy: 18px; --rv-cs: .96; --rv-cst: .97; --rv-ct: 520ms;
-    --rv-wo: 300ms; --rv-wt: 520ms; --rv-ws: 30ms; --rv-wmax: 180ms; --rv-wy: .45em;
+    --rv-wo: 300ms; --rv-wt: 400ms; --rv-ws: 30ms; --rv-wmax: 150ms; --rv-wy: 10px;
   }
 }
 
@@ -6316,3 +6322,12 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   #hero ~ #faq.sec--wide .faq__list { grid-column: 1; grid-row: 2; }
   #hero ~ #faq.sec--wide > .wrap > .faq__stuck { grid-column: 2; grid-row: 2; align-self: start; }
 }
+
+/* §67b Proof and pricing loops pause while their region is off screen
+   (fx.js toggles .is-live; html.fx-live-io only once that observer runs,
+   so without JS nothing is ever held). Beats the reduced-motion
+   re-enables, which are !important shorthands: those loops still run
+   whenever they are in view. */
+html.fx-live-io #proof:not(.is-live) :is(.globe__halo, .globe__clouds, .globe__land, .globe__dot, .globe__ring, .bigstar__body, .bigstar__glow, .bigstar__shine),
+html.fx-live-io #pricing:not(.is-live) :is(.pr-free, .pr-free__t),
+html.fx-live-io #pricing:not(.is-live) .pr-free::before { animation-play-state: paused !important; }

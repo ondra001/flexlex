@@ -1241,7 +1241,7 @@
     });
   })();
 
-  // ── Download panel: bubbles rising ──
+  // ── Download panel: the logo (the drifting bubbles were removed 2026-12-23) ──
   (function () {
     var cta = document.querySelector('.cta .wrap');
     if (!cta) return;
@@ -1255,23 +1255,6 @@
     var core = cta.querySelector('.cta__orbit-core');
     if (core) core.appendChild(logo);
     else cta.insertBefore(logo, cta.firstChild);
-    if (calm) return;
-    var box = document.createElement('div');
-    box.className = 'cta-bubbles';
-    box.setAttribute('aria-hidden', 'true');
-    var n = window.innerWidth < 600 ? 10 : 18;
-    for (var i = 0; i < n; i++) {
-      var b = document.createElement('i');
-      var s = 14 + Math.random() * 46;
-      b.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
-      b.style.setProperty('--s', s.toFixed(0) + 'px');
-      b.style.setProperty('--c', COLORS[i % COLORS.length]);
-      b.style.setProperty('--d', (7 + Math.random() * 7).toFixed(1) + 's');
-      b.style.setProperty('--dl', (-Math.random() * 12).toFixed(1) + 's');
-      b.style.setProperty('--sw', ((Math.random() - .5) * 80).toFixed(0) + 'px');
-      box.appendChild(b);
-    }
-    cta.insertBefore(box, cta.firstChild);
   })();
 
   // ── Finale: the eight modes orbit the logo (fx.css §43) ──
@@ -2724,6 +2707,27 @@
     }, { rootMargin: '200px 0px' });
     Array.prototype.forEach.call(list, function (el) { io.observe(el); });
   })();
+  // ═══ §67 · Proof + pricing loops run only while seen (2026-12-23) ══════
+  // The globe, the 4.8 star and the gold "free." are the paint-heavy loops
+  // the owner keeps (they even run under reduced motion). Each region gets
+  // .is-live while its animated part is actually on screen; fx.css §67
+  // pauses them otherwise, at every width.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var pairs = [['proof', '.proof__panel'], ['pricing', null]];
+    var on = false;
+    pairs.forEach(function (p) {
+      var sec = document.getElementById(p[0]);
+      if (!sec) return;
+      var watch = (p[1] && sec.querySelector(p[1])) || sec;
+      on = true;
+      new IntersectionObserver(function (es) {
+        sec.classList.toggle('is-live', es[0].isIntersecting);
+      }).observe(watch);
+    });
+    if (on) document.documentElement.classList.add('fx-live-io');
+  })();
+
   // ═══ §63 · Phones: the air after the pinned tour (r7 batch 3) ═════════
   // The tour's stage ends with a little air of its own, more on tall phones
   // (the phone stops growing at full size). Its depth is measured on
