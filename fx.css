@@ -6552,3 +6552,13 @@ p.note:has(> .ic-mini, > .sym) > .sym {
 @media (max-width: 600px) {
   #modes.sec--stage > .wrap > p.note:has(> .ic-mini, > .sym) { justify-content: start; }
 }
+
+
+/* 65 · Hero buttons side by side on wide windows (2026-12-22): the stacked
+   300px column left an empty block between the buttons and the phone. Each
+   button keeps its 300px (so "Build a set in your browser" stays on one line);
+   where two do not fit, the row wraps and they stack as before. */
+@media (min-width: 1100px) {
+  .hero .hero__actions { display: flex; flex-wrap: wrap; gap: 12px 10px; }
+  .hero .hero__actions .btn--play, .hero .hero__actions .btn--quiet { flex: 1 1 268px; max-width: 300px; }
+}
