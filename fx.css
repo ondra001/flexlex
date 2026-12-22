@@ -6488,3 +6488,26 @@ aside.dock {
   .hero__assure { margin-left: 0; clip-path: none; }
   .hero__assure > span:first-child::before { display: none; }
 }
+
+/* 71.6 /features at-a-glance lines (r2): one muted line of text with
+   middots, no pills. Every item carries its dot in front; the list is
+   pulled left by one dot's width and that strip is clipped, so a wrapped
+   line never starts with a dot. */
+.flead__tags {
+  --sep: 18px;
+  display: flex; flex-wrap: wrap; gap: 2px 0;
+  margin: 18px 0 0 calc(-1 * var(--sep));
+  padding: 0; list-style: none;
+  clip-path: inset(-6px -6px -6px var(--sep));
+}
+.flead__tags li {
+  padding: 0; border: 0; border-radius: 0; background: none;
+  font: 600 .86rem/1.5 'Inter', system-ui, sans-serif;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.flead__tags li::before {
+  content: '\00B7';
+  display: inline-block; width: var(--sep); text-align: center;
+  color: color-mix(in oklab, var(--muted) 60%, transparent);
+}
