@@ -2471,8 +2471,8 @@ html:has(.subnav) { scroll-padding-top: 156px; }
 /* ── 26.1 Scan-to-install: a small QR button → a full-screen code ──
    The button is a mini white QR tile (it reads as "QR" at a glance). Tap
    or click it and the code grows out of the button into a big, easily
-   scanned card over a dimmed page (fx.js "QR full screen" block). Shown
-   wherever there is room beside the buttons (≥ 900px). */
+   scanned card over a dimmed page (fx.js "QR full screen" block). Since
+   round 3 it lives only in the footer bar (≥ 900px). */
 .qr-btn { display: none; }
 @media (min-width: 900px) {
   .qr-btn {
@@ -2489,7 +2489,6 @@ html:has(.subnav) { scroll-padding-top: 156px; }
     border-color: color-mix(in srgb, var(--accent) 55%, var(--card-border));
   }
   .qr-btn:active { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 var(--btn-depth); transition-duration: 90ms; }
-  .qr-btn--cta { border-color: rgba(255, 255, 255, .45); box-shadow: 0 4px 0 rgba(20, 26, 80, .35); }
   :root[data-theme="dark"] .qr-btn { border-color: rgba(255, 255, 255, .14); box-shadow: 0 4px 0 rgba(0, 0, 0, .45); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .qr-btn { border-color: rgba(255, 255, 255, .14); box-shadow: 0 4px 0 rgba(0, 0, 0, .45); }
@@ -3256,25 +3255,17 @@ body:has(.nav__links.open) :is(.back-to-top, .dock, .ss-bar) { opacity: 0 !impor
   .phead .phead__actions { display: grid; gap: 10px; }
   .phead .phead__actions .btn { width: 100%; justify-content: center; }
 
-  /* The eight modes as one swipeable strip under the buttons */
+  /* The eight modes as a 4 × 2 grid under the buttons: every icon and
+     label in view, nothing to scroll sideways (r3; was a cropped strip). */
   .fx-constellation {
     display: grid;
-    grid-auto-flow: column;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: none;
-    grid-auto-columns: 74px;
-    gap: 8px;
-    margin: 22px -18px 0;
-    padding: 6px 18px 10px;            /* lines up with the 18px page gutter */
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 18px;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    gap: 14px 6px;
+    margin: 22px 0 0;
+    padding: 6px 0 4px;
+    overflow: visible;
   }
-  .fx-constellation::-webkit-scrollbar { display: none; }
   /* No glass panel here: the dark theme's inset edge would draw a hairline. */
   .phead .fx-constellation { box-shadow: none !important; background: none; border: 0; border-radius: 0; }
   .fx-constellation .cst__cell {
@@ -3290,10 +3281,10 @@ body:has(.nav__links.open) :is(.back-to-top, .dock, .ss-bar) { opacity: 0 !impor
     animation: cst-in 680ms var(--spring) calc(200ms + var(--i, 0) * 55ms) both;
   }
   .fx-constellation .cst__cell > .cst__l { animation-delay: calc(260ms + var(--i, 0) * 55ms); }
-  .fx-constellation .cst__chip { width: 56px; height: 56px; border-radius: 17px; }
+  .fx-constellation .cst__chip { width: 52px; height: 52px; border-radius: 16px; }
   .fx-constellation .cst__chip .ic { width: 58%; height: 58%; }
   .fx-constellation .cst__l {
-    font: 800 .7rem/1.15 'Nunito', system-ui, sans-serif;
+    font: 800 .72rem/1.15 'Nunito', system-ui, sans-serif;
     color: var(--label);
     white-space: nowrap;
     max-width: 100%;
@@ -3874,40 +3865,14 @@ section#features {
 
 
 /* ═══ §38 · Footer with presence (2026-11-21, batch 2/2) ═══════════════
-   Same markup on all four pages. A huge, faint, cropped "FlexLex" sits
-   behind everything and rises in with the footer's own reveal (script.js
-   tags every child of .footer__inner, this one included). The repeated
-   Play badge becomes the scan-to-install QR button on ≥900px (phones keep
+   Same markup on all five pages. (The huge cropped "FlexLex" wordmark
+   that sat behind it was removed in round 3: it read as a cut-off page.)
+   The repeated Play badge becomes the scan-to-install QR button on ≥900px (phones keep
    the small Play button: a code on the phone you would scan it with is no
    use). Links get an underline that sweeps in from the left. */
 .footer { position: relative; overflow: hidden; isolation: isolate; }
-@media (min-width: 601px) { .footer { padding-bottom: clamp(56px, 8vw, 120px); } }
-.footer__inner > :not(.footer__mark) { position: relative; z-index: 1; }
-
-/* 38.1 The wordmark: bottom-aligned, ~40% cropped by the footer's edge.
-   `translate` does the crop so `transform` stays free for the reveal. */
-.footer__mark {
-  position: absolute; left: 50%; bottom: 0; z-index: 0;
-  translate: -50% 40%;
-  font: 900 clamp(120px, 18vw, 280px)/.8 'Nunito', system-ui, sans-serif;
-  letter-spacing: -.045em; white-space: nowrap;
-  color: color-mix(in srgb, var(--ink) 5%, transparent);
-  pointer-events: none; user-select: none; -webkit-user-select: none;
-}
-:root[data-theme="dark"] .footer__mark { color: color-mix(in srgb, var(--ink) 4.5%, transparent); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .footer__mark { color: color-mix(in srgb, var(--ink) 4.5%, transparent); }
-}
-/* Its own reveal: a slow 40px rise and fade, whichever way the page was
-   scrolling when it arrived (it lives at the very bottom). Runs under
-   reduce motion too: it is an entrance. */
-.footer__mark[data-reveal],
-.footer__mark[data-reveal].from-top:not(.in) {
-  opacity: 0; transform: translateY(40px);
-  transition: opacity 900ms cubic-bezier(.16, 1, .3, 1), transform 1100ms cubic-bezier(.16, 1, .3, 1);
-  transition-delay: 120ms;
-}
-.footer__mark[data-reveal].in { opacity: 1; transform: none; }
+@media (min-width: 601px) { .footer { padding-bottom: 40px; } }
+.footer__inner > * { position: relative; z-index: 1; }
 
 /* 38.3 Links: an underline that sweeps in from the left and leaves to the
    right; a clear focus ring for keyboards. */
@@ -4272,7 +4237,6 @@ section#features::before { opacity: 0; }
 }
 #download ~ #feedback::before { opacity: 0; }
 #download ~ .footer { border-top: 0; }
-#download ~ .footer .footer__mark { color: rgba(255, 255, 255, .045); }
 #download ~ .footer .nav__logo { color: #fff; }
 #download ~ #feedback .feedback__form { box-shadow: 0 4px 0 #05070A, 0 30px 60px -30px rgba(0, 0, 0, .7); }
 
@@ -4526,12 +4490,6 @@ html.fx-nav-ink .nav.is-island .nav__inner::before { box-shadow: 0 10px 30px -18
   }
   .hero .hero__actions .btn--play { grid-column: 1; grid-row: 1; width: 100%; }
   .hero .hero__actions .btn--quiet { grid-column: 1; grid-row: 2; width: 100%; }
-  .phead__actions .qr-btn,
-  .cta__buttons .qr-btn {
-    width: var(--cta-h); height: var(--cta-h);
-    padding: 9px;
-    border-radius: var(--cta-r);
-  }
   /* /features head: the same pair, one row, matched heights */
   .phead__actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .phead__actions .btn.btn--play { min-width: 260px; }
