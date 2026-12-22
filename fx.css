@@ -3909,15 +3909,10 @@ section#features {
 }
 .footer__mark[data-reveal].in { opacity: 1; transform: none; }
 
-/* 38.2 Tagline under the brand line: three site phrases, dot-separated. */
+/* 38.2 Tagline under the brand line: the one promise, muted (r2). */
 .footer__brand p.footer__tag {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 6px;
+  margin-top: 6px;
   color: var(--label); font-size: .84rem; font-weight: 700;
-}
-.footer__tag span + span::before {
-  content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%;
-  margin: 0 10px; vertical-align: middle; translate: 0 -1px;
-  background: var(--accent);
 }
 
 /* 38.3 Links: an underline that sweeps in from the left and leaves to the
@@ -4421,8 +4416,6 @@ section#features::before { opacity: 0; }
 }
 .sec--finale .wrap > p.cta__note { display: block; width: 100%; text-align: center; color: #AEB5C8; font-size: .88rem; margin: 16px auto 0; }
 .sec--finale .cta__trust { margin: 26px 0 0; }
-/* The trust line: plain muted text under the platform line, no chips. */
-.sec--finale .wrap > p.cta__note--trust { margin-top: 6px; }
 .sec--finale .cta__trust span { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); color: #D5DAE6; }
 .sec--finale .cta-bubbles {
   opacity: .55; inset: 0 -14vw; border-radius: 0;
@@ -4531,7 +4524,7 @@ html.fx-nav-ink .nav.is-island .nav__inner::before { box-shadow: 0 10px 30px -18
 @media (min-width: 900px) {
   .hero .hero__actions {
     display: grid;
-    grid-template-columns: minmax(0, 300px) auto;
+    grid-template-columns: minmax(0, 300px);
     gap: 12px;
     align-items: center;
     justify-content: start;
@@ -4539,19 +4532,12 @@ html.fx-nav-ink .nav.is-island .nav__inner::before { box-shadow: 0 10px 30px -18
   }
   .hero .hero__actions .btn--play { grid-column: 1; grid-row: 1; width: 100%; }
   .hero .hero__actions .btn--quiet { grid-column: 1; grid-row: 2; width: 100%; }
-  .hero .hero__actions .qr-btn,
   .phead__actions .qr-btn,
   .cta__buttons .qr-btn {
     width: var(--cta-h); height: var(--cta-h);
     padding: 9px;
     border-radius: var(--cta-r);
   }
-  .hero .hero__actions .qr-btn {
-    grid-column: 2; grid-row: 2;
-    border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
-    box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent), 0 12px 24px -16px rgba(10, 14, 24, .35);
-  }
-  .hero .hero__actions .qr-btn:active { box-shadow: none; }
   /* /features head: the same pair, one row, matched heights */
   .phead__actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .phead__actions .btn.btn--play { min-width: 260px; }
@@ -4586,7 +4572,6 @@ html.fx-nav-ink .nav.is-island .nav__inner::before { box-shadow: 0 10px 30px -18
   background: color-mix(in oklab, var(--muted) 55%, transparent);
 }
 .hero__assure em { font-style: normal; }
-.hero__assure .t-short { display: none; }
 .hero__assure > span > .sym { font-size: 15px; color: var(--accent-ink); }
 .ha-g {
   --ha: color-mix(in oklab, var(--g1) 45%, var(--g2));
@@ -4600,13 +4585,6 @@ html.fx-nav-ink .nav.is-island .nav__inner::before { box-shadow: 0 10px 30px -18
 .ha-g .ic .ws2 { opacity: .42; }
 .ha-g .ic .c { fill: var(--scaffold); }
 .ha-g .ic .cs { stroke: var(--scaffold); }
-/* One row everywhere: the short labels wherever the long ones would wrap
-   (phones, and the narrow two-column band, 900-1099px). */
-@media (max-width: 480px), (min-width: 900px) and (max-width: 1099px) {
-  .hero__assure { flex-wrap: nowrap; }
-  .hero__assure .t-long { display: none; }
-  .hero__assure .t-short { display: inline; }
-}
 @media (max-width: 420px) {
   .hero__assure { font-size: .8rem; }
   .hero__assure > span + span::before { margin: 0 8px 0 7px; }
@@ -5738,8 +5716,6 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
   .hero .hero__actions { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 340px; }
   .hero .hero__actions .btn { width: 100%; }
   .hero__assure { flex-wrap: wrap; }
-  .hero__assure .t-long { display: none; }
-  .hero__assure .t-short { display: inline; }
 
   /* Pricing: Free and Pro side by side, CTAs on one line */
   .pricing .pricing__grid {
@@ -6489,3 +6465,26 @@ aside.dock {
 .hero__free .sym { font-size: 15px; color: var(--accent-ink); }
 /* The XP/streak pops dock 28px off the phone's edge too (was 14px). */
 .hero .pops { left: calc(100% + 28px); }
+
+/* 71.5 The trust row says the same three things at every width (r2). It
+   may wrap; a line never starts with a dot: every claim carries its dot
+   in front, the row is pulled left by one dot's width (dot + margins + the
+   6px gap) and that strip is clipped, so only the dots between claims on
+   one line show. Centred rows (601-699px portrait) fit on one line and
+   keep the plain between-claims dots. */
+.hero__assure { --sep: 28px; margin-left: calc(-1 * var(--sep)); clip-path: inset(-16px -16px -16px var(--sep)); }
+.hero__assure > span::before {
+  content: '';
+  flex: none;
+  width: 3px; height: 3px; border-radius: 50%;
+  margin: 0 10px 0 9px;
+  background: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+@media (max-width: 420px) {
+  .hero__assure { --sep: 24px; }
+  .hero__assure > span::before { margin: 0 8px 0 7px; }
+}
+@media (min-width: 601px) and (max-width: 699px) and (orientation: portrait) {
+  .hero__assure { margin-left: 0; clip-path: none; }
+  .hero__assure > span:first-child::before { display: none; }
+}
