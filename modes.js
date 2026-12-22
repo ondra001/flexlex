@@ -890,7 +890,6 @@
         await advance(r, [body], function () { pending = results(); }, { dx: 26, out: 200, in: 360 });
         await pending;
         if (r.dead) return;
-        setHearts(5);
       }
       await r.wait(300);
     }
