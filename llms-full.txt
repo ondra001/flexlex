@@ -218,8 +218,7 @@ the eight modes advances the schedule.
 - Achievements — a trophy case of 11 badges across four tracks: streaks
   (3 / 7 / 14 / 30 days), words learned (10 / 50 / 100 / 250), days studied
   (7 / 30) and accuracy (90% overall).
-- Gems — an in-app currency earned by studying, spendable in the shop on
-  streak freezes, which cover a missed day.
+- Streak freezes, which cover a missed day.
 - Confetti and celebration animations on milestones.
 - Amplitude-driven haptics — the vibration is shaped to the event, with a
   strength selector in Settings for people who want more or less of it.
