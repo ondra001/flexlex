@@ -6270,3 +6270,49 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
    .stat__row (globe, star) the last glyph's overhang got clipped. Give the
    paint box room on the right without moving the layout. */
 .proof__panel .stat__row .stat__n { padding-right: .14em; margin-right: -.14em; padding-left: .04em; margin-left: -.04em; }
+
+/* ═══ §67 · One section rhythm (2026-12-23) ═════════════════════════════
+   Every top-level home section pads by the same --sec-pad above and below,
+   so the space between two sections is always 2 x --sec-pad (176px at
+   1440, the calm Wamaly-like gap) instead of anything from 60 to 400px.
+   The finale adds one step on top (its horizon arc needs the room); the
+   hero keeps its own fitted first screen; the pinned tour keeps its pin
+   (no bottom pad: the pinned stage centres the phone in its own room).
+   No hairline rules between sections at all (one way, everywhere).
+   Anchored sections land with their label about 33px under the nav: the
+   html scroll-padding (104px) brings the section top there, and the
+   negative scroll-margin takes the section's own top pad back off.
+   Selectors start at #hero so only the home page is touched. */
+:root {
+  --sec-pad: clamp(56px, 6.1vw, 88px);
+  --sec-step: calc(var(--sec-pad) * .5);
+  --head-gap: 26px;
+}
+#hero ~ :is(#proof, #modes, #features, #sync, #srs, #pricing, #faq, #feedback) { padding-block: var(--sec-pad); }
+#hero ~ #tour { padding-top: var(--sec-pad); padding-bottom: 0; }
+#hero ~ #download.sec--finale { padding-block: calc(var(--sec-pad) + var(--sec-step)) var(--sec-pad); }
+#hero ~ :is(#proof, #modes, #tour, #features, #sync, #srs, #pricing, #faq, #download, #feedback) {
+  scroll-margin-top: calc(8px - var(--sec-pad));
+}
+#hero ~ #download { scroll-margin-top: calc(8px - var(--sec-pad) - var(--sec-step)); }
+#hero ~ :is(#modes, #pricing).sec--stage::before { background: none; }
+
+/* One heading-to-lede gap on every section head */
+#hero ~ section h2:has(+ .lede) { margin-bottom: var(--head-gap); }
+@media (min-width: 1100px) {
+  /* Features sets its lede beside the heading, on its last baseline. */
+  #hero ~ #features.sec--wide > .wrap > h2 { margin-bottom: 56px; }
+
+  /* FAQ: label, heading and lede stacked in the left column; the support
+     card starts level with the first question in the right one. */
+  #hero ~ #faq.sec--wide > .wrap { grid-template-rows: auto 1fr; }
+  #hero ~ #faq.sec--wide .faq__head {
+    grid-column: 1; grid-row: 1;
+    display: block; position: static; pointer-events: auto;
+    margin-bottom: 44px;
+  }
+  #hero ~ #faq.sec--wide .faq__head > h2 { margin-bottom: var(--head-gap); }
+  #hero ~ #faq.sec--wide .faq__head > .lede { margin: 0; }
+  #hero ~ #faq.sec--wide .faq__list { grid-column: 1; grid-row: 2; }
+  #hero ~ #faq.sec--wide > .wrap > .faq__stuck { grid-column: 2; grid-row: 2; align-self: start; }
+}
