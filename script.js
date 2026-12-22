@@ -425,17 +425,19 @@
       Array.prototype.forEach.call(wrap.children, function (child) {
         if (child.matches && child.matches(STAGGERED)) {
           Array.prototype.forEach.call(child.children, function (kid, n) {
-            tag(kid, n * 70);
+            tag(kid, Math.min(n, 4) * 60);
           });
         } else {
-          tag(child, i * 80);
+          tag(child, Math.min(i, 4) * 60);
           i++;
         }
       });
     });
     // /features/ head: the fact tiles stagger in under the copy.
+    // r3 rhythm: one stagger everywhere, min(i, 4) × 60ms, never stacked
+    // on top of a section's own delay, so the slowest item starts by 240ms.
     document.querySelectorAll('.phead .facts').forEach(function (row) {
-      Array.prototype.forEach.call(row.children, function (kid, n) { tag(kid, 140 + n * 70); });
+      Array.prototype.forEach.call(row.children, function (kid, n) { tag(kid, Math.min(n, 4) * 60); });
     });
 
     queueSweep();

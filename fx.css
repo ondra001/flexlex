@@ -424,7 +424,9 @@ h2[data-reveal].fx-words { opacity: 1; transform: none; }
    word is a full-size filter layer per word, and it read as smudge on
    phones. The last word starts within 360ms whatever the heading length. */
 /* Timings and travel are tokens (--rv-*, defaults = the desktop values);
-   §63 retunes them for touch and tablet widths only. */
+   §63 retunes them for touch and tablet widths only. r3 rhythm: opacity
+   350ms, transform 600ms, stagger min(i, 4) × 60ms (script.js), so a
+   section is settled within ~850ms of crossing the reveal line. */
 /* Editorial (2026-12-23): each word fades and rises 10px on one baseline,
    ease-out with no overshoot and no rotation; 35ms stagger capped at
    160ms, at most 60ms of the reveal's own delay, so a heading is settled
@@ -449,7 +451,7 @@ h2[data-reveal].fx-words.in .wd,
    opacity only — no filter, so a fling through the page stays on the GPU. */
 [data-reveal] {
   transform: translateY(var(--rv-y, 24px)) scale(var(--rv-s, .985));
-  transition: opacity var(--rv-o, 450ms) cubic-bezier(.16, 1, .3, 1), transform var(--rv-t, 750ms) var(--spring-soft);
+  transition: opacity var(--rv-o, 350ms) cubic-bezier(.16, 1, .3, 1), transform var(--rv-t, 600ms) var(--spring-soft);
   transition-delay: var(--rd, 0ms);
 }
 /* Entering from the top edge (scrolling up): it comes down into place */
@@ -457,8 +459,8 @@ h2[data-reveal].fx-words.in .wd,
 /* Cards and tiles pop rather than slide */
 .modes > [data-reveal], .features__grid > [data-reveal], .pricing__grid > [data-reveal] {
   transform: translateY(var(--rv-cy, 34px)) scale(var(--rv-cs, .9));
-  transition: opacity var(--rv-o, 450ms) cubic-bezier(.16, 1, .3, 1),
-              transform var(--rv-ct, var(--spring-d)) var(--spring),
+  transition: opacity var(--rv-o, 350ms) cubic-bezier(.16, 1, .3, 1),
+              transform var(--rv-ct, 600ms) var(--spring),
               box-shadow 200ms ease, background 200ms ease;
   transition-delay: var(--rd, 0ms);
 }
@@ -4815,13 +4817,13 @@ html.fx-nav-ink .nav.is-island .nav__inner::before { box-shadow: 0 10px 30px -18
    changes. */
 @media (hover: hover) and (pointer: fine) {
   .fcard:not(.fx-tilt), .pricing__grid > .plan, .plan {
-    transition: opacity 450ms cubic-bezier(.16, 1, .3, 1), transform var(--spring-d) var(--spring),
+    transition: opacity var(--rv-o, 350ms) cubic-bezier(.16, 1, .3, 1), transform var(--rv-ct, 600ms) var(--spring),
                 translate 420ms var(--spring-soft), box-shadow 320ms ease, background 200ms ease;
     transition-delay: var(--rd, 0ms), var(--rd, 0ms), 0ms, 0ms, 0ms;
   }
   .fcard.fx-tilt { transition: transform 160ms ease-out, translate 420ms var(--spring-soft), box-shadow 320ms ease; }
   .srs__step, .fact {
-    transition: opacity 450ms cubic-bezier(.16, 1, .3, 1), transform 750ms var(--spring-soft),
+    transition: opacity var(--rv-o, 350ms) cubic-bezier(.16, 1, .3, 1), transform var(--rv-t, 600ms) var(--spring-soft),
                 translate 420ms var(--spring-soft), box-shadow 320ms ease;
     transition-delay: var(--rd, 0ms), var(--rd, 0ms), 0ms, 0ms;
   }
@@ -6312,7 +6314,7 @@ body.sub > .footer { margin-top: auto; }
    owner's own setting): a hover answer is feedback, not ambience. On a fine
    pointer without reduced motion the tilt adds its own 2px (fx.js), so the
    lift stays at 5px. */
-.pricing .pricing__grid .plan { transition: opacity var(--rv-o, 450ms) cubic-bezier(.16, 1, .3, 1), transform var(--rv-ct, var(--spring-d)) var(--spring), translate 260ms cubic-bezier(.2, .8, .2, 1), box-shadow 260ms ease; transition-delay: var(--rd, 0ms), var(--rd, 0ms), 0ms, 0ms; }
+.pricing .pricing__grid .plan { transition: opacity var(--rv-o, 350ms) cubic-bezier(.16, 1, .3, 1), transform var(--rv-ct, 600ms) var(--spring), translate 260ms cubic-bezier(.2, .8, .2, 1), box-shadow 260ms ease; transition-delay: var(--rd, 0ms), var(--rd, 0ms), 0ms, 0ms; }
 .pricing .pricing__grid .plan.fx-settled { transition-delay: 0ms; }
 @media (hover: hover) {
   .pricing .pricing__grid .plan:hover { translate: 0 -3px; }
@@ -6529,4 +6531,24 @@ html[data-nav="top"] .nav.is-island .nav__inner { max-width: var(--island-max); 
    a two-line heading re-centred the block and it hopped ~27px. */
 @media (min-width: 900px) {
   .tour__step { align-self: start; }
+}
+
+/* 72.3 Icon-led notes: one hanging-indent layout everywhere (the sync
+   note's): the icon in its own column, every line of the text starting at
+   the first word, never wrapping under the icon. The text is one <span>. */
+p.note:has(> .ic-mini, > .sym) {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  justify-content: start;              /* else the auto icon track stretches */
+  column-gap: 9px;
+  align-items: start;
+}
+p.note:has(> .ic-mini, > .sym) > .ic-mini,
+p.note:has(> .ic-mini, > .sym) > .sym {
+  margin: max(0px, calc((1lh - 22px) / 2)) 0 0;
+  vertical-align: baseline;
+}
+#modes.sec--stage > .wrap > p.note:has(> .ic-mini, > .sym) { justify-content: center; }
+@media (max-width: 600px) {
+  #modes.sec--stage > .wrap > p.note:has(> .ic-mini, > .sym) { justify-content: start; }
 }
