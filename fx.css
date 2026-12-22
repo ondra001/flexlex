@@ -6562,3 +6562,48 @@ p.note:has(> .ic-mini, > .sym) > .sym {
   .hero .hero__actions { display: flex; flex-wrap: wrap; gap: 12px 10px; }
   .hero .hero__actions .btn--play, .hero .hero__actions .btn--quiet { flex: 1 1 268px; max-width: 300px; }
 }
+
+/* 66 · Hero phone backdrop (2026-12-22): a lit stage instead of a faint haze.
+   ::before = spotlight (FlexLex blue core, a green-teal floor glow, the soft
+   contact shadow); ::after = two thin orbit rings that fade toward the edges.
+   Static (the hero keeps one source of motion: the phone's bob); no filters. */
+.hero__stage::before,
+.hero__stage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -12% -16%;
+  pointer-events: none;
+}
+.hero__stage::before {
+  background:
+    radial-gradient(ellipse 26% 3% at 50% 84%, rgba(0, 0, 0, .55), transparent 100%),
+    radial-gradient(ellipse 38% 12% at 50% 82%, rgb(18 205 176 / .26), transparent 100%),
+    radial-gradient(ellipse 24% 12% at 50% 80%, rgb(67 160 71 / .26), transparent 100%),
+    radial-gradient(ellipse 44% 36% at 50% 44%, rgb(74 111 219 / .62), rgb(74 111 219 / .24) 45%, transparent 100%),
+    radial-gradient(ellipse 22% 16% at 66% 26%, rgb(168 104 240 / .26), transparent 100%);
+}
+.hero__stage::after {
+  background:
+    radial-gradient(circle closest-side at 50% 50%,
+      transparent 0 calc(76% - 1px), rgb(157 184 242 / .30) 76%, transparent calc(76% + 1.5px),
+      transparent calc(97% - 1px), rgb(157 184 242 / .18) 97%, transparent calc(97% + 1.5px));
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+}
+:root[data-theme="light"] .hero__stage::before {
+  background:
+    radial-gradient(ellipse 26% 3% at 50% 84%, rgba(20, 30, 60, .22), transparent 100%),
+    radial-gradient(ellipse 38% 12% at 50% 82%, rgb(18 205 176 / .16), transparent 100%),
+    radial-gradient(ellipse 44% 36% at 50% 44%, rgb(74 111 219 / .24), rgb(74 111 219 / .08) 45%, transparent 100%);
+}
+:root[data-theme="light"] .hero__stage::after {
+  background:
+    radial-gradient(circle closest-side at 50% 50%,
+      transparent 0 calc(76% - 1px), rgb(74 111 219 / .18) 76%, transparent calc(76% + 1.2px),
+      transparent calc(97% - 1px), rgb(74 111 219 / .12) 97%, transparent calc(97% + 1.2px));
+}
+/* Phones: the stage is narrow, so keep the light inside the column. */
+@media (max-width: 699px) {
+  .hero__stage::before, .hero__stage::after { inset: -8% -6%; }
+}
