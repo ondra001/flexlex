@@ -1746,15 +1746,15 @@ html.fx-wipe::view-transition-new(root) { animation: none; mix-blend-mode: norma
 }
 .tour__step { grid-area: 1 / 1; align-self: center; pointer-events: none; }
 .tour__step.is-on { pointer-events: auto; }
+/* Opacity and a short rise only: no blur (it smeared the text mid-change
+   and cost frames), no overshoot. */
 .tour__step > * {
-  opacity: 0; transform: translateY(48px); filter: blur(6px);
-  transition: opacity 320ms ease, filter 320ms ease, transform 320ms cubic-bezier(.5, 0, .75, 0);
-  will-change: transform, opacity;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
 }
-.tour__step.is-past > * { transform: translateY(-48px); }
-/* entering: 120ms after the old one starts leaving, staggered, all done by ~720ms */
-.tour__step.is-on > * { opacity: 1; transform: none; filter: none;
-  transition: opacity 380ms ease, filter 380ms ease, transform 560ms cubic-bezier(.2, 1.25, .35, 1); }
+.tour__step.is-past > * { transform: translateY(-14px); }
+.tour__step.is-on > * { opacity: 1; transform: none;
+  transition: opacity 320ms cubic-bezier(.2, .8, .2, 1), transform 320ms cubic-bezier(.2, .8, .2, 1); }
 .tour__step.is-on > :nth-child(1) { transition-delay: 100ms; }
 .tour__step.is-on > :nth-child(2) { transition-delay: 140ms; }
 .tour__step.is-on > :nth-child(3) { transition-delay: 180ms; }
@@ -6238,8 +6238,8 @@ html.dark-only .nav__links li:has(> .theme-btn) { display: none !important; }
 /* ═══ §65 Faster tour steps ═══
    Owner: fast scrolling should keep up. Every step change now lands in
    ~460ms (was ~720ms); fx.js HOLD 480ms and the scroll gate match. */
-.tour__step > * { transition-duration: 200ms, 200ms, 200ms; }
-.tour__step.is-on > * { transition-duration: 260ms, 260ms, 380ms; }
+.tour__step > * { transition-duration: 200ms, 200ms; }
+.tour__step.is-on > * { transition-duration: 320ms, 320ms; }
 .tour__step.is-on > :nth-child(1) { transition-delay: 50ms; }
 .tour__step.is-on > :nth-child(2) { transition-delay: 75ms; }
 .tour__step.is-on > :nth-child(3) { transition-delay: 100ms; }
