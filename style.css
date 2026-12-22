@@ -1156,7 +1156,6 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
     radial-gradient(circle at 50% 62%,
       color-mix(in srgb, var(--cat-blue) 20%, transparent) 0%,
       transparent 55%);
-  filter: blur(34px);
 }
 @keyframes glow-pulse {
   0%, 100% { transform: scale(1);    opacity: .9; }
@@ -1500,14 +1499,17 @@ body.mx-open .back-to-top { opacity: 0; pointer-events: none; }
   :root:not([data-theme="light"]) .hero__glow,
   :root:not([data-theme="light"]) .cta .wrap { --glow-k: 34%; }
 }
+/* r2: no blur filter (it sat inside the scroll-linked hero scroll-away).
+   Each radial is sized to the pad's own circle (closest-side) and eased with
+   a colour hint, so it fades to nothing before any edge: a soft haze. */
 .hero__glow {
   background:
-    radial-gradient(circle at 50% 45%,
+    radial-gradient(circle closest-side at 50% 47%,
       color-mix(in srgb, var(--accent) var(--glow-k, 26%), transparent) 0%,
-      transparent 62%),
-    radial-gradient(circle at 50% 62%,
+      28%, transparent 100%),
+    radial-gradient(circle closest-side at 50% 58%,
       color-mix(in srgb, var(--cat-blue) calc(var(--glow-k, 26%) - 6%), transparent) 0%,
-      transparent 55%);
+      26%, transparent 100%);
 }
 .cta .wrap {
   background:
